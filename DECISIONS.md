@@ -53,4 +53,4 @@
 
 **Decision:** Build the agent dashboard first, in this order: layout and navigation, overview, property management, enquiries, then listing requests, contacts and follow-ups, then polish. The first milestone is one complete workflow: the agent adds a property, publishes it, an enquiry arrives, and the agent sees it in the dashboard.
 
-**Trade-offs:** There is little public-facing work to show early on. The first milestone still needs a minimal public listing page with an enquiry form, otherwise enquiries have nowhere to come from. The full public design (homepage, catalogue, listing details) waits until the dashboard workflow works.
+**Trade-offs:** There is little public-facing work to show early on. The first milestone still needs a minimal public listing page with an enquiry form, otherwise enquiries have nowhere to come from. The full public design (homepage, catalogue, listing details) waits until the dashboard workflow works
