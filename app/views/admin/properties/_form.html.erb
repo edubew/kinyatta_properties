@@ -1,0 +1,135 @@
+<%= form_with model: [:admin, property], class: "property-form" do |form| %>
+  <% if property.errors.any? %>
+    <div class="form-errors" role="alert">
+      <p>Please fix <%= pluralize(property.errors.count, "problem") %> before saving:</p>
+      <ul>
+        <% property.errors.full_messages.each do |messages| %>
+          <li><%= messages %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset>
+    <legend>Basics</legend>
+
+    <div class="field">
+      <%= form.label :title %>
+      <%= form.text_field :title, required: true %>
+    </div>
+
+    <% if property.land? %>
+      <%= form.hidden_field :kind %>
+    <% else %>
+      <div class="field">
+        <%= form.label :kind, "Type" %>
+        <%= form.select :kind, [["House", "house"], ["Apartment", "apartment"]] %>
+      </div
+    <% end %>
+
+    <div class="field">
+      <%= form.label :location %>
+      <%= form.text_field :location, required: true, placeholder: "e.g. Kitengela, Kajiado" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :price, "Price (KES)" %>
+      <%= form.number_field :price, min: 0, step: 1 %>
+      <small>Leave empty to show "Price on request".</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :description %>
+      <%= form.text_area :description, rows: 6 %>
+    </div>
+  </fieldset>
+
+  <% if property.land? %>
+    <fieldset>
+      <legend>Land details</legend>
+
+      <div class="field">
+        <%= form.label :land_size, "Size" %>
+        <%= form.number_field :land_size, min: 0, step: "any" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :land_size_unit, "Unit" %>
+        <%= form.select :land_size_unit,
+              Property::LAND_SIZE_UNITS.map { |value, label| [label.capitalize, value] },
+              include_blank: "Choose a unit" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :title_type %>
+        <%= form.select :title_type, Property::TITLE_TYPES.invert, include_blank: "Not stated" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :road_access %>
+        <%= form.text_field :road_access, placeholder: "e.g. 300 m off the tarmac" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :has_water, "Water" %>
+        <%= form.select :has_water, [["Yes", true], ["No", false]], include_blank: "Not stated" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :has_electricity, "Electricity" %>
+        <%= form.select :has_electricity, [["Yes", true], ["No", false]], include_blank: "Not stated" %>
+      </div>
+    </fieldset>
+  <% else %>
+    <fieldset>
+      <legend> Home Details </legend>
+
+      <div class="field">
+        <%= form.label :bedrooms %>
+        <%= form.number_field :bedrooms, min: 0, step: 1 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :bathrooms %>
+        <%= form.number_field :bathrooms, min: 0, step: 1 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :parking_spaces %>
+        <%= form.number_field :parking_spaces, min: 0, step: 1 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :floor_area_sqm, "Floor area (m²)" %>
+        <%= form.number_field :floor_area_sqm, min: 0, step: 1 %>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <fieldset>
+    <legend>Photos</legend>
+    #  Keep already saved photos
+    <% property.photos.select { |photo| photo.blob.persisted? }.each do |photo| %>
+      <%= form.hidden_field :photos, multiple: true, value: photo.signed_id %>
+    <% end %>
+    <%= form.file_field :photos, multiple: true, accept: Property::PHOTO_TYPES.join(",") %>
+    <small>JPEG, PNG, or WebP. New photos are added to the ones already saved.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend>Availability</legend>
+
+    <div class="field">
+      <%= form.label :status %>
+      <%= form.select :status, Property.statuses.keys.map { |status| [status.humanize, status] } %>
+    </div>
+
+    <div class="field">
+      <%= form.label :confirmed_available_on, "Confirmed available on" %>
+      <%= form.date_field :confirmed_available_on %>
+    </div>
+  </fieldset>
+
+  <%= form.submit "Save listing" %>
+
+<% end %>

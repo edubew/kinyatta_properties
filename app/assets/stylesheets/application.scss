@@ -1,4 +1,20 @@
-// Sassy
-body {
-  outline: 6px solid red;
+// Temporary basics until Wednesday's styling pass.
+.listing-thumb {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+}
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.listing-photo {
+  width: 240px;
+  height: 180px;
+  object-fit: cover;
+}
+.form-errors {
+  border: 1px solid #b42318;
+  padding: 12px;
 }

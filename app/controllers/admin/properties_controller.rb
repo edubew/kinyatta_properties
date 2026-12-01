@@ -1,0 +1,49 @@
+class Admin::PropertiesController < Admin::BaseController
+  before_action :set_property, only: %i[show edit update]
+
+  def index
+    @properties = Property.with_attached_photos.order(updated_at: :desc)
+  end
+
+  def show
+  end
+
+  def new
+    @property = Property.new(kind: params[:kind] == "land" ? "land" : "house")
+  end
+
+  def create
+    @property = Property.new(property_params)
+    if @property.save
+      redirect_to admin_property_path(@property), notice: "Listing saved"
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @property.update(property_params)
+      redirect_to admin_property_path(@property), notice: "Listing updated"
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  private
+
+  def set_property
+    @property = Property.find(params.expect(:id))
+  end
+
+  def property_params
+    params.expect(property: [
+      :title, :kind, :status, :price, :location, :description, :confirmed_available_on,
+      :bedrooms, :bathrooms, :parking_spaces, :floor_area_sqm,
+      :land_size, :land_size_unit, :title_type, :road_access, :has_water, :has_electricity,
+      photos: []
+    ])
+  end
+end

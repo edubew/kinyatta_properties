@@ -1,0 +1,8 @@
+<% content_for :title, "Edit #{@property.title}" %>
+
+<h1>Edit listing</h1>
+<p class="muted"><%= @property.reference %></p>
+
+<%= render "form", property: @property %>
+
+<p><%= link_to "Back to listing", admin_property_path(@property) %></p>
