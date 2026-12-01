@@ -1,0 +1,24 @@
+require "test_helper"
+
+class PropertyTest < ActiveSupport::TestCase
+  test "land needs a size and a unit" do
+    property = Property.new(title: "Plot", kind: "land", location: "Somewhere")
+
+    assert_not property.valid?
+    assert_includes property.errors.attribute_names, :land_size
+    assert_includes property.errors.attribute_names, :land_size_unit
+  end
+
+  test "switching a home to land clears the home fields" do
+    property = properties(:sample_house)
+    property.update!(kind: "land", land_size: 1, land_size_unit: "acres")
+
+    assert_nil property.bedrooms
+  end
+
+  test "an unknown kind is invalid instead of crashing" do
+    property = Property.new(title: "Test", kind: "castle", location: "Test")
+
+    assert_not property.valid?
+  end
+end

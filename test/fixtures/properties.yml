@@ -1,0 +1,17 @@
+# SAMPLE DATA for automated tests only.
+sample_house:
+  title: "SAMPLE 3-bedroom house"
+  kind: house
+  status: published
+  location: "Sample location"
+  price: 12000000
+  bedrooms: 3
+  bathrooms: 2
+
+sample_land:
+  title: "SAMPLE quarter-acre plot"
+  kind: land
+  status: draft
+  location: "Sample location"
+  land_size: 0.25
+  land_size_unit: acres
