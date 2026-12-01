@@ -1,21 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title><%= content_for(:title) || "Dashboard" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="noindex">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<body class="admin">
+  <nav class="admin-nav" aria-label="Admin">
+    <%= link_to "Overview", admin_root_path %>
+    <%= link_to "Listings", admin_properties_path %>
+  </nav>
 
-    <%= yield :head %>
-
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
-
-  <body class="admin">
-    <main id="main" class="admin-main">
-      <%= yield %>
-    </main>
-  </body>
-</html>
+  <main id="main" class="admin-main">
+    <% flash.each do |type, message| %>
+      <p class="flash flash--<%= type %>" role="status"><%= message %></p>
+    <% end %>
+    <%= yield %>
+  </main>
+</body>

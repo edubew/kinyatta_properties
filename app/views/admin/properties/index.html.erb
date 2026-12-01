@@ -1,0 +1,45 @@
+<% content_for :title, "Listings" %>
+
+<header class="page-header">
+  <h1>Listings</h1>
+  <div class="page-header__actions">
+    <%= link_to "Add a home", new_admin_property_path %>
+    <%= link_to "Add land", new_admin_property_path(kind: "land") %>
+  </div>
+</header>
+
+<% if @properties.any? %>
+  <table class="listings-table">
+    <thead>
+      <tr>
+        <th scope="col">Photo</th>
+        <th scope="col">Listing</th>
+        <th scope="col">Type</th>
+        <th scope="col">Price</th>
+        <th scope="col">Status</th>
+        <th scope="col">Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @properties.each do |property| %>
+        <tr>
+          <td>
+            <% if property.photos.attached? %>
+              <%= image_tag property.photos.first, alt: "", class: "listing-thumb" %>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to property.title, admin_property_path(property) %>
+            <div class="muted"><%= property.location %> · <%= property.reference %></div>
+          </td>
+          <td><%= property.kind.humanize %></td>
+          <td><%= property_price(property) %></td>
+          <td><span class="badge badge--<%= property.status %>"><%= property.status.humanize %></span></td>
+          <td><%= time_ago_in_words(property.updated_at) %> ago</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No listings yet. Add the first one with the buttons above.</p>
+<% end %>

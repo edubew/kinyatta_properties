@@ -1,0 +1,7 @@
+<% content_for :title, "New listing" %>
+
+<h1><%= @property.land? ? "New land listing" : "New home listing" %></h1>
+
+<%= render "form", property: @property %>
+
+<p><%= link_to "Back to listings", admin_properties_path %></p>

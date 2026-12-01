@@ -1,0 +1,72 @@
+<% content_for :title, @property.title %>
+
+<header class="page-header">
+  <div>
+    <p class="muted"><%= @property.reference %> · <%= @property.kind.humanize %></p>
+    <h1><%= @property.title %></h1>
+    <span class="badge badge--<%= @property.status %>"><%= @property.status.humanize %></span>
+  </div>
+  <div class="page-header__actions">
+    <%= link_to "Edit", edit_admin_property_path(@property) %>
+  </div>
+</header>
+
+<dl class="facts">
+  <dt>Price</dt>
+  <dd><%= property_price(@property) %></dd>
+
+  <dt>Location</dt>
+  <dd><%= @property.location %></dd>
+
+  <% if @property.land? %>
+    <dt>Size</dt>
+    <dd><%= property_land_size(@property) || "Not stated" %></dd>
+
+    <dt>Title</dt>
+    <dd><%= Property::TITLE_TYPES.fetch(@property.title_type, "Not stated") %></dd>
+
+    <dt>Road access</dt>
+    <dd><%= @property.road_access.presence || "Not stated" %></dd>
+
+    <dt>Water</dt>
+    <dd><%= yes_no_unknown(@property.has_water) %></dd>
+
+    <dt>Electricity</dt>
+    <dd><%= yes_no_unknown(@property.has_electricity) %></dd>
+  <% else %>
+    <dt>Bedrooms</dt>
+    <dd><%= @property.bedrooms || "Not stated" %></dd>
+
+    <dt>Bathrooms</dt>
+    <dd><%= @property.bathrooms || "Not stated" %></dd>
+
+    <dt>Parking</dt>
+    <dd><%= @property.parking_spaces || "Not stated" %></dd>
+
+    <dt>Floor area</dt>
+    <dd><%= @property.floor_area_sqm ? "#{@property.floor_area_sqm} m²" : "Not stated" %></dd>
+  <% end %>
+
+  <dt>Confirmed available</dt>
+  <dd>
+    <%= @property.confirmed_available_on ? @property.confirmed_available_on.strftime("%-d %B %Y") : "Not yet confirmed" %>
+  </dd>
+</dl>
+
+<% if @property.description.present? %>
+  <h2>Description</h2>
+  <%= simple_format(@property.description) %>
+<% end %>
+
+<h2>Photos</h2>
+<% if @property.photos.attached? %>
+  <div class="photo-grid">
+    <% @property.photos.each_with_index do |photo, index| %>
+      <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}", class: "listing-photo" %>
+    <% end %>
+  </div>
+<% else %>
+  <p>No photos yet.</p>
+<% end %>
+
+<p><%= link_to "Back to listings", admin_properties_path %></p>
