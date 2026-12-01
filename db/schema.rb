@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_002339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_002818) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_002339) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "properties", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "kind", null: false
+    t.string "status", default: "draft", null: false
+    t.string "purpose", default: "sale", null: false
+    t.bigint "price"
+    t.string "location", null: false
+    t.text "description"
+    t.date "confirmed_available_on"
+    t.integer "bedrooms"
+    t.integer "bathrooms"
+    t.integer "parking_spaces"
+    t.integer "floor_area_sqm"
+    t.decimal "land_size", precision: 10, scale: 3
+    t.string "land_size_unit"
+    t.string "title_type"
+    t.string "road_access"
+    t.boolean "has_water"
+    t.boolean "has_electricity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kind"], name: "index_properties_on_kind"
+    t.index ["status"], name: "index_properties_on_status"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
