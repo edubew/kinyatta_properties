@@ -18,3 +18,10 @@
   border: 1px solid #b42318;
   padding: 12px;
 }
+
+.property-card__photo {
+  width: 100%;
+  max-width: 360px;
+  height: 240px;
+  object-fit: cover;
+}

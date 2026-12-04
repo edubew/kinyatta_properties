@@ -1,0 +1,6 @@
+sample_enquiry:
+  property: sample_house
+  name: "SAMPLE Buyer"
+  phone: "0718590000"
+  message: "SAMPLE: Is this still available?"
+  status: pending

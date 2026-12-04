@@ -1,0 +1,21 @@
+<% content_for :title, "Available properties" %>
+
+<h1>Available properties</h1>
+
+<% if @properties.any? %>
+  <div class="property-cards">
+    <% @properties.each do |property| %>
+      <article class="property-card">
+        <% if property.photos.attached? %>
+          <%= image_tag property.photos.first, alt: "", class: "property-card__photo %>
+        <% end %>
+        <h2><%= link_to property.title, property_path(property) %></h2>
+        <p class="muted"><%= @property.location %> · <%= property.reference %></p>
+        <p><strong><%= property_price(property) %></strong></p>
+        <p><%= property_summary(property) %></p>
+      </article>
+    < % end %>
+  </div>
+<% else %>
+  <p>No properties are listed rit now. Please ceck back soon.</p>
+<% end %>

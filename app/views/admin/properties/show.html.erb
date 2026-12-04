@@ -11,47 +11,48 @@
   </div>
 </header>
 
-<dl class="facts">
-  <dt>Price</dt>
-  <dd><%= property_price(@property) %></dd>
+# <dl class="facts">
+#   <dt>Price</dt>
+#   <dd><%= property_price(@property) %></dd>
 
-  <dt>Location</dt>
-  <dd><%= @property.location %></dd>
+#   <dt>Location</dt>
+#   <dd><%= @property.location %></dd>
 
-  <% if @property.land? %>
-    <dt>Size</dt>
-    <dd><%= property_land_size(@property) || "Not stated" %></dd>
+#   <% if @property.land? %>
+#     <dt>Size</dt>
+#     <dd><%= property_land_size(@property) || "Not stated" %></dd>
 
-    <dt>Title</dt>
-    <dd><%= Property::TITLE_TYPES.fetch(@property.title_type, "Not stated") %></dd>
+#     <dt>Title</dt>
+#     <dd><%= Property::TITLE_TYPES.fetch(@property.title_type, "Not stated") %></dd>
 
-    <dt>Road access</dt>
-    <dd><%= @property.road_access.presence || "Not stated" %></dd>
+#     <dt>Road access</dt>
+#     <dd><%= @property.road_access.presence || "Not stated" %></dd>
 
-    <dt>Water</dt>
-    <dd><%= yes_no_unknown(@property.has_water) %></dd>
+#     <dt>Water</dt>
+#     <dd><%= yes_no_unknown(@property.has_water) %></dd>
 
-    <dt>Electricity</dt>
-    <dd><%= yes_no_unknown(@property.has_electricity) %></dd>
-  <% else %>
-    <dt>Bedrooms</dt>
-    <dd><%= @property.bedrooms || "Not stated" %></dd>
+#     <dt>Electricity</dt>
+#     <dd><%= yes_no_unknown(@property.has_electricity) %></dd>
+#   <% else %>
+#     <dt>Bedrooms</dt>
+#     <dd><%= @property.bedrooms || "Not stated" %></dd>
 
-    <dt>Bathrooms</dt>
-    <dd><%= @property.bathrooms || "Not stated" %></dd>
+#     <dt>Bathrooms</dt>
+#     <dd><%= @property.bathrooms || "Not stated" %></dd>
 
-    <dt>Parking</dt>
-    <dd><%= @property.parking_spaces || "Not stated" %></dd>
+#     <dt>Parking</dt>
+#     <dd><%= @property.parking_spaces || "Not stated" %></dd>
 
-    <dt>Floor area</dt>
-    <dd><%= @property.floor_area_sqm ? "#{@property.floor_area_sqm} m²" : "Not stated" %></dd>
-  <% end %>
+#     <dt>Floor area</dt>
+#     <dd><%= @property.floor_area_sqm ? "#{@property.floor_area_sqm} m²" : "Not stated" %></dd>
+#   <% end %>
 
-  <dt>Confirmed available</dt>
-  <dd>
-    <%= @property.confirmed_available_on ? @property.confirmed_available_on.strftime("%-d %B %Y") : "Not yet confirmed" %>
-  </dd>
-</dl>
+#   <dt>Confirmed available</dt>
+#   <dd>
+#     <%= @property.confirmed_available_on ? @property.confirmed_available_on.strftime("%-d %B %Y") : "Not yet confirmed" %>
+#   </dd>
+# </dl>
+<%= render "properties/facts", property: @property %>
 
 <% if @property.description.present? %>
   <h2>Description</h2>
