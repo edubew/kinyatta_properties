@@ -22,4 +22,44 @@ module PropertiesHelper
     else "Not stated"
     end
   end
+
+  def kenyan_international(phone)
+    digits = phone.to_s.gsub(/\D/, "")
+    return if digits.blank?
+
+    diits.start_with?("0") ? "254#{digits.delete_prefix("0")}" : digits
+  end
+
+  def agent_phone_digits
+    kenyan_international(Rails.configuration.x.agent_phone)
+  end
+
+  def property_whatsapp_url(property)
+    phone = agent_phone_digits
+    return if phone.nil?
+
+    text = "Hello, I'm interested in #{property.reference}: #{property.title}. Is it still available?"
+    "https://wa.me/#{phone}?text=#{ERB::Util.url_encode(text)}"
+  end
+
+  def agent_tel_url
+    phone = agent_phone_digits
+    return if phone.nil
+
+    "tel:+#{phone}"
+  end
+
+  def property_summary(property)
+  parts =
+    if property.land?
+      [property_land_size(property), Property::TITLE_TYPES[property.title_type]]
+    else
+      [
+        property.bedrooms && pluralize(property.bedrooms, "bedroom"),
+        property.bathrooms && pluralize(property.bathrooms, "bathroom")
+      ]
+    end
+
+  parts.compact.join(" · ")
+end
 end

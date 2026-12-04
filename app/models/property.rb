@@ -20,6 +20,7 @@ class Property < ApplicationRecord
   enum :purpose, { sale: "sale", rent: "rent" }, validate: true
 
   has_many_attached :photos
+  has_many :enquiries, dependent: :restrict_with_error
 
   before_validation :clear_fields_for_other_kind
 
