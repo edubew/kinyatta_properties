@@ -19,6 +19,11 @@
   </head>
 
   <body>
-    <%= yield %>
+    <main id="main" class="public-main">
+      <% flash.each do |type, message| %>
+        <p class="flash flash--<%= type %>" role="status"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>
