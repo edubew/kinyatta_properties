@@ -1,2 +1,34 @@
-<h1>Admin::Dashboard#show</h1>
-<p>Find me in app/views/admin/dashboard/show.html.erb</p>
+<% content_for :title, "Overview" %>
+
+<h1>Overview</h1>
+
+<div class="stats">
+  <div class="stat">
+    <p class="stat_value"><%= @published_count %></p>
+    <p class="stat_label">Published listings</p>
+  </div>
+  <div class="stat">
+    <p class="stat__value"><%= @draft_count %></p>
+    <p class="stat__label">Drafts</p>
+  </div>
+  <div class="stat">
+    <p class="stat__value"><%= @pending_count %></p>
+    <p class="stat__label">New enquiries</p>
+  </div>
+</div
+
+<h2>Latest enquiries</h2>
+<% if @recent_enquiries.any? %>
+  <ul>
+    <% @recent_enquiries.each do |enquiry| %>
+      <li>
+        <%= link_to enquiry.name, admin_enquiry_path(enquiry) %>
+        about <%= enquiry.property.reference %>,
+        <%= time_ago_in_words(enquiry.created_at) %> ago
+        <span class="badge badge--<%= enquiry.status %>"><%= enquiry.status_label %></span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No enquiries yet.</p>
+<% end %> 

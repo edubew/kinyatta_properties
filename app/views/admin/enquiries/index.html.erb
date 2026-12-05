@@ -1,0 +1,34 @@
+<% content_for :title, "Enquiries" %>
+
+<h1>Enquiries</h1>
+
+<% if @enquiries.any? %>
+  <table class="listings-table">
+    <thead>
+      <tr>
+        <th scope="col">Received</th>
+        <th scope="col">From</th>
+        <th scope="col">Property</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @enquiries.each do |enquiry| %>
+        <tr>
+          <td><%= link_to "#{time_ago_in_words(enquiry.created_at)} ago", admin_enquiry_path(enquiry) %></td>
+          <td>
+            <%= enquiry.name %>
+            <div class="muted"><%= enquiry.phone %></div>
+          </td>
+          <td>
+            <%= link_to enquiry.property.title, admin_property_path(enquiry.property) %>
+            <div class="muted"><%= enquiry.property.reference %></div>
+          </td>
+          <td><span class="badge badge--<%= enquiry.status %>"><%= enquiry.status_label %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No enquiries yet. They'll appear here as soon as someone uses the form on a listing.</p>
+<% end %>

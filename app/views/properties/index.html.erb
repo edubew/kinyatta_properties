@@ -10,7 +10,7 @@
           <%= image_tag property.photos.first, alt: "", class: "property-card__photo %>
         <% end %>
         <h2><%= link_to property.title, property_path(property) %></h2>
-        <p class="muted"><%= @property.location %> · <%= property.reference %></p>
+        <p class="muted"><%= property.location %> · <%= property.reference %></p>
         <p><strong><%= property_price(property) %></strong></p>
         <p><%= property_summary(property) %></p>
       </article>
