@@ -1,6 +1,6 @@
 class PropertiesController < ApplicationController
   def index
-    @prperties = Property.published.with_attached_photos.order(updated_at: :desc)
+    @properties = Property.published.with_attached_photos.order(updated_at: :desc)
   end
 
   def show
