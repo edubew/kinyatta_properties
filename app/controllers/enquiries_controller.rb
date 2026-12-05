@@ -15,6 +15,6 @@ class EnquiriesController < ApplicationController
   private
 
   def enquiry_params
-    params.expect(enquiry: [:name, :phone, :email, :message])
+    params.expect(enquiry: [ :name, :phone, :email, :message ])
   end
 end

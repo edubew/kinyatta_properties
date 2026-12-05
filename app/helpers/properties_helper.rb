@@ -52,7 +52,7 @@ module PropertiesHelper
   def property_summary(property)
   parts =
     if property.land?
-      [property_land_size(property), Property::TITLE_TYPES[property.title_type]]
+      [ property_land_size(property), Property::TITLE_TYPES[property.title_type] ]
     else
       [
         property.bedrooms && pluralize(property.bedrooms, "bedroom"),

@@ -9,7 +9,7 @@ class Admin::EnquiriesController < Admin::BaseController
   end
 
   def update
-    if @enquiry.update(params.expect(enquiry: [:status]))
+    if @enquiry.update(params.expect(enquiry: [ :status ]))
       redirect_to admin_enquiry_path(@enquiry), notice: "Marked as #{@enquiry.status_label.downcase}."
     else
       redirect_to admin_enquiry_path(@enquiry), alert: "That status could not be saved."

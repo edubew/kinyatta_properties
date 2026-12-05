@@ -11,8 +11,6 @@ Rails.application.routes.draw do
     resources :properties, except: :destroy
     resources :enquiries, only: %i[index show update]
   end
-  
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-
 end
