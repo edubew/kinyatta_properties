@@ -1,0 +1,37 @@
+<% content_for :title, "Enquiry from #{@enquiry.name}" %>
+
+<p class="muted">Received <%= time_ago_in_words(@enquiry.created_at) %> ago</p>
+<h1><%= @enquiry.name %></h1>
+<span class="badge badge--<%= @enquiry.status %>"><%= @enquiry.status_label %></span>
+
+<dl class="facts">
+  <dt>Phone</dt>
+  <dd>
+    <%= link_to @enquiry.phone, "tel:#{@enquiry.phone}" %>
+    ·
+    <%= link_to "Reply on WhatsApp", "https://wa.me/#{kenyan_international(@enquiry.phone)}", target: "_blank", rel: "noopener" %>
+  </dd>
+
+  <% if @enquiry.email.present? %>
+    <dt>Email</dt>
+    <dd><%= mail_to @enquiry.email %></dd>
+  <% end %>
+
+  <dt>Property</dt>
+  <dd><%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}", admin_property_path(@enquiry.property) %></dd>
+</dl>
+
+<h2>Message</h2>
+<% if @enquiry.message.present? %>
+  <%= simple_format(@enquiry.message) %>
+<% else %>
+  <p>No message, just contact details.</p>
+<% end %>
+
+<%= form_with model: [:admin, @enquiry] do |form| %>
+  <%= form.label :status %>
+  <%= form.select :status, Enquiry::STATUS_LABELS.invert %>
+  <%= form.submit "Update status" %>
+<% end %>
+
+<p><%= link_to "Back to enquiries", admin_enquiries_path %></p>

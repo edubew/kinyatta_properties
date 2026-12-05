@@ -2,6 +2,12 @@
   <nav class="admin-nav" aria-label="Admin">
     <%= link_to "Overview", admin_root_path %>
     <%= link_to "Listings", admin_properties_path %>
+    <%= link_to admin_enquiries_path do %>
+      Enquiries
+      <% if (pending = Enquiry.pending.count).positive? %>
+        <span class="badge badge--pending"><%= pending %></span>
+      <% end %>
+    <% end %>
   </nav>
 
   <main id="main" class="admin-main">
