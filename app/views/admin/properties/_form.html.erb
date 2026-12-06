@@ -13,6 +13,13 @@
   <fieldset>
     <legend>Basics</legend>
 
+    <% if Current.user.owner? %>
+      <div class="field">
+        <%= form.label :agent_id, "Listing agent" %>
+        <%= form.collection_select :agent_id, User.order(:name), :id, :name %>
+      </div>
+    <% end %>
+
     <div class="field">
       <%= form.label :title %>
       <%= form.text_field :title, required: true %>

@@ -19,10 +19,12 @@
   <%= simple_format(@property.description) %>
 <% end %>
 
-<% if agent_phone_digits %>
+<p class="muted">Listed by <%= @property.agent.name %></p>
+
+<% if agent_phone_digits(@property) %>
   <div class="contact-actions">
     <%= link_to "WhatsApp", property_whatsapp_url(@property), target: "_blank", rel: "noopener" %>
-    <%= link_to "Call", agent_tel_url %>
+    <%= link_to "Call", agent_tel_url(@property) %>
   </div>
 <% end %>
 

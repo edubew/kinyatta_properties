@@ -7,6 +7,7 @@ sample_house:
   price: 12000000
   bedrooms: 3
   bathrooms: 2
+  agent: agent
 
 sample_land:
   title: "SAMPLE quarter-acre plot"
@@ -15,3 +16,4 @@ sample_land:
   location: "Sample location"
   land_size: 0.25
   land_size_unit: acres
+  agent: owner
