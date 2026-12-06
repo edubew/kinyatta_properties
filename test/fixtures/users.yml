@@ -1,9 +1,15 @@
 <% password_digest = BCrypt::Password.create("password") %>
 
 owner:
-  email_address: one@example.com
+  name: "SAMPLE Owner"
+  email_address: owner@example.com
+  phone: "0700000001"
+  role: owner
   password_digest: <%= password_digest %>
 
 agent:
-  email_address: two@example.com
+  name: "SAMPLE Agent"
+  email_address: agent@example.com
+  phone: "0700000002"
+  role: agent
   password_digest: <%= password_digest %>
