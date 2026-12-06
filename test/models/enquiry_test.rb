@@ -16,4 +16,9 @@ class EnquiryTest < ActiveSupport::TestCase
   test "starts as pending" do
     assert_equal "pending", Enquiry.new.status
   end
+
+  test "agents see only enquiries on their own listings and the owner sees all" do
+    assert_equal [ enquiries(:sample_enquiry) ], Enquiry.visible_to(users(:agent)).to_a
+    assert_equal Enquiry.count, Enquiry.visible_to(users(:owner)).count
+  end
 end
