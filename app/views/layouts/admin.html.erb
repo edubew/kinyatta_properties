@@ -8,6 +8,7 @@
         <span class="badge badge--pending"><%= pending %></span>
       <% end %>
     <% end %>
+    <%= button_to "Sign out", session_path, method: :delete %>
   </nav>
 
   <main id="main" class="admin-main">

@@ -1,4 +1,6 @@
 class PropertiesController < ApplicationController
+  allow_unauthenticated_access
+  
   def index
     @properties = Property.published.with_attached_photos.order(updated_at: :desc)
   end

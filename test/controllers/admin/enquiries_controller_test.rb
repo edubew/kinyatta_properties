@@ -1,6 +1,8 @@
 require "test_helper"
 
 class Admin::EnquiriesControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as users(:owner) }
+  
   test "lists enquiries" do
     get admin_enquiries_url
 
