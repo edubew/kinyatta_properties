@@ -28,4 +28,31 @@ class UserTest < ActiveSupport::TestCase
     assert_not duplicate.valid?
     assert_includes duplicate.errors.attribute_names, :email_address
   end
+
+  test "deactivating an agent ends their sessions and drops them from the active list" do
+    agent = users(:agent)
+    agent.sessions.create!
+
+    agent.deactivate!
+
+    assert_not agent.active?
+    assert_empty agent.sessions.reload
+    assert_not_includes User.active, agent
+  end
+
+  test "the owner cannot be deactivated" do
+    assert_raises(ActiveRecord::RecordInvalid) { users(:owner).deactivate! }
+
+    assert users(:owner).reload.active?
+  end
+
+  test "reactivating an agent puts them back on the active list" do
+    agent = users(:agent)
+    agent.deactivate!
+
+    agent.reactivate!
+
+    assert agent.active?
+    assert_includes User.active, agent
+  end
 end
