@@ -2,7 +2,7 @@ class Admin::EnquiriesController < Admin::BaseController
   before_action :set_enquiry, only: %i[show update]
 
   def index
-    @enquiries = Enquiry.includes(:property).order(created_at: :desc)
+    @enquiries = Enquiry.visible_to(Current.user).includes(:property).order(created_at: :desc)
   end
 
   def show
@@ -19,6 +19,6 @@ class Admin::EnquiriesController < Admin::BaseController
   private
 
   def set_enquiry
-    @enquiry = Enquiry.find(params.expect(:id))
+    @enquiry = Enquiry.visible_to(Current.user).find(params.expect(:id))
   end
 end

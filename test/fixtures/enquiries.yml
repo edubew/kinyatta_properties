@@ -4,3 +4,10 @@ sample_enquiry:
   phone: "0718590000"
   message: "SAMPLE: Is this still available?"
   status: pending
+
+sample_land_enquiry:
+  property: sample_land
+  name: "SAMPLE Plot Buyer"
+  phone: "0718590001"
+  message: "SAMPLE: Is the plot still available?"
+  status: pending
