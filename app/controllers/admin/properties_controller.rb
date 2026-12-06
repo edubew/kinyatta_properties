@@ -2,7 +2,7 @@ class Admin::PropertiesController < Admin::BaseController
   before_action :set_property, only: %i[show edit update]
 
   def index
-    @properties = Property.with_attached_photos.includes(:agent).order(updated_at: :desc)
+    @properties = Property.visible_to(Current.user).with_attached_photos.includes(:agent).order(updated_at: :desc)
   end
 
   def show
@@ -37,7 +37,7 @@ class Admin::PropertiesController < Admin::BaseController
   private
 
   def set_property
-    @property = Property.find(params.expect(:id))
+    @property = Property.visible_to(Current.user).find(params.expect(:id))
   end
 
   def property_params
