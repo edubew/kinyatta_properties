@@ -28,4 +28,9 @@ class PropertyTest < ActiveSupport::TestCase
     assert_not property.valid?
     assert_includes property.errors.attribute_names, :agent
   end
+
+  test "agents see only their own listings and the owner sees all" do
+    assert_equal [ properties(:sample_house) ], Property.visible_to(users(:agent)).to_a
+    assert_equal Property.count, Property.visible_to(users(:owner)).count
+  end
 end
