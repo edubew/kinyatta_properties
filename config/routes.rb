@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
   root "properties#index"
 
   resources :properties, only: %i[index show] do
