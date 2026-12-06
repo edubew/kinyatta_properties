@@ -2,7 +2,7 @@ require "test_helper"
 
 class Admin::PropertiesControllerTest < ActionDispatch::IntegrationTest
   setup { sign_in_as users(:owner) }
-  
+
   test "lists properties" do
     get admin_properties_url
 
