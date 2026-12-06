@@ -12,4 +12,29 @@ class User < ApplicationRecord
   validates :email_address, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :phone, format: { with: /\A\+?\d{9,15}\z/, message: "should be a valid phone number" }
   validates :password, length: { minimum: 10 }, allow_nil: true
+
+  scope :active, -> { where(deactivated_at: nil) }
+
+  validate :owner_stays_active
+
+  def active?
+    deactivated_at.nil?
+  end
+
+  def deactivate!
+    transaction do
+      update!(deactivated_at: Time.current)
+      sessions.destroy_all
+    end
+  end
+
+  def reactivate!
+    update!(deactivated_at: nil)
+  end
+
+  private
+
+  def owner_stays_active
+    errors.add(:base, "The owner account cannot be deactivated") if owner? && deactivated_at.present?
+  end
 end
