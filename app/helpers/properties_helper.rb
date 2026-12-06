@@ -27,24 +27,24 @@ module PropertiesHelper
     digits = phone.to_s.gsub(/\D/, "")
     return if digits.blank?
 
-    diits.start_with?("0") ? "254#{digits.delete_prefix("0")}" : digits
+    digits.start_with?("0") ? "254#{digits.delete_prefix("0")}" : digits
   end
 
-  def agent_phone_digits
-    kenyan_international(Rails.configuration.x.agent_phone)
+  def agent_phone_digits(property)
+    kenyan_international(property.agent.phone)
   end
 
   def property_whatsapp_url(property)
-    phone = agent_phone_digits
+    phone = agent_phone_digits(property)
     return if phone.nil?
 
     text = "Hello, I'm interested in #{property.reference}: #{property.title}. Is it still available?"
     "https://wa.me/#{phone}?text=#{ERB::Util.url_encode(text)}"
   end
 
-  def agent_tel_url
-    phone = agent_phone_digits
-    return if phone.nil
+  def agent_tel_url(property)
+    phone = agent_phone_digits(property)
+    return if phone.nil?
 
     "tel:+#{phone}"
   end

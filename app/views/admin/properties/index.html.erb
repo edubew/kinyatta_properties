@@ -30,7 +30,7 @@
           </td>
           <td>
             <%= link_to property.title, admin_property_path(property) %>
-            <div class="muted"><%= property.location %> · <%= property.reference %></div>
+            <div class="muted"><%= property.location %> · <%= property.reference %> · <%= property.agent.name %></div>
           </td>
           <td><%= property.kind.humanize %></td>
           <td><%= property_price(property) %></td>

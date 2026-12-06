@@ -21,4 +21,11 @@ class PropertyTest < ActiveSupport::TestCase
 
     assert_not property.valid?
   end
+
+  test "needs an agent" do
+    property = Property.new(title: "SAMPLE", kind: "house", location: "Sample location")
+
+    assert_not property.valid?
+    assert_includes property.errors.attribute_names, :agent
+  end
 end
