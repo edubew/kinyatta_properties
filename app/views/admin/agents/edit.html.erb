@@ -1,0 +1,7 @@
+<% content_for :title, "Edit agent" %>
+
+<h1>Edit <%= @agent.name_was %></h1>
+
+<%= render "form". @agent, url: admin_agent_path(@agent) %>
+
+<p><%= link_to "Back to agents", admin_agents_path %></p>

@@ -12,6 +12,12 @@ Rails.application.routes.draw do
     root "dashboard#show"
     resources :properties, except: :destroy
     resources :enquiries, only: %i[index show update]
+    resources :agents, except: %i[show destroy] do
+      member do
+        patch :deactivate
+        patch :reactivate
+      end
+    end
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

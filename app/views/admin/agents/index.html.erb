@@ -1,0 +1,39 @@
+<% content_for :title, "Agents" %>
+
+<h1>Agents</h1>
+
+<p><%= link_to "Add an agent", new_admin_agent_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Role</th>
+      <th scope="col">Status</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @agents.each do |agent| %>
+      <tr>
+        <td><%= agent.name %></td>
+        <td><%= agent.email_address %></td>
+        <td><%= agent.phone %></td>
+        <td><%= agent.role.humanize %></td>
+        <td><%= agent.active? ? "Active" : "Deactivated" %></td>
+        <td>
+          <%= link_to "Edit", edit_admin_agent_path(agent) %>
+          <% unless agent.owner? %>
+            <% if agent.active? %>
+              <%= button_to "Deactivate", deactivate_admin_agent_path(agent), method: :patch %>
+            <% else %>
+              <%= button_to "Reactivate", reactivate_admin_agent_path(agent), method: :patch %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,39 @@
+<%= form_with model: agent, scope: :agent, url: url do |form| %>
+  <% if agent.errors.any? %>
+    <div class="flash flash--alert" role="alert">
+      <p>Please fix the following:</p>
+      <ul>
+        <% agent.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :email_address, "Email" %>
+    <%= form.email_field :email_address, required: true, autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :phone %>
+    <%= form.telephone_field :phone, required: true, autocomplete: "off" %>
+    <p class="muted">Used for the WhatsApp and Call buttons on this agent's listings. For example 0712 345 678 or +254 712 345 678.</p>
+  </div>
+
+  <div class="field">
+    <%= form.label :password, agent.new_record? ? "Starting password" : "New password" %>
+    <%= form.password_field :password, required: agent.new_record?, minlength: 10, autocomplete: "new-password" %>
+    <p class="muted">
+      At least 10 characters.
+      <%= "Leave blank to keep the current password." if agent.persisted? %>
+    </p>
+  </div>
+
+  <%= form.submit(agent.new_record? ? "Add agent" : "Save changes") %>
+<% end %>
