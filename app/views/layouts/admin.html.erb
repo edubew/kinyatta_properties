@@ -8,6 +8,9 @@
         <span class="badge badge--pending"><%= pending %></span>
       <% end %>
     <% end %>
+    <% if Current.user.owner? %>
+      <%= link_to "Agents", admin_agents_path %>
+    <% end %>
     <%= button_to "Sign out", session_path, method: :delete %>
   </nav>
 
