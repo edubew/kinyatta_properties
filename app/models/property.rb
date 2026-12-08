@@ -25,13 +25,13 @@ class Property < ApplicationRecord
   scope :visible_to, ->(user) { user.owner? ? all : where(agent: user) }
 
   def cover_photo
-    attachments = photos_attachments.to_a
+    attachments = photos_attachments.sort_by(&:id)
     attachments.find { |attachment| attachment.id == cover_photo_id } || attachments.first
   end
 
   def photos_cover_first
     cover = cover_photo
-    cover ? [ cover ] + (photos_attachments.to_a - [ cover ]) : []
+    cover ? [ cover ] + (photos_attachments.sort_by(&:id) - [ cover ]) : []
   end
 
   before_validation :clear_fields_for_other_kind
