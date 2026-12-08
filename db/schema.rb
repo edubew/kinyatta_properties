@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_205521) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_162822) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -77,6 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_205521) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "agent_id", null: false
+    t.bigint "cover_photo_id"
     t.index ["agent_id"], name: "index_properties_on_agent_id"
     t.index ["kind"], name: "index_properties_on_kind"
     t.index ["status"], name: "index_properties_on_status"
@@ -106,6 +107,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_205521) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "enquiries", "properties"
+  add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
   add_foreign_key "properties", "users", column: "agent_id"
   add_foreign_key "sessions", "users"
 end

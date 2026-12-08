@@ -10,7 +10,11 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#show"
-    resources :properties, except: :destroy
+    resources :properties, except: :destroy do
+      resources :photos, only: :destroy, controller: "property_photos" do
+        member { patch :cover }
+      end
+    end
     resources :enquiries, only: %i[index show update]
     resources :agents, except: %i[show destroy] do
       member do
