@@ -6,7 +6,7 @@
 
 <% if @property.photos.attached? %>
   <div class="photo-grid">
-    <% @property.photos.each_with_index do |photo, index| %>
+    <% @property.photos_cover_first.each_with_index do |photo, index| %>
       <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}", class: "listing-photo" %>
     <% end %>
   </div>

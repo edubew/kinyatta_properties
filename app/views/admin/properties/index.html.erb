@@ -25,7 +25,7 @@
         <tr>
           <td>
             <% if property.photos.attached? %>
-              <%= image_tag property.photos.first, alt: "", class: "listing-thumb" %>
+              <%= image_tag property.cover_photo, alt: "", class: "listing-thumb" %>
             <% end %>
           </td>
           <td>
