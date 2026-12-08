@@ -1,0 +1,20 @@
+<% photos = property.photos_cover_first %>
+<% if photos.any? %>
+  <section aria-labelledby="photos-heading">
+    <h2 id="photos-heading">Photos</h2>
+    <ul class="photo-manager">
+      <% photos.each do |photo| %>
+        <li>
+          <%= image_tag photo, alt: "Photo of #{property.title}", width: 160 %>
+          <% if photo == property.cover_photo %>
+            <p><strong>Cover photo</strong></p>
+          <% else %>
+            <%= button_to "Make cover", cover_admin_property_photo_path(property, photo), method: :patch %>
+          <% end %>
+          <%= button_to "Remove", admin_property_photo_path(property, photo), method: :delete,
+                form: { data: { turbo_confirm: "Remove this photo for good?" } } %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

@@ -24,6 +24,16 @@ class Property < ApplicationRecord
   belongs_to :agent, class_name: "User", inverse_of: :properties
   scope :visible_to, ->(user) { user.owner? ? all : where(agent: user) }
 
+  def cover_photo
+    attachments = photos_attachments.to_a
+    attachments.find { |attachment| attachment.id == cover_photo_id } || attachments.first
+  end
+
+  def photos_cover_first
+    cover = cover_photo
+    cover ? [ cover ] + (photos_attachments.to_a - [ cover ]) : []
+  end
+
   before_validation :clear_fields_for_other_kind
 
   validates :title, :location, presence: true
