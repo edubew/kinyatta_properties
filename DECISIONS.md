@@ -47,6 +47,7 @@
 **Context:** The client needs a tool he will use every day to manage listings, enquiries and follow-ups. A public site on its own looks good at the first presentation, but it goes stale if posting a listing is hard. A working tool he can try on his own phone during the presentation is more likely to win him over than mockups.
 
 **Options considered:**
+
 - Public site first: the most visible early result, but it would show sample listings with no way for the client to manage them, and the admin side would be squeezed in at the end.
 - Dashboard first: builds the part the client uses daily, and gives the public site real data to display once it is built.
 - Both together: splits the time across two halves, so neither would be finished enough to present.
@@ -54,3 +55,20 @@
 **Decision:** Build the agent dashboard first, in this order: layout and navigation, overview, property management, enquiries, then listing requests, contacts and follow-ups, then polish. The first milestone is one complete workflow: the agent adds a property, publishes it, an enquiry arrives, and the agent sees it in the dashboard.
 
 **Trade-offs:** There is little public-facing work to show early on. The first milestone still needs a minimal public listing page with an enquiry form, otherwise enquiries have nowhere to come from. The full public design (homepage, catalogue, listing details) waits until the dashboard workflow works
+
+## 6. Agent access, account lifecycle and roles
+
+**Context:** The owner oversees the entire operation, while agents manage their own listings and enquiries. Access must reflect these responsibilities
+
+**Options Considered:** Shared access for all agents or restrict access to their own records. Delete accounts when no longer needed or deactivate them. Allow self-registration or let the owner manage agent accounts.
+
+**Decision:**
+- Agents see only their own listings and enquiries on them and the owner sees everything
+- Every admin lookup starts from visible_to. Records belonging to another agent return 404, not 403, so their IDs cannot be used to probe for other agents' records.
+- Deactivation destroys open sessions, and account status is checked on every request so access is revoked immediately.
+- Deactivate accounts instead of deleting them. User#properties uses dependent: :restrict_with_error to prevent deletion while properties are associated with a user
+- The owner cannot be deactivated
+- Only the owner creates agent accounts. Roles are assigned by the application and cannot be set through the form
+- No "My account" password-change page; the owner sets starting password. No password reset by email.
+
+**Trade-offs:** Deactivated agents' listings remain assigned to them until the owner reassigns them. This requires manual intervention but preserves historical records. Password management also remains the owner's responsibility. The missing password features are intentional omissions, not bugs.
