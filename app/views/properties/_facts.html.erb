@@ -10,7 +10,7 @@
     <dd><%= property_land_size(property) || "Not stated" %></dd>
 
     <dt>Title</dt>
-    <dd><%= Propert::TITLE_TYPES.fetch(property.title_type, "Not stated") %></dd>
+    <dd><%= Property::TITLE_TYPES.fetch(property.title_type, "Not stated") %></dd>
 
     <dt>Road access</dt>
     <dd><%= property.road_access.presence || "Not stated" %></dd>
