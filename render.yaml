@@ -10,7 +10,7 @@ services:
     plan: free
     region: frankfurt
     buildCommand: bash bin/render-build.sh
-    startCommand: bin rails/server
+    startCommand: bin/rails server
     healthCheckPath: /up
     envVars:
       - key: DATABASE_URL
