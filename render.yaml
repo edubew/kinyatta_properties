@@ -1,0 +1,35 @@
+databases:
+  - name: leuk-db
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: leuk-properties
+    runtime: ruby
+    plan: free
+    region: frankfurt
+    buildCommand: bash bin/render-build.sh
+    startCommand: bin rails/server
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: leuk-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_NAME
+        sync: false
+      - key: OWNER_PHONE
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: PORT
+        value: 10000
+      - key: WEB_CONCURRENCY
+        value: 2

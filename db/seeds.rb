@@ -1,9 +1,16 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Records the app needs in every environment. Safe to run on every deploy.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# The owner account is the only way into the admin on a fresh database, so it is created here.
+# Credentials come from the environment, never from this file. An existing owner is left alone,
+# so a later deploy never resets a password.
+
+if ENV["OWNER_EMAIL"].present?
+  User.find_or_create_by!(email_address: ENV["OWNER_EMAIL"]) do |user|
+    user.name = ENV.fetch("OWNER_NAME")
+    user.phone = ENV.fetch("OWNER_PHONE")
+    user.password = ENV.fetch("OWNER_PASSWORD")
+    user.role = "owner"
+  end
+else
+  warn "Seeds: OWNER_EMAIL is not set, so no owner account was created."
+end
