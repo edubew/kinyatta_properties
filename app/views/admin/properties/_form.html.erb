@@ -1,142 +1,208 @@
 <%= form_with model: [:admin, property], class: "property-form" do |form| %>
+
   <% if property.errors.any? %>
-    <div class="form-errors" role="alert">
-      <p>Please fix <%= pluralize(property.errors.count, "problem") %> before saving:</p>
+    <div class="property-form__errors" role="alert">
+      <p>
+        Please fix <%= pluralize(property.errors.count, "problem") %>
+        before saving:
+      </p>
+
       <ul>
-        <% property.errors.full_messages.each do |messages| %>
-          <li><%= messages %></li>
+        <% property.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <fieldset>
-    <legend>Basics</legend>
+  <fieldset class="property-form__section">
+    <legend>Listing information</legend>
 
-    <% if Current.user.owner? %>
-      <div class="field">
-        <%= form.label :agent_id, "Listing agent" %>
-        <%= form.collection_select :agent_id, User.order(:name), :id, :name %>
+    <div class="property-form__fields">
+
+      <% if Current.user.owner? %>
+        <div class="property-form__field">
+          <%= form.label :agent_id, "Listing agent" %>
+          <%= form.collection_select :agent_id,
+              User.order(:name),
+              :id,
+              :name %>
+        </div>
+      <% end %>
+
+      <div class="property-form__field">
+        <%= form.label :title %>
+        <%= form.text_field :title, required: true %>
       </div>
-    <% end %>
 
-    <div class="field">
-      <%= form.label :title %>
-      <%= form.text_field :title, required: true %>
-    </div>
+      <% if property.land? %>
+        <%= form.hidden_field :kind %>
+      <% else %>
+        <div class="property-form__field">
+          <%= form.label :kind, "Property type" %>
+          <%= form.select :kind,
+              [["House", "house"], ["Apartment", "apartment"]] %>
+        </div>
+      <% end %>
 
-    <% if property.land? %>
-      <%= form.hidden_field :kind %>
-    <% else %>
-      <div class="field">
-        <%= form.label :kind, "Type" %>
-        <%= form.select :kind, [["House", "house"], ["Apartment", "apartment"]] %>
-      </div
-    <% end %>
+      <div class="property-form__field">
+        <%= form.label :location %>
+        <%= form.text_field :location,
+            required: true,
+            placeholder: "e.g. Kitengela, Kajiado" %>
+      </div>
 
-    <div class="field">
-      <%= form.label :location %>
-      <%= form.text_field :location, required: true, placeholder: "e.g. Kitengela, Kajiado" %>
-    </div>
+      <div class="property-form__field">
+        <%= form.label :price, "Asking price (KES)" %>
+        <%= form.number_field :price, min: 0, step: 1 %>
+        <small>Leave empty to show "Price on request".</small>
+      </div>
 
-    <div class="field">
-      <%= form.label :price, "Price (KES)" %>
-      <%= form.number_field :price, min: 0, step: 1 %>
-      <small>Leave empty to show "Price on request".</small>
-    </div>
-
-    <div class="field">
-      <%= form.label :description %>
-      <%= form.text_area :description, rows: 6 %>
     </div>
   </fieldset>
 
   <% if property.land? %>
-    <fieldset>
+    <fieldset class="property-form__section">
       <legend>Land details</legend>
 
-      <div class="field">
-        <%= form.label :land_size, "Size" %>
-        <%= form.number_field :land_size, min: 0, step: "any" %>
-      </div>
+      <div class="property-form__fields">
 
-      <div class="field">
-        <%= form.label :land_size_unit, "Unit" %>
-        <%= form.select :land_size_unit,
+        <div class="property-form__field">
+          <%= form.label :land_size, "Land size" %>
+          <%= form.number_field :land_size, min: 0, step: "any" %>
+        </div>
+
+        <div class="property-form__field">
+          <%= form.label :land_size_unit, "Measurement unit" %>
+          <%= form.select :land_size_unit,
               Property::LAND_SIZE_UNITS.map { |value, label| [label.capitalize, value] },
               include_blank: "Choose a unit" %>
-      </div>
+        </div>
 
-      <div class="field">
-        <%= form.label :title_type %>
-        <%= form.select :title_type, Property::TITLE_TYPES.invert, include_blank: "Not stated" %>
-      </div>
+        <div class="property-form__field">
+          <%= form.label :title_type %>
+          <%= form.select :title_type,
+              Property::TITLE_TYPES.map { |value, label| [label, value] },
+              include_blank: "Not stated" %>
+        </div>
 
-      <div class="field">
-        <%= form.label :road_access %>
-        <%= form.text_field :road_access, placeholder: "e.g. 300 m off the tarmac" %>
-      </div>
+        <div class="property-form__field">
+          <%= form.label :road_access %>
+          <%= form.text_field :road_access,
+              placeholder: "e.g. 300 m off the tarmac" %>
+        </div>
 
-      <div class="field">
-        <%= form.label :has_water, "Water" %>
-        <%= form.select :has_water, [["Yes", true], ["No", false]], include_blank: "Not stated" %>
-      </div>
+        <div class="property-form__field">
+          <%= form.label :has_water, "Water availability" %>
+          <%= form.select :has_water,
+              [["Yes", true], ["No", false]],
+              include_blank: "Not stated" %>
+        </div>
 
-      <div class="field">
-        <%= form.label :has_electricity, "Electricity" %>
-        <%= form.select :has_electricity, [["Yes", true], ["No", false]], include_blank: "Not stated" %>
+        <div class="property-form__field">
+          <%= form.label :has_electricity, "Electricity availability" %>
+          <%= form.select :has_electricity,
+              [["Yes", true], ["No", false]],
+              include_blank: "Not stated" %>
+        </div>
+
       </div>
     </fieldset>
   <% else %>
-    <fieldset>
-      <legend> Home Details </legend>
+    <fieldset class="property-form__section">
+      <legend>Home details</legend>
 
-      <div class="field">
-        <%= form.label :bedrooms %>
-        <%= form.number_field :bedrooms, min: 0, step: 1 %>
-      </div>
+      <div class="property-form__fields">
 
-      <div class="field">
-        <%= form.label :bathrooms %>
-        <%= form.number_field :bathrooms, min: 0, step: 1 %>
-      </div>
+        <div class="property-form__field">
+          <%= form.label :bedrooms %>
+          <%= form.number_field :bedrooms, min: 0, step: 1 %>
+        </div>
 
-      <div class="field">
-        <%= form.label :parking_spaces %>
-        <%= form.number_field :parking_spaces, min: 0, step: 1 %>
-      </div>
+        <div class="property-form__field">
+          <%= form.label :bathrooms %>
+          <%= form.number_field :bathrooms, min: 0, step: 1 %>
+        </div>
 
-      <div class="field">
-        <%= form.label :floor_area_sqm, "Floor area (m²)" %>
-        <%= form.number_field :floor_area_sqm, min: 0, step: 1 %>
+        <div class="property-form__field">
+          <%= form.label :parking_spaces %>
+          <%= form.number_field :parking_spaces, min: 0, step: 1 %>
+        </div>
+
+        <div class="property-form__field">
+          <%= form.label :floor_area_sqm, "Floor area (m²)" %>
+          <%= form.number_field :floor_area_sqm, min: 0, step: 1 %>
+        </div>
+
       </div>
     </fieldset>
   <% end %>
 
-  <fieldset>
+  <fieldset class="property-form__section">
+    <legend>Description</legend>
+
+    <div class="property-form__field property-form__field--wide">
+      <%= form.label :description, "Property description" %>
+      <%= form.text_area :description,
+          rows: 7,
+          placeholder: "Describe the property, its features and surroundings..." %>
+      <small>
+        Include useful details that will help a prospective buyer understand the property.
+      </small>
+    </div>
+  </fieldset>
+
+  <fieldset class="property-form__section">
     <legend>Photos</legend>
-    #  Keep already saved photos
-    <% property.photos.select { |photo| photo.blob.persisted? }.each do |photo| %>
-      <%= form.hidden_field :photos, multiple: true, value: photo.signed_id %>
-    <% end %>
-    <%= form.file_field :photos, multiple: true, accept: Property::PHOTO_TYPES.join(",") %>
-    <small>JPEG, PNG, or WebP. New photos are added to the ones already saved.</small>
+
+    <div class="property-form__field property-form__field--wide">
+      <%= form.label :photos, "Upload property photos" %>
+
+      <% property.photos.select { |photo| photo.blob.persisted? }.each do |photo| %>
+        <%= form.hidden_field :photos,
+            multiple: true,
+            value: photo.signed_id %>
+      <% end %>
+
+      <%= form.file_field :photos,
+          multiple: true,
+          accept: Property::PHOTO_TYPES.join(",") %>
+
+      <small>
+        JPEG, PNG or WebP. New photos are added to the existing photos.
+        You can choose the cover photo and remove photos below when editing.
+      </small>
+    </div>
   </fieldset>
 
-  <fieldset>
-    <legend>Availability</legend>
+  <fieldset class="property-form__section">
+    <legend>Availability and publication</legend>
 
-    <div class="field">
-      <%= form.label :status %>
-      <%= form.select :status, Property.statuses.keys.map { |status| [status.humanize, status] } %>
-    </div>
+    <div class="property-form__fields">
 
-    <div class="field">
-      <%= form.label :confirmed_available_on, "Confirmed available on" %>
-      <%= form.date_field :confirmed_available_on %>
+      <div class="property-form__field">
+        <%= form.label :status, "Listing status" %>
+        <%= form.select :status,
+            Property.statuses.keys.map { |status| [status.humanize, status] } %>
+      </div>
+
+      <div class="property-form__field">
+        <%= form.label :confirmed_available_on, "Confirmed available on" %>
+        <%= form.date_field :confirmed_available_on %>
+      </div>
+
     </div>
   </fieldset>
 
-  <%= form.submit "Save listing" %>
+  <div class="property-form__actions">
+    <%= link_to "Cancel",
+        cancel_path,
+        class: "admin-button admin-button--secondary" %>
+
+    <%= form.submit(
+        property.persisted? ? "Save changes" : "Create listing",
+        class: "admin-button admin-button--primary"
+    ) %>
+  </div>
 
 <% end %>

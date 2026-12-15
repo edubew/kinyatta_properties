@@ -1,32 +1,125 @@
 <% content_for :title, @property.title %>
+<% photos = @property.photos_cover_first %>
 
-<header class="page-header">
-  <div>
-    <p class="muted"><%= @property.reference %> · <%= @property.kind.humanize %></p>
-    <h1><%= @property.title %></h1>
-    <span class="badge badge--<%= @property.status %>"><%= @property.status.humanize %></span>
+<div class="property-detail">
+  <header class="admin-page__heading property-detail__heading">
+    <div>
+      <p class="admin-eyebrow">LISTING DETAILS</p>
+
+      <h1 class="admin-page__title"><%= @property.title %></h1>
+
+      <p class="admin-page__intro">
+        <%= @property.location %>
+        &middot;
+        <%= @property.kind.humanize %>
+        &middot;
+        <%= @property.reference %>
+      </p>
+
+      <span class="badge badge--<%= @property.status %>">
+        <%= @property.status.humanize %>
+      </span>
+    </div>
+
+    <div class="property-detail__actions">
+      <%= link_to "Back to listings",
+          admin_properties_path,
+          class: "admin-button admin-button--secondary" %>
+
+      <%= link_to "Edit listing",
+          edit_admin_property_path(@property),
+          class: "admin-button admin-button--primary" %>
+    </div>
+  </header>
+
+  <div class="property-detail__layout">
+    <div class="property-detail__main">
+
+      <section class="admin-panel property-detail__gallery-panel"
+               aria-labelledby="gallery-heading">
+
+        <div class="admin-panel__header">
+          <div>
+            <h2 class="admin-panel__title" id="gallery-heading">
+              Property photos
+            </h2>
+            <p class="admin-panel__description">
+              The selected cover photo appears first.
+            </p>
+          </div>
+        </div>
+
+        <% if photos.any? %>
+          <div class="property-gallery">
+            <%= image_tag photos.first,
+                alt: @property.title,
+                class: "property-gallery__main" %>
+
+            <% if photos.size > 1 %>
+              <div class="property-gallery__thumbnails">
+                <% photos.drop(1).each_with_index do |photo, index| %>
+                  <%= image_tag photo,
+                      alt: "#{@property.title}, photo #{index + 2}",
+                      class: "property-gallery__thumbnail",
+                      loading: "lazy" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="property-gallery__empty">
+            <span>PROPERTY PHOTOS</span>
+            <p>No photos have been added to this listing yet.</p>
+
+            <%= link_to "Add photos",
+                edit_admin_property_path(@property),
+                class: "admin-button admin-button--secondary" %>
+          </div>
+        <% end %>
+      </section>
+
+      <section class="admin-panel property-detail__description"
+               aria-labelledby="description-heading">
+
+        <h2 class="admin-panel__title" id="description-heading">
+          Description
+        </h2>
+
+        <% if @property.description.present? %>
+          <div class="property-detail__description-content">
+            <%= simple_format(@property.description) %>
+          </div>
+        <% else %>
+          <p class="property-detail__empty">
+            No description has been added yet.
+          </p>
+        <% end %>
+      </section>
+
+    </div>
+
+    <aside class="property-detail__aside">
+      <section class="admin-panel">
+
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title">Listing information</h2>
+        </div>
+
+        <%= render "properties/facts", property: @property %>
+
+        <div class="property-detail__meta">
+          <p>
+            <span>Listed by</span>
+            <strong><%= @property.agent.name %></strong>
+          </p>
+
+          <p>
+            <span>Last updated</span>
+            <strong><%= l(@property.updated_at.to_date, format: :long) %></strong>
+          </p>
+        </div>
+
+      </section>
+    </aside>
   </div>
-  <div class="page-header__actions">
-    <%= link_to "Edit", edit_admin_property_path(@property) %>
-  </div>
-</header>
-
-<%= render "properties/facts", property: @property %>
-
-<% if @property.description.present? %>
-  <h2>Description</h2>
-  <%= simple_format(@property.description) %>
-<% end %>
-
-<h2>Photos</h2>
-<% if @property.photos.attached? %>
-  <div class="photo-grid">
-    <% @property.photos_cover_first.each_with_index do |photo, index| %>
-      <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}", class: "listing-photo" %>
-    <% end %>
-  </div>
-<% else %>
-  <p>No photos yet.</p>
-<% end %>
-
-<p><%= link_to "Back to listings", admin_properties_path %></p>
+</div>

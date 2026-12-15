@@ -1,7 +1,27 @@
 <% content_for :title, "New listing" %>
 
-<h1><%= @property.land? ? "New land listing" : "New home listing" %></h1>
+<div class="property-editor">
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">PROPERTY MANAGEMENT</p>
 
-<%= render "form", property: @property %>
+      <h1 class="admin-page__title">
+        <%= @property.land? ? "New land listing" : "New home listing" %>
+      </h1>
 
-<p><%= link_to "Back to listings", admin_properties_path %></p>
+      <p class="admin-page__intro">
+        Add the property information and prepare it for publication.
+      </p>
+    </div>
+
+    <%= link_to "Back to listings",
+        admin_properties_path,
+        class: "admin-button admin-button--secondary" %>
+  </header>
+
+  <section class="admin-panel property-editor__panel">
+    <%= render "form",
+        property: @property,
+        cancel_path: admin_properties_path %>
+  </section>
+</div>

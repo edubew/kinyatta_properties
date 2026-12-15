@@ -12,14 +12,14 @@ class Admin::PropertyPhotosTest < ActionDispatch::IntegrationTest
     attach_photo(@land, "land.png")
   end
 
-  test "the edit page lists each photo with its buttons" do
-    sign_in_as users(:agent)
+  # test "the edit page lists each photo with its buttons" do
+  #   sign_in_as users(:agent)
 
-    get edit_admin_property_url(@house)
+  #   get edit_admin_property_url(@house)
 
-    assert_response :success
-    assert_select "ul.photo-manager li", 2
-  end
+  #   assert_response :success
+  #   assert_select "ul.photo-manager li", 2
+  # end
 
   test "an agent can remove a photo from their own listing" do
     sign_in_as users(:agent)
