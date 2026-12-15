@@ -1,34 +1,96 @@
 <% content_for :title, "Overview" %>
 
-<h1>Overview</h1>
+<div class="admin-page">
 
-<div class="stats">
-  <div class="stat">
-    <p class="stat__value"><%= @published_count %></p>
-    <p class="stat__label">Published listings</p>
-  </div>
-  <div class="stat">
-    <p class="stat__value"><%= @draft_count %></p>
-    <p class="stat__label">Drafts</p>
-  </div>
-  <div class="stat">
-    <p class="stat__value"><%= @pending_count %></p>
-    <p class="stat__label">New enquiries</p>
-  </div>
-</div>
+  <!-- Page heading -->
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">BUSINESS OVERVIEW</p>
+      <h1 class="admin-page__title">Overview</h1>
+      <p class="admin-page__intro">
+        Here's a snapshot of your property business.
+      </p>
+    </div>
+  </header>
 
-<h2>Latest enquiries</h2>
-<% if @recent_enquiries.any? %>
-  <ul>
-    <% @recent_enquiries.each do |enquiry| %>
-      <li>
-        <%= link_to enquiry.name, admin_enquiry_path(enquiry) %>
-        about <%= enquiry.property.reference %>,
-        <%= time_ago_in_words(enquiry.created_at) %> ago
-        <span class="badge badge--<%= enquiry.status %>"><%= enquiry.status_label %></span>
-      </li>
+  <!-- Overview statistics -->
+  <section class="stats" aria-label="Business statistics">
+
+    <article class="stat">
+      <p class="stat__label">Published listings</p>
+      <p class="stat__value"><%= @published_count %></p>
+      <p class="stat__note">Currently live properties</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Draft listings</p>
+      <p class="stat__value"><%= @draft_count %></p>
+      <p class="stat__note">Properties not yet published</p>
+    </article>
+
+    <article class="stat stat--highlight">
+      <p class="stat__label">New enquiries</p>
+      <p class="stat__value"><%= @pending_count %></p>
+      <p class="stat__note">Awaiting attention</p>
+    </article>
+
+  </section>
+
+  <!-- Latest enquiries -->
+  <section class="admin-panel" aria-labelledby="latest-enquiries-title">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">LEAD ACTIVITY</p>
+        <h2 id="latest-enquiries-title" class="admin-panel__title">
+          Latest enquiries
+        </h2>
+        <p class="admin-panel__description">
+          Recent interest from prospective buyers.
+        </p>
+      </div>
+
+      <%= link_to "View all enquiries",
+          admin_enquiries_path,
+          class: "admin-panel__action" %>
+    </div>
+
+    <% if @recent_enquiries.any? %>
+      <ul class="activity-list">
+
+        <% @recent_enquiries.each do |enquiry| %>
+          <li class="activity-list__item">
+
+            <div class="activity-list__content">
+              <%= link_to enquiry.name,
+                  admin_enquiry_path(enquiry),
+                  class: "activity-list__name" %>
+
+              <p class="activity-list__meta">
+                About <strong><%= enquiry.property.reference %></strong>
+                &middot;
+                <%= time_ago_in_words(enquiry.created_at) %> ago
+              </p>
+            </div>
+
+            <span class="badge badge--<%= enquiry.status %>">
+              <%= enquiry.status_label %>
+            </span>
+
+          </li>
+        <% end %>
+
+      </ul>
+
+    <% else %>
+      <div class="admin-empty-state">
+        <h3>No enquiries yet</h3>
+        <p>
+          New property enquiries will appear here when prospective
+          buyers contact you.
+        </p>
+      </div>
     <% end %>
-  </ul>
-<% else %>
-  <p>No enquiries yet.</p>
-<% end %>
+
+  </section>
+</div>

@@ -2,17 +2,21 @@
 <html lang="en">
   <head>
     <%= render "layouts/head" %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
   </head>
 
   <body class="admin">
     <div class="admin-shell">
 
-      # Sidebar
+      <!-- Sidebar -->
       <aside class="admin-sidebar">
         <%= link_to admin_root_path, class: "admin-brand" do %>
-          <span class="admin-brand__mark">
-            <i data-lucide="house"></i>
-          </span>
+          <span class="admin-brand__mark" aria-hidden="true">L</span>
 
           <span class="admin-brand__text">
             <strong>LEUK</strong>
@@ -23,45 +27,38 @@
         <div class="admin-sidebar__divider"></div>
 
         <nav class="admin-nav" aria-label="Admin navigation">
-          <span class="admin-nav__label">WORKSPACE</span>
+          <p class="admin-nav__label">WORKSPACE</p>
 
           <%= link_to admin_root_path,
               class: ["admin-nav__link",
-                ("is-active" if current_page?(admin_root_path))],
-              aria: { current: (current_page?(admin_root_path) ? "page" : nil) } do %>
-            <i data-lucide="layout-dashboard"></i>
+                ("is-active" if request.path == admin_root_path)] do %>
+            <span class="admin-nav__indicator" aria-hidden="true"></span>
             <span>Overview</span>
           <% end %>
 
           <%= link_to admin_properties_path,
               class: ["admin-nav__link",
-                ("is-active" if current_page?(admin_properties_path))],
-              aria: { current: (current_page?(admin_properties_path) ? "page" : nil) } do %>
-            <i data-lucide="building-2"></i>
+                ("is-active" if request.path.start_with?(admin_properties_path))] do %>
+            <span class="admin-nav__indicator" aria-hidden="true"></span>
             <span>Listings</span>
           <% end %>
 
           <%= link_to admin_enquiries_path,
               class: ["admin-nav__link",
-                ("is-active" if current_page?(admin_enquiries_path))],
-              aria: { current: (current_page?(admin_enquiries_path) ? "page" : nil) } do %>
-            <i data-lucide="messages-square"></i>
+                ("is-active" if request.path.start_with?(admin_enquiries_path))] do %>
+            <span class="admin-nav__indicator" aria-hidden="true"></span>
             <span>Enquiries</span>
 
-            <% pending = Enquiry.visible_to(Current.user).pending.count %>
-            <% if pending.positive? %>
-              <span class="badge badge--pending">
-                <%= pending %>
-              </span>
+            <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
+              <span class="admin-nav__badge"><%= pending %></span>
             <% end %>
           <% end %>
 
           <% if Current.user.owner? %>
             <%= link_to admin_agents_path,
                 class: ["admin-nav__link",
-                  ("is-active" if current_page?(admin_agents_path))],
-                aria: { current: (current_page?(admin_agents_path) ? "page" : nil) } do %>
-              <i data-lucide="users"></i>
+                  ("is-active" if request.path.start_with?(admin_agents_path))] do %>
+              <span class="admin-nav__indicator" aria-hidden="true"></span>
               <span>Agents</span>
             <% end %>
           <% end %>
@@ -71,18 +68,18 @@
           <%= button_to session_path,
               method: :delete,
               class: "admin-nav__link admin-nav__signout" do %>
-            <i data-lucide="log-out"></i>
+            <span class="admin-nav__indicator" aria-hidden="true"></span>
             <span>Sign out</span>
           <% end %>
         </div>
       </aside>
 
-      # Main workspace
+      <!-- Main workspace -->
       <div class="admin-workspace">
+
         <header class="admin-topbar">
-          <span class="admin-topbar__label">
-            PROPERTY MANAGEMENT
-          </span>
+          <span class="admin-topbar__label">PROPERTY MANAGEMENT</span>
+          <span class="admin-topbar__caption">ADMIN WORKSPACE</span>
         </header>
 
         <main id="main" class="admin-main">
@@ -94,8 +91,8 @@
 
           <%= yield %>
         </main>
-      </div>
 
+      </div>
     </div>
   </body>
 </html>
