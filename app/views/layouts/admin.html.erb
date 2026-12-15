@@ -5,26 +5,97 @@
   </head>
 
   <body class="admin">
-    <nav class="admin-nav" aria-label="Admin">
-      <%= link_to "Overview", admin_root_path %>
-      <%= link_to "Listings", admin_properties_path %>
-      <%= link_to admin_enquiries_path do %>
-        Enquiries
-        <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
-          <span class="badge badge--pending"><%= pending %></span>
-        <% end %>
-      <% end %>
-      <% if Current.user.owner? %>
-        <%= link_to "Agents", admin_agents_path %>
-      <% end %>
-      <%= button_to "Sign out", session_path, method: :delete %>
-    </nav>
+    <div class="admin-shell">
 
-    <main id="main" class="admin-main">
-      <% flash.each do |type, message| %>
-        <p class="flash flash--<%= type %>" role="status"><%= message %></p>
-      <% end %>
-      <%= yield %>
-    </main>
+      # Sidebar
+      <aside class="admin-sidebar">
+        <%= link_to admin_root_path, class: "admin-brand" do %>
+          <span class="admin-brand__mark">
+            <i data-lucide="house"></i>
+          </span>
+
+          <span class="admin-brand__text">
+            <strong>LEUK</strong>
+            <small>PROPERTIES</small>
+          </span>
+        <% end %>
+
+        <div class="admin-sidebar__divider"></div>
+
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <span class="admin-nav__label">WORKSPACE</span>
+
+          <%= link_to admin_root_path,
+              class: ["admin-nav__link",
+                ("is-active" if current_page?(admin_root_path))],
+              aria: { current: (current_page?(admin_root_path) ? "page" : nil) } do %>
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+          <% end %>
+
+          <%= link_to admin_properties_path,
+              class: ["admin-nav__link",
+                ("is-active" if current_page?(admin_properties_path))],
+              aria: { current: (current_page?(admin_properties_path) ? "page" : nil) } do %>
+            <i data-lucide="building-2"></i>
+            <span>Listings</span>
+          <% end %>
+
+          <%= link_to admin_enquiries_path,
+              class: ["admin-nav__link",
+                ("is-active" if current_page?(admin_enquiries_path))],
+              aria: { current: (current_page?(admin_enquiries_path) ? "page" : nil) } do %>
+            <i data-lucide="messages-square"></i>
+            <span>Enquiries</span>
+
+            <% pending = Enquiry.visible_to(Current.user).pending.count %>
+            <% if pending.positive? %>
+              <span class="badge badge--pending">
+                <%= pending %>
+              </span>
+            <% end %>
+          <% end %>
+
+          <% if Current.user.owner? %>
+            <%= link_to admin_agents_path,
+                class: ["admin-nav__link",
+                  ("is-active" if current_page?(admin_agents_path))],
+                aria: { current: (current_page?(admin_agents_path) ? "page" : nil) } do %>
+              <i data-lucide="users"></i>
+              <span>Agents</span>
+            <% end %>
+          <% end %>
+        </nav>
+
+        <div class="admin-sidebar__footer">
+          <%= button_to session_path,
+              method: :delete,
+              class: "admin-nav__link admin-nav__signout" do %>
+            <i data-lucide="log-out"></i>
+            <span>Sign out</span>
+          <% end %>
+        </div>
+      </aside>
+
+      # Main workspace
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <span class="admin-topbar__label">
+            PROPERTY MANAGEMENT
+          </span>
+        </header>
+
+        <main id="main" class="admin-main">
+          <% flash.each do |type, message| %>
+            <p class="flash flash--<%= type %>" role="status">
+              <%= message %>
+            </p>
+          <% end %>
+
+          <%= yield %>
+        </main>
+      </div>
+
+    </div>
   </body>
 </html>
