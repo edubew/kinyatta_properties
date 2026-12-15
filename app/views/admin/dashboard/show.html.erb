@@ -1,3 +1,4 @@
+
 <% content_for :title, "Overview" %>
 
 <div class="admin-page">
@@ -5,16 +6,24 @@
   <!-- Page heading -->
   <header class="admin-page__heading">
     <div>
-      <p class="admin-eyebrow">BUSINESS OVERVIEW</p>
+      <p class="admin-eyebrow">YOUR PROPERTY BUSINESS</p>
       <h1 class="admin-page__title">Overview</h1>
       <p class="admin-page__intro">
-        Here's a snapshot of your property business.
+        Welcome back, <%= Current.user.name %>.
+        Here's what's happening with your properties.
       </p>
     </div>
+
+    <%= link_to new_admin_property_path,
+        class: "admin-button admin-button--primary" do %>
+      <span aria-hidden="true">+</span>
+      Add listing
+    <% end %>
   </header>
 
-  <!-- Overview statistics -->
-  <section class="stats" aria-label="Business statistics">
+
+  <!-- Business statistics -->
+  <section class="stats" aria-label="Business summary">
 
     <article class="stat">
       <p class="stat__label">Published listings</p>
@@ -25,7 +34,7 @@
     <article class="stat">
       <p class="stat__label">Draft listings</p>
       <p class="stat__value"><%= @draft_count %></p>
-      <p class="stat__note">Properties not yet published</p>
+      <p class="stat__note">Not yet published</p>
     </article>
 
     <article class="stat stat--highlight">
@@ -34,63 +43,241 @@
       <p class="stat__note">Awaiting attention</p>
     </article>
 
+    <article class="stat">
+      <p class="stat__label">Archived listings</p>
+      <p class="stat__value"><%= @archived_count %></p>
+      <p class="stat__note">Previously listed properties</p>
+    </article>
+
   </section>
 
-  <!-- Latest enquiries -->
-  <section class="admin-panel" aria-labelledby="latest-enquiries-title">
 
-    <div class="admin-panel__header">
-      <div>
-        <p class="admin-eyebrow">LEAD ACTIVITY</p>
-        <h2 id="latest-enquiries-title" class="admin-panel__title">
-          Latest enquiries
-        </h2>
-        <p class="admin-panel__description">
-          Recent interest from prospective buyers.
-        </p>
+  <!-- Enquiries and pipeline -->
+  <div class="dashboard-grid">
+
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">CUSTOMER ACTIVITY</p>
+          <h2 class="admin-panel__title">Latest enquiries</h2>
+          <p class="admin-panel__description">
+            Recent interest from prospective buyers.
+          </p>
+        </div>
+
+        <%= link_to "View all",
+            admin_enquiries_path,
+            class: "admin-panel__action" %>
       </div>
 
-      <%= link_to "View all enquiries",
-          admin_enquiries_path,
-          class: "admin-panel__action" %>
-    </div>
+      <% if @recent_enquiries.any? %>
+        <ul class="enquiry-list">
 
-    <% if @recent_enquiries.any? %>
-      <ul class="activity-list">
+          <% @recent_enquiries.each do |enquiry| %>
+            <li class="enquiry-list__item">
 
-        <% @recent_enquiries.each do |enquiry| %>
-          <li class="activity-list__item">
+              <div class="enquiry-list__details">
+                <%= link_to enquiry.name,
+                    admin_enquiry_path(enquiry),
+                    class: "enquiry-list__name" %>
 
-            <div class="activity-list__content">
-              <%= link_to enquiry.name,
-                  admin_enquiry_path(enquiry),
-                  class: "activity-list__name" %>
+                <p class="enquiry-list__meta">
+                  <%= enquiry.property.reference %>
+                  &middot;
+                  <%= time_ago_in_words(enquiry.created_at) %> ago
+                </p>
+              </div>
 
-              <p class="activity-list__meta">
-                About <strong><%= enquiry.property.reference %></strong>
-                &middot;
-                <%= time_ago_in_words(enquiry.created_at) %> ago
-              </p>
-            </div>
+              <span class="badge badge--<%= enquiry.status %>">
+                <%= enquiry.status_label %>
+              </span>
 
-            <span class="badge badge--<%= enquiry.status %>">
-              <%= enquiry.status_label %>
+            </li>
+          <% end %>
+
+        </ul>
+      <% else %>
+        <div class="admin-empty-state">
+          <h3>No enquiries yet</h3>
+          <p>
+            New buyer enquiries will appear here when someone
+            contacts you about a property.
+          </p>
+        </div>
+      <% end %>
+    </section>
+
+
+    <!-- Enquiry pipeline -->
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">LEAD MANAGEMENT</p>
+          <h2 class="admin-panel__title">Enquiry pipeline</h2>
+          <p class="admin-panel__description">
+            An overview of your enquiry statuses.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-total">
+        <strong><%= @enquiry_total %></strong>
+        <span>Total enquiries</span>
+      </div>
+
+      <% [
+        ["pending", "New"],
+        ["contacted", "Contacted"],
+        ["closed", "Closed"]
+      ].each do |status, label| %>
+
+        <% count = @enquiry_counts.fetch(status, 0) %>
+
+        <% percentage = @enquiry_total.positive? ?
+             (count.to_f / @enquiry_total * 100).round : 0 %>
+
+        <div class="pipeline-row">
+
+          <div class="pipeline-row__header">
+            <span class="pipeline-row__label"><%= label %></span>
+            <strong><%= count %></strong>
+          </div>
+
+          <div
+            class="pipeline-track"
+            role="progressbar"
+            aria-label="<%= label %> enquiries"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="<%= percentage %>">
+
+            <span
+              class="pipeline-track__fill pipeline-track__fill--<%= status %>"
+              style="--bar-width: <%= percentage %>%">
             </span>
+          </div>
 
-          </li>
-        <% end %>
+        </div>
+      <% end %>
+    </section>
 
-      </ul>
+  </div>
 
-    <% else %>
-      <div class="admin-empty-state">
-        <h3>No enquiries yet</h3>
-        <p>
-          New property enquiries will appear here when prospective
-          buyers contact you.
-        </p>
+
+  <!-- Property listings and inventory -->
+  <div class="dashboard-grid dashboard-grid--secondary">
+
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">PROPERTY PORTFOLIO</p>
+          <h2 class="admin-panel__title">Recently updated listings</h2>
+          <p class="admin-panel__description">
+            Your latest property updates.
+          </p>
+        </div>
+
+        <%= link_to "View all",
+            admin_properties_path,
+            class: "admin-panel__action" %>
       </div>
-    <% end %>
 
-  </section>
+      <% if @recent_listings.any? %>
+        <ul class="dashboard-listings">
+
+          <% @recent_listings.each do |property| %>
+            <li class="dashboard-listing">
+
+              <div class="dashboard-listing__media">
+                <% if property.photos.attached? %>
+                  <%= image_tag property.cover_photo,
+                      alt: "",
+                      class: "dashboard-listing__image",
+                      loading: "lazy" %>
+                <% else %>
+                  <div
+                    class="dashboard-listing__placeholder"
+                    aria-hidden="true">
+                    <%= property.kind.first.upcase %>
+                  </div>
+                <% end %>
+              </div>
+
+              <div class="dashboard-listing__details">
+                <%= link_to property.title,
+                    admin_property_path(property),
+                    class: "dashboard-listing__title" %>
+
+                <p class="dashboard-listing__location">
+                  <%= property.location %>
+                  &middot;
+                  <%= property.reference %>
+                </p>
+
+                <div class="dashboard-listing__meta">
+                  <strong><%= property_price(property) %></strong>
+
+                  <span class="badge badge--<%= property.status %>">
+                    <%= property.status.humanize %>
+                  </span>
+                </div>
+              </div>
+
+            </li>
+          <% end %>
+
+        </ul>
+      <% else %>
+        <div class="admin-empty-state">
+          <h3>No listings yet</h3>
+          <p>Add a property to start building your portfolio.</p>
+        </div>
+      <% end %>
+    </section>
+
+
+    <!-- Published properties by type -->
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">INVENTORY</p>
+          <h2 class="admin-panel__title">Published inventory</h2>
+          <p class="admin-panel__description">
+            Distribution of your published properties.
+          </p>
+        </div>
+      </div>
+
+      <% [
+        ["house", "Houses"],
+        ["apartment", "Apartments"],
+        ["land", "Land"]
+      ].each do |kind, label| %>
+
+        <% count = @published_by_kind.fetch(kind, 0) %>
+
+        <% percentage = @published_count.positive? ?
+             (count.to_f / @published_count * 100).round : 0 %>
+
+        <div class="inventory-row">
+
+          <div class="inventory-row__header">
+            <span><%= label %></span>
+            <strong><%= count %></strong>
+          </div>
+
+          <div class="inventory-track">
+            <span
+              class="inventory-track__fill"
+              style="--bar-width: <%= percentage %>%">
+            </span>
+          </div>
+
+        </div>
+      <% end %>
+
+    </section>
+
+  </div>
+
 </div>

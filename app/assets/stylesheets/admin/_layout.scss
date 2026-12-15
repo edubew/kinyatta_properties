@@ -218,19 +218,30 @@ body.admin :focus-visible {
   font-weight: 700;
 }
 
-.admin-nav__indicator {
-  width: 6px;
-  height: 6px;
+.admin-nav__icon {
+  display: block;
 
-  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
 
-  border-radius: 50%;
-  background: rgba(243, 239, 232, 0.35);
+  flex: 0 0 19px;
+
+  color: currentColor;
+
+  transition: color 160ms ease, transform 160ms ease;
 }
 
-.admin-nav__link.is-active .admin-nav__indicator {
-  background: #d98a6f;
-  box-shadow: 0 0 0 3px rgba(166, 83, 60, 0.18);
+.admin-nav__link:hover .admin-nav__icon {
+  color: #e3a18a;
+  transform: translateX(2px);
+}
+
+.admin-nav__link.is-active .admin-nav__icon {
+  color: #e3a18a;
+}
+
+.admin-nav__link > span:not(.admin-nav__badge) {
+  flex: 1;
 }
 
 .admin-nav__badge {

@@ -45,21 +45,21 @@
                   class: ["admin-nav__link",
                     ("is-active" if request.path == admin_root_path)],
                   aria: { current: (request.path == admin_root_path ? "page" : nil) } do %>
-                <span class="admin-nav__indicator" aria-hidden="true"></span>
+                <%= render "admin/shared/icon", name: "overview" %>
                 <span>Overview</span>
               <% end %>
 
               <%= link_to admin_properties_path,
                   class: ["admin-nav__link",
                     ("is-active" if request.path.start_with?(admin_properties_path))] do %>
-                <span class="admin-nav__indicator" aria-hidden="true"></span>
+                <%= render "admin/shared/icon", name: "listings" %>
                 <span>Listings</span>
               <% end %>
 
               <%= link_to admin_enquiries_path,
                   class: ["admin-nav__link",
                     ("is-active" if request.path.start_with?(admin_enquiries_path))] do %>
-                <span class="admin-nav__indicator" aria-hidden="true"></span>
+                <%= render "admin/shared/icon", name: "enquiries" %>
                 <span>Enquiries</span>
 
                 <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
@@ -71,7 +71,7 @@
                 <%= link_to admin_agents_path,
                     class: ["admin-nav__link",
                       ("is-active" if request.path.start_with?(admin_agents_path))] do %>
-                  <span class="admin-nav__indicator" aria-hidden="true"></span>
+                  <%= render "admin/shared/icon", name: "agents" %>
                   <span>Agents</span>
                 <% end %>
               <% end %>
@@ -81,7 +81,7 @@
               <%= button_to session_path,
                   method: :delete,
                   class: "admin-nav__link admin-nav__signout" do %>
-                <span class="admin-nav__indicator" aria-hidden="true"></span>
+                <%= render "admin/shared/icon", name: "sign-out" %>
                 <span>Sign out</span>
               <% end %>
             </div>
