@@ -1,3 +1,4 @@
+
 class Admin::DashboardController < Admin::BaseController
   def show
     listings = Property.visible_to(Current.user)
@@ -11,7 +12,7 @@ class Admin::DashboardController < Admin::BaseController
 
     # Enquiry overview
     @enquiry_counts = enquiries.group(:status).count
-    @pending_count = @enquiries_counts.fetch("pending", 0)
+    @pending_count = @enquiry_counts.fetch("pending", 0)
     @enquiry_total = @enquiry_counts.values.sum
 
     # Recent business activity
