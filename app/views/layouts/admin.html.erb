@@ -63,7 +63,7 @@
                 <span>Enquiries</span>
 
                 <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
-                  <span class="admin-nav__badge"><%= pending %></span>
+                  <span class="admin-nav__badge badge--pending"><%= pending %></span>
                 <% end %>
               <% end %>
 
