@@ -1,10 +1,31 @@
 <% content_for :title, "Edit #{@property.title}" %>
 
-<h1>Edit listing</h1>
-<p class="muted"><%= @property.reference %></p>
+<div class="property-editor">
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">PROPERTY MANAGEMENT</p>
 
-<%= render "form", property: @property %>
+      <h1 class="admin-page__title">Edit listing</h1>
 
-<p><%= link_to "Back to listing", admin_property_path(@property) %></p>
+      <p class="admin-page__intro">
+        <%= @property.title %>
+        &middot;
+        <%= @property.reference %>
+      </p>
+    </div>
 
-<%= render "photos", property: @property %>
+    <%= link_to "View listing",
+        admin_property_path(@property),
+        class: "admin-button admin-button--secondary" %>
+  </header>
+
+  <section class="admin-panel property-editor__panel">
+    <%= render "form",
+        property: @property,
+        cancel_path: admin_property_path(@property) %>
+  </section>
+
+  <section class="admin-panel property-editor__photos">
+    <%= render "photos", property: @property %>
+  </section>
+</div>

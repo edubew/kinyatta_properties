@@ -1,20 +1,60 @@
 <% photos = property.photos_cover_first %>
-<% if photos.any? %>
-  <section aria-labelledby="photos-heading">
-    <h2 id="photos-heading">Photos</h2>
-    <ul class="photo-manager">
+
+<section class="property-photo-manager"
+         aria-labelledby="photos-heading">
+
+  <header class="admin-panel__header">
+    <div>
+      <h2 class="admin-panel__title" id="photos-heading">
+        Manage existing photos
+      </h2>
+
+      <p class="admin-panel__description">
+        Choose which image represents the listing or remove an image.
+      </p>
+    </div>
+  </header>
+
+  <% if photos.any? %>
+    <ul class="property-photo-manager__grid">
       <% photos.each do |photo| %>
-        <li>
-          <%= image_tag photo, alt: "Photo of #{property.title}", width: 160 %>
-          <% if photo == property.cover_photo %>
-            <p><strong>Cover photo</strong></p>
-          <% else %>
-            <%= button_to "Make cover", cover_admin_property_photo_path(property, photo), method: :patch %>
-          <% end %>
-          <%= button_to "Remove", admin_property_photo_path(property, photo), method: :delete,
-                form: { data: { turbo_confirm: "Remove this photo for good?" } } %>
+        <li class="property-photo-manager__item">
+          <div class="property-photo-manager__image">
+            <%= image_tag photo,
+                alt: "Photo of #{property.title}" %>
+
+            <% if photo == property.cover_photo %>
+              <span class="badge badge--published">
+                Cover photo
+              </span>
+            <% end %>
+          </div>
+
+          <div class="property-photo-manager__actions">
+            <% unless photo == property.cover_photo %>
+              <%= button_to "Make cover",
+                  cover_admin_property_photo_path(property, photo),
+                  method: :patch,
+                  class: "admin-button admin-button--secondary",
+                  form: { class: "property-photo-manager__form" } %>
+            <% end %>
+
+            <%= button_to "Remove",
+                admin_property_photo_path(property, photo),
+                method: :delete,
+                class: "admin-button admin-button--danger",
+                form: {
+                  class: "property-photo-manager__form",
+                  data: { turbo_confirm: "Remove this photo?" }
+                } %>
+          </div>
         </li>
       <% end %>
     </ul>
-  </section>
-<% end %>
+  <% else %>
+    <p class="property-detail__empty">
+      No photos have been uploaded yet. Use the photo upload field above to add some.
+    </p>
+  <% end %>
+
+</section>

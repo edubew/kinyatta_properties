@@ -46,7 +46,7 @@ class Property < ApplicationRecord
   validate  :photos_must_be_images
 
   def home?
-    house? || apartments
+    house? || apartment?
   end
 
   # short code for Whatsapp messages and phone calls
