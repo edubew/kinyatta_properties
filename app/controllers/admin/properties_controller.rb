@@ -1,9 +1,35 @@
 class Admin::PropertiesController < Admin::BaseController
   before_action :set_property, only: %i[show edit update]
 
+  
   def index
-    @properties = Property.visible_to(Current.user).with_attached_photos.includes(:agent).order(updated_at: :desc)
+    listings = Property.visible_to(Current.user)
+
+    # Inventory statistics
+    @total_count = listings.count
+    @kind_counts = listings.group(:kind).count
+    @status_counts = listings.group(:status).count
+
+    @published_count = @status_counts.fetch("published", 0)
+    @draft_count = @status_counts.fetch("draft", 0)
+    @archived_count = @status_counts.fetch("archived", 0)
+
+    # Validate incoming filters against existing enums
+    @selected_kind = Property.kinds.key?(params[:kind]) ? params[:kind] : nil
+    @selected_status = Property.statuses.key?(params[:status]) ? params[:status] : nil
+
+    # Apply filters without changing authorization scope
+    @properties = listings
+
+    @properties = @properties.where(kind: @selected_kind) if @selected_kind.present?
+    @properties = @properties.where(status: @selected_status) if @selected_status.present?
+
+    @properties = @properties
+      .with_attached_photos
+      .includes(:agent)
+      .order(updated_at: :desc)
   end
+
 
   def show
   end
