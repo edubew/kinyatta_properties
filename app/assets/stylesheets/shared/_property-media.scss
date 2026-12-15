@@ -1,0 +1,37 @@
+/* =====================================================
+   PROPERTY IMAGES
+   ===================================================== */
+
+.listing-thumb {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.listing-photo {
+  width: 240px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.property-card__photo {
+  width: 100%;
+  max-width: 360px;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* =====================================================
+   FORM ERRORS
+   ===================================================== */
+
+.form-errors {
+  border: 1px solid var(--color-danger);
+  padding: 12px;
+}
