@@ -1,45 +1,259 @@
+
 <% content_for :title, "Listings" %>
 
-<header class="page-header">
-  <h1>Listings</h1>
-  <div class="page-header__actions">
-    <%= link_to "Add a home", new_admin_property_path %>
-    <%= link_to "Add land", new_admin_property_path(kind: "land") %>
-  </div>
-</header>
+<div class="admin-inventory">
 
-<% if @properties.any? %>
-  <table class="listings-table">
-    <thead>
-      <tr>
-        <th scope="col">Photo</th>
-        <th scope="col">Listing</th>
-        <th scope="col">Type</th>
-        <th scope="col">Price</th>
-        <th scope="col">Status</th>
-        <th scope="col">Updated</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @properties.each do |property| %>
-        <tr>
-          <td>
-            <% if property.photos.attached? %>
-              <%= image_tag property.cover_photo, alt: "", class: "listing-thumb" %>
-            <% end %>
-          </td>
-          <td>
-            <%= link_to property.title, admin_property_path(property) %>
-            <div class="muted"><%= property.location %> · <%= property.reference %> · <%= property.agent.name %></div>
-          </td>
-          <td><%= property.kind.humanize %></td>
-          <td><%= property_price(property) %></td>
-          <td><span class="badge badge--<%= property.status %>"><%= property.status.humanize %></span></td>
-          <td><%= time_ago_in_words(property.updated_at) %> ago</td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>No listings yet. Add the first one with the buttons above.</p>
-<% end %>
+  <!-- Page heading -->
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">PROPERTY MANAGEMENT</p>
+      <h1 class="admin-page__title">Your listings</h1>
+      <p class="admin-page__intro">
+        Manage your property portfolio and listing activity.
+      </p>
+    </div>
+
+    <div class="inventory-actions">
+      <%= link_to "Add a home",
+          new_admin_property_path,
+          class: "admin-button admin-button--secondary" %>
+
+      <%= link_to "Add land",
+          new_admin_property_path(kind: "land"),
+          class: "admin-button admin-button--primary" %>
+    </div>
+  </header>
+
+
+  <!-- Inventory statistics -->
+  <section class="inventory-stats" aria-label="Listing statistics">
+
+    <article class="inventory-stat">
+      <span class="inventory-stat__label">Total listings</span>
+      <strong class="inventory-stat__value"><%= @total_count %></strong>
+      <span class="inventory-stat__note">Your property portfolio</span>
+    </article>
+
+    <article class="inventory-stat">
+      <span class="inventory-stat__label">Published</span>
+      <strong class="inventory-stat__value"><%= @published_count %></strong>
+      <span class="inventory-stat__note">Currently live</span>
+    </article>
+
+    <article class="inventory-stat">
+      <span class="inventory-stat__label">Drafts</span>
+      <strong class="inventory-stat__value"><%= @draft_count %></strong>
+      <span class="inventory-stat__note">Awaiting publication</span>
+    </article>
+
+    <article class="inventory-stat">
+      <span class="inventory-stat__label">Archived</span>
+      <strong class="inventory-stat__value"><%= @archived_count %></strong>
+      <span class="inventory-stat__note">Previously listed</span>
+    </article>
+
+  </section>
+
+
+  <!-- Property type filters -->
+  <section class="inventory-toolbar">
+
+    <div class="inventory-filters">
+      <span class="inventory-filters__label">PROPERTY TYPE</span>
+
+      <nav class="inventory-filter-links" aria-label="Filter by property type">
+
+        <%= link_to admin_properties_path(status: @selected_status),
+            class: ["inventory-filter",
+              ("is-active" if @selected_kind.nil?)],
+            aria: { current: (@selected_kind.nil? ? "page" : nil) } do %>
+          All
+          <span><%= @total_count %></span>
+        <% end %>
+
+        <% [
+          ["house", "Houses"],
+          ["apartment", "Apartments"],
+          ["land", "Land"]
+        ].each do |kind, label| %>
+
+          <%= link_to admin_properties_path(
+                kind: kind,
+                status: @selected_status
+              ),
+              class: ["inventory-filter",
+                ("is-active" if @selected_kind == kind)],
+              aria: { current: (@selected_kind == kind ? "page" : nil) } do %>
+
+            <%= label %>
+            <span><%= @kind_counts.fetch(kind, 0) %></span>
+
+          <% end %>
+        <% end %>
+
+      </nav>
+    </div>
+
+
+    <!-- Status filters -->
+    <div class="inventory-status-filters">
+      <span class="inventory-filters__label">STATUS</span>
+
+      <nav class="inventory-filter-links" aria-label="Filter by status">
+
+        <% [
+          [nil, "All"],
+          ["published", "Published"],
+          ["draft", "Draft"],
+          ["archived", "Archived"]
+        ].each do |status, label| %>
+
+          <%= link_to admin_properties_path(
+                kind: @selected_kind,
+                status: status
+              ),
+              class: ["inventory-status-filter",
+                ("is-active" if @selected_status == status)],
+              aria: { current: (@selected_status == status ? "page" : nil) } do %>
+
+            <%= label %>
+
+          <% end %>
+        <% end %>
+
+      </nav>
+    </div>
+
+  </section>
+
+
+  <!-- Listing results -->
+  <section class="inventory-results">
+
+    <div class="inventory-results__heading">
+      <div>
+        <h2>Property portfolio</h2>
+        <p>
+          Showing <%= @properties.size %>
+          <%= "property".pluralize(@properties.size) %>
+        </p>
+      </div>
+    </div>
+
+
+    <% if @properties.any? %>
+
+      <div class="property-grid">
+
+        <% @properties.each do |property| %>
+
+          <article class="property-card">
+
+            <!-- Property image -->
+            <div class="property-card__media">
+
+              <% if property.photos.attached? %>
+                <%= image_tag property.cover_photo,
+                    alt: property.title,
+                    class: "property-card__image",
+                    loading: "lazy" %>
+              <% else %>
+                <div class="property-card__placeholder">
+                  <span><%= property.kind.humanize %></span>
+                  <span class="property-card__placeholder-mark">
+                    KP
+                  </span>
+                </div>
+              <% end %>
+
+              <span class="badge badge--<%= property.status %> property-card__status">
+                <%= property.status.humanize %>
+              </span>
+
+            </div>
+
+
+            <!-- Property information -->
+            <div class="property-card__body">
+
+              <div class="property-card__type">
+                <span><%= property.kind.humanize %></span>
+                <span><%= property.reference %></span>
+              </div>
+
+              <h3 class="property-card__title">
+                <%= link_to property.title,
+                    admin_property_path(property) %>
+              </h3>
+
+              <p class="property-card__location">
+                <%= property.location %>
+              </p>
+
+              <div class="property-card__price">
+                <%= property_price(property) %>
+              </div>
+
+              <% if Current.user.owner? %>
+                <p class="property-card__agent">
+                  Listed by <%= property.agent.name %>
+                </p>
+              <% end %>
+
+              <div class="property-card__footer">
+
+                <span class="property-card__updated">
+                  Updated <%= time_ago_in_words(property.updated_at) %> ago
+                </span>
+
+                <div class="property-card__actions">
+                  <%= link_to "View",
+                      admin_property_path(property) %>
+
+                  <%= link_to "Edit",
+                      edit_admin_property_path(property) %>
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        <% end %>
+
+      </div>
+
+    <% else %>
+
+      <div class="inventory-empty-state">
+        <div class="inventory-empty-state__mark">KP</div>
+
+        <h3>No properties found</h3>
+
+        <p>
+          <% if @selected_kind.present? || @selected_status.present? %>
+            There are no listings matching your selected filters.
+            Try adjusting your filters to see more properties.
+          <% else %>
+            Your property portfolio is waiting.
+            Add your first listing to get started.
+          <% end %>
+        </p>
+
+        <% if @selected_kind.present? || @selected_status.present? %>
+          <%= link_to "Clear filters",
+              admin_properties_path,
+              class: "admin-button admin-button--secondary" %>
+        <% else %>
+          <%= link_to "Add your first property",
+              new_admin_property_path,
+              class: "admin-button admin-button--primary" %>
+        <% end %>
+      </div>
+
+    <% end %>
+
+  </section>
+
+</div>

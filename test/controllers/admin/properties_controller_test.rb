@@ -30,4 +30,28 @@ class Admin::PropertiesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_content
   end
+
+
+test "filters listings by property type and status" do
+  get admin_properties_url, params: {
+    kind: "land",
+    status: "draft"
+  }
+
+  assert_response :success
+  assert_select "a", "SAMPLE quarter-acre plot"
+  assert_select "a", text: "SAMPLE 3-bedroom house", count: 0
+end
+
+test "ignores invalid property filters" do
+  get admin_properties_url, params: {
+    kind: "castle",
+    status: "unavailable"
+  }
+
+  assert_response :success
+  assert_select "a", "SAMPLE 3-bedroom house"
+  assert_select "a", "SAMPLE quarter-acre plot"
+end
+
 end
