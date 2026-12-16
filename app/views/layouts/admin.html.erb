@@ -13,98 +13,110 @@
   <body class="admin">
     <div class="admin-shell">
 
-      <!-- Sidebar -->
       <aside class="admin-sidebar">
-        <details class="admin-sidebar__disclosure">
 
-          <summary class="admin-sidebar__summary">
-            <span class="admin-brand">
-              <span class="admin-brand__mark" aria-hidden="true">L</span>
+        <div class="admin-sidebar__header">
 
-              <span class="admin-brand__text">
-                <strong>LEUK</strong>
-                <small>PROPERTIES</small>
+          <%= link_to admin_root_path, class: "admin-brand" do %>
+            <span class="admin-brand__mark" aria-hidden="true">L</span>
+
+            <span class="admin-brand__text">
+              <strong>LEUK</strong>
+              <small>PROPERTIES</small>
+            </span>
+          <% end %>
+
+          <!--
+            This control is only displayed on smaller screens.
+            The navigation itself remains visible at all times.
+          -->
+          <details class="admin-sidebar__mobile-toggle">
+            <summary
+              aria-label="Expand or collapse navigation"
+              title="Expand or collapse navigation">
+              <span class="admin-sidebar__toggle-icon" aria-hidden="true">
+                <span></span>
               </span>
-            </span>
+            </summary>
+          </details>
 
-            <span class="admin-sidebar__menu-label">MENU</span>
+        </div>
 
-            <span class="admin-sidebar__menu-icon" aria-hidden="true">
-              <span></span>
-            </span>
-          </summary>
+        <div class="admin-sidebar__divider"></div>
 
-          <div class="admin-sidebar__panel">
+        <nav class="admin-nav" aria-label="Admin navigation">
 
-            <div class="admin-sidebar__divider"></div>
+          <p class="admin-nav__label">WORKSPACE</p>
 
-            <nav class="admin-nav" aria-label="Admin navigation">
-              <p class="admin-nav__label">WORKSPACE</p>
+          <%= link_to admin_root_path,
+              class: ["admin-nav__link",
+                ("is-active" if request.path == admin_root_path)],
+              aria: { current: (request.path == admin_root_path ? "page" : nil) } do %>
+            <%= render "admin/shared/icon", name: "overview" %>
+            <span>Overview</span>
+          <% end %>
 
-              <%= link_to admin_root_path,
-                  class: ["admin-nav__link",
-                    ("is-active" if request.path == admin_root_path)],
-                  aria: { current: (request.path == admin_root_path ? "page" : nil) } do %>
-                <%= render "admin/shared/icon", name: "overview" %>
-                <span>Overview</span>
-              <% end %>
+          <%= link_to admin_properties_path,
+              class: ["admin-nav__link",
+                ("is-active" if request.path.start_with?(admin_properties_path))],
+              aria: { current: (request.path.start_with?(admin_properties_path) ? "page" : nil) } do %>
+            <%= render "admin/shared/icon", name: "listings" %>
+            <span>Listings</span>
+          <% end %>
 
-              <%= link_to admin_properties_path,
-                  class: ["admin-nav__link",
-                    ("is-active" if request.path.start_with?(admin_properties_path))] do %>
-                <%= render "admin/shared/icon", name: "listings" %>
-                <span>Listings</span>
-              <% end %>
+          <%= link_to admin_enquiries_path,
+              class: ["admin-nav__link",
+                ("is-active" if request.path.start_with?(admin_enquiries_path))],
+              aria: { current: (request.path.start_with?(admin_enquiries_path) ? "page" : nil) } do %>
+            <%= render "admin/shared/icon", name: "enquiries" %>
+            <span>Enquiries</span>
 
-              <%= link_to admin_enquiries_path,
-                  class: ["admin-nav__link",
-                    ("is-active" if request.path.start_with?(admin_enquiries_path))] do %>
-                <%= render "admin/shared/icon", name: "enquiries" %>
-                <span>Enquiries</span>
+            <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
+              <span class="admin-nav__badge badge--pending"><%= pending %></span>
+            <% end %>
+          <% end %>
 
-                <% if (pending = Enquiry.visible_to(Current.user).pending.count).positive? %>
-                  <span class="admin-nav__badge badge--pending"><%= pending %></span>
-                <% end %>
-              <% end %>
+          <%= link_to admin_contacts_path,
+              class: ["admin-nav__link",
+                ("is-active" if request.path.start_with?(admin_contacts_path))],
+              aria: { current: (request.path.start_with?(admin_contacts_path) ? "page" : nil) } do %>
+            <%= render "admin/shared/icon", name: "contacts" %>
+            <span>Contacts</span>
+          <% end %>
 
-              <%= link_to admin_contacts_path,
-                  class: ["admin-nav__link",
-                    ("is-active" if request.path.start_with?(admin_contacts_path))] do %>
-                  <%= render "admin/shared/icon", name: "contacts" %>
-                  <span>Contacts</span>
-              <% end %>
+          <%= link_to admin_follow_ups_path,
+              class: ["admin-nav__link",
+                ("is-active" if request.path.start_with?(admin_follow_ups_path))],
+              aria: { current: (request.path.start_with?(admin_follow_ups_path) ? "page" : nil) } do %>
+            <%= render "admin/shared/icon", name: "follow-ups" %>
+            <span>Follow-ups</span>
+          <% end %>
 
-              <%= link_to admin_follow_ups_path,
-                  class: ["admin-nav__link",
-                    ("is-active" if request.path.start_with?(admin_follow_ups_path))] do %>
-                  <%= render "admin/shared/icon", name: "follow-ups" %>
-                  <span>Follow-ups</span>
-              <% end %>
+          <% if Current.user.owner? %>
+            <%= link_to admin_agents_path,
+                class: ["admin-nav__link",
+                  ("is-active" if request.path.start_with?(admin_agents_path))],
+                aria: { current: (request.path.start_with?(admin_agents_path) ? "page" : nil) } do %>
+              <%= render "admin/shared/icon", name: "agents" %>
+              <span>Agents</span>
+            <% end %>
+          <% end %>
 
-              <% if Current.user.owner? %>
-                <%= link_to admin_agents_path,
-                    class: ["admin-nav__link",
-                      ("is-active" if request.path.start_with?(admin_agents_path))] do %>
-                  <%= render "admin/shared/icon", name: "agents" %>
-                  <span>Agents</span>
-                <% end %>
-              <% end %>
-            </nav>
+        </nav>
 
-            <div class="admin-sidebar__footer">
-              <%= button_to session_path,
-                  method: :delete,
-                  class: "admin-nav__link admin-nav__signout" do %>
-                <%= render "admin/shared/icon", name: "sign-out" %>
-                <span>Sign out</span>
-              <% end %>
-            </div>
+        <div class="admin-sidebar__footer">
 
-          </div>
-        </details>
+          <%= button_to session_path,
+              method: :delete,
+              class: "admin-nav__link admin-nav__signout" do %>
+            <%= render "admin/shared/icon", name: "sign-out" %>
+            <span>Sign out</span>
+          <% end %>
+
+        </div>
+
       </aside>
 
-      <!-- Main workspace -->
       <div class="admin-workspace">
 
         <header class="admin-topbar">
@@ -113,6 +125,7 @@
         </header>
 
         <main id="main" class="admin-main">
+
           <% flash.each do |type, message| %>
             <p class="flash flash--<%= type %>" role="status">
               <%= message %>
@@ -120,9 +133,11 @@
           <% end %>
 
           <%= yield %>
+
         </main>
 
       </div>
+
     </div>
   </body>
 </html>

@@ -45,6 +45,8 @@ body.admin :focus-visible {
 .admin-shell {
   display: grid;
   grid-template-columns: 256px minmax(0, 1fr);
+  align-items: start;
+
   min-height: 100vh;
 }
 
@@ -55,45 +57,44 @@ body.admin :focus-visible {
 .admin-sidebar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
 
   width: 256px;
   height: 100vh;
+  height: 100dvh;
 
   padding: 30px 20px 24px;
 
+  overflow-x: hidden;
   overflow-y: auto;
 
   background: var(--color-primary);
   color: var(--color-text-light);
 }
 
-.admin-sidebar__disclosure {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
-
-.admin-sidebar__summary {
+.admin-sidebar__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 
-  list-style: none;
-  cursor: default;
+  min-height: 42px;
 }
 
-.admin-sidebar__summary::-webkit-details-marker {
+.admin-sidebar__mobile-toggle {
   display: none;
 }
 
-.admin-sidebar__disclosure:not([open]) > .admin-sidebar__panel {
-  display: flex;
-}
+.admin-sidebar__divider {
+  height: 1px;
+  flex: 0 0 1px;
 
-.admin-sidebar__panel {
-  flex: 1;
-  flex-direction: column;
+  margin: 30px 0 28px;
+
+  background: rgba(243, 239, 232, 0.13);
 }
 
 /* =====================================================
@@ -105,6 +106,8 @@ body.admin :focus-visible {
   align-items: center;
   gap: 12px;
 
+  min-width: 0;
+
   color: inherit;
   text-decoration: none;
 }
@@ -115,6 +118,7 @@ body.admin :focus-visible {
 
   width: 42px;
   height: 42px;
+  flex: 0 0 42px;
 
   border-radius: var(--radius-sm);
 
@@ -145,20 +149,6 @@ body.admin :focus-visible {
   letter-spacing: 0.25em;
 }
 
-/* Mobile menu controls are hidden on desktop */
-
-.admin-sidebar__menu-label,
-.admin-sidebar__menu-icon {
-  display: none;
-}
-
-.admin-sidebar__divider {
-  height: 1px;
-  margin: 30px 0 28px;
-
-  background: rgba(243, 239, 232, 0.13);
-}
-
 /* =====================================================
    NAVIGATION
    ===================================================== */
@@ -180,6 +170,8 @@ body.admin :focus-visible {
 }
 
 .admin-nav__link {
+  position: relative;
+
   display: flex;
   align-items: center;
   gap: 12px;
@@ -223,7 +215,6 @@ body.admin :focus-visible {
 
   width: 19px;
   height: 19px;
-
   flex: 0 0 19px;
 
   color: currentColor;
@@ -275,6 +266,7 @@ body.admin :focus-visible {
 }
 
 .admin-sidebar__footer .button_to {
+  width: 100%;
   margin: 0;
 }
 
@@ -361,94 +353,81 @@ body.admin :focus-visible {
 }
 
 /* =====================================================
-   RESPONSIVE TABLET
+   COMPACT SIDEBAR — TABLET AND MOBILE
    ===================================================== */
 
-@media (max-width: 1000px) {
-  .admin-shell {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
-
-  .admin-sidebar {
-    width: 220px;
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  .admin-main {
-    padding-right: 28px;
-    padding-left: 28px;
-  }
-
-  .admin-topbar {
-    padding-right: 28px;
-    padding-left: 28px;
-  }
-}
-
-/* =====================================================
-   RESPONSIVE MOBILE NAVIGATION
-   ===================================================== */
-
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .admin-shell {
     display: block;
+    min-height: 100vh;
   }
 
   .admin-sidebar {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 50;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
 
-    width: 100%;
-    height: auto;
+    width: 68px;
+    height: 100vh;
+    height: 100dvh;
 
-    padding: 14px 18px;
+    padding: 16px 10px 18px;
 
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+
+    transition: width 220ms ease;
   }
 
-  .admin-sidebar__disclosure {
-    position: relative;
-    min-height: 0;
+  .admin-sidebar__header {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
   }
 
-  .admin-sidebar__summary {
-    min-height: 42px;
-    cursor: pointer;
-  }
-
-  .admin-sidebar__menu-label {
-    display: block;
-
-    margin-left: auto;
-    margin-right: 10px;
-
-    color: rgba(243, 239, 232, 0.7);
-
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-
-  .admin-sidebar__menu-icon {
-    display: flex;
-    align-items: center;
+  .admin-brand {
     justify-content: center;
+    width: 100%;
+  }
 
-    width: 36px;
-    height: 36px;
+  .admin-brand__text {
+    display: none;
+  }
+
+  .admin-sidebar__mobile-toggle {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .admin-sidebar__mobile-toggle summary {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
 
     border: 1px solid rgba(243, 239, 232, 0.2);
     border-radius: var(--radius-sm);
+
+    list-style: none;
+    cursor: pointer;
   }
 
-  .admin-sidebar__menu-icon span,
-  .admin-sidebar__menu-icon span::before,
-  .admin-sidebar__menu-icon span::after {
+  .admin-sidebar__mobile-toggle summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .admin-sidebar__toggle-icon,
+  .admin-sidebar__toggle-icon::before,
+  .admin-sidebar__toggle-icon::after {
     display: block;
 
-    width: 15px;
+    width: 16px;
     height: 2px;
 
     border-radius: 2px;
@@ -457,82 +436,206 @@ body.admin :focus-visible {
     transition: transform 180ms ease, opacity 180ms ease;
   }
 
-  .admin-sidebar__menu-icon span {
+  .admin-sidebar__toggle-icon {
     position: relative;
   }
 
-  .admin-sidebar__menu-icon span::before,
-  .admin-sidebar__menu-icon span::after {
+  .admin-sidebar__toggle-icon::before,
+  .admin-sidebar__toggle-icon::after {
     position: absolute;
     left: 0;
+
     content: "";
   }
 
-  .admin-sidebar__menu-icon span::before {
+  .admin-sidebar__toggle-icon::before {
     transform: translateY(-5px);
   }
 
-  .admin-sidebar__menu-icon span::after {
+  .admin-sidebar__toggle-icon::after {
     transform: translateY(5px);
   }
 
-  .admin-sidebar__disclosure[open] .admin-sidebar__menu-icon span {
+  .admin-sidebar__mobile-toggle[open] .admin-sidebar__toggle-icon {
     background: transparent;
   }
 
-  .admin-sidebar__disclosure[open] .admin-sidebar__menu-icon span::before {
+  .admin-sidebar__mobile-toggle[open] .admin-sidebar__toggle-icon::before {
     transform: rotate(45deg);
   }
 
-  .admin-sidebar__disclosure[open] .admin-sidebar__menu-icon span::after {
+  .admin-sidebar__mobile-toggle[open] .admin-sidebar__toggle-icon::after {
     transform: rotate(-45deg);
   }
 
   .admin-sidebar__divider {
+    width: 100%;
     margin: 18px 0;
   }
 
-  /*
-    Unlike desktop, the mobile panel is hidden
-    until the user opens the disclosure.
-  */
+  .admin-nav {
+    align-items: center;
+    gap: 8px;
+  }
 
-  .admin-sidebar__disclosure:not([open]) > .admin-sidebar__panel {
+  .admin-nav__label {
     display: none;
   }
 
-  .admin-sidebar__panel {
+  .admin-nav__link {
+    justify-content: center;
+    gap: 0;
+
+    width: 46px;
+    min-height: 46px;
+
+    padding: 0;
+
+    border-left-color: transparent;
+  }
+
+  .admin-nav__link > span:not(.admin-nav__badge) {
+    display: none;
+  }
+
+  .admin-nav__icon {
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
+  }
+
+  .admin-nav__link.is-active {
+    border-left-color: transparent;
+    background: rgba(243, 239, 232, 0.15);
+  }
+
+  .admin-nav__badge {
     position: absolute;
-    top: calc(100% + 14px);
-    left: -18px;
-    right: -18px;
+    top: -3px;
+    right: -3px;
 
-    display: none;
-    max-height: calc(100dvh - 80px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
 
-    padding: 0 18px 20px;
-
-    overflow-y: auto;
-
-    background: var(--color-primary);
-    box-shadow: var(--shadow-md);
-  }
-
-  .admin-sidebar__disclosure[open] > .admin-sidebar__panel {
-    display: flex;
+    font-size: 9px;
   }
 
   .admin-sidebar__footer {
-    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  .admin-sidebar__footer .button_to {
+    display: flex;
+    justify-content: center;
+  }
+
+  .admin-nav__signout {
+    width: 46px;
+    min-height: 46px;
+    padding: 0;
+  }
+
+  /*
+    The expanded sidebar overlays the workspace.
+    The workspace keeps its original 68px offset.
+  */
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) {
+    width: 256px;
+    padding-right: 20px;
+    padding-left: 20px;
+
+    box-shadow: 5px 0 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open])
+    .admin-sidebar__header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-brand {
+    justify-content: flex-start;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-brand__text {
+    display: flex;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-nav {
+    align-items: stretch;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-nav__label {
+    display: block;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-nav__link {
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open])
+    .admin-nav__link
+    > span:not(.admin-nav__badge) {
+    display: block;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open])
+    .admin-nav__link.is-active {
+    border-left-color: var(--color-accent);
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-nav__badge {
+    position: static;
+
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+
+    font-size: 11px;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open])
+    .admin-sidebar__footer {
+    display: block;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open])
+    .admin-sidebar__footer
+    .button_to {
+    display: block;
+  }
+
+  .admin-sidebar:has(.admin-sidebar__mobile-toggle[open]) .admin-nav__signout {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .admin-workspace {
+    min-height: 100vh;
+    margin-left: 68px;
   }
 
   .admin-topbar {
-    min-height: 58px;
-    padding: 0 20px;
+    min-height: 62px;
+    padding-right: 24px;
+    padding-left: 24px;
   }
 
   .admin-main {
-    padding: 30px 20px 44px;
+    padding: 32px 24px 48px;
   }
 }
 
@@ -541,7 +644,31 @@ body.admin :focus-visible {
    ===================================================== */
 
 @media (max-width: 420px) {
+  .admin-topbar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
   .admin-topbar__caption {
     display: none;
+  }
+
+  .admin-main {
+    padding: 26px 16px 40px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar,
+  .admin-nav__link,
+  .admin-nav__icon,
+  .admin-sidebar__toggle-icon,
+  .admin-sidebar__toggle-icon::before,
+  .admin-sidebar__toggle-icon::after {
+    transition: none;
   }
 }
