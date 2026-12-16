@@ -1,0 +1,185 @@
+<div class="crm-page listing-request-detail">
+  <header class="admin-page__heading">
+    <div>
+      <%= link_to "← Listing requests", admin_listing_requests_path,
+        class: "crm-back-link" %>
+
+      <p class="admin-eyebrow">PROPERTY SUBMISSION · <%= @listing_request.reference %></p>
+      <h1 class="admin-page__title"><%= @listing_request.name %></h1>
+      <p class="admin-page__intro">
+        Submitted <%= l(@listing_request.created_at, format: :long) %>
+      </p>
+    </div>
+
+    <span class="badge badge--<%= @listing_request.status %>">
+      <%= @listing_request.status_label %>
+    </span>
+  </header>
+
+  <div class="listing-request-detail__grid">
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <h2>Property information</h2>
+          <p>Details provided by the property owner.</p>
+        </div>
+      </div>
+
+      <dl class="crm-facts">
+        <div>
+          <dt>Property type</dt>
+          <dd><%= ListingRequest::KINDS.fetch(@listing_request.kind) %></dd>
+        </div>
+
+        <div>
+          <dt>Purpose</dt>
+          <dd><%= ListingRequest::PURPOSES.fetch(@listing_request.purpose) %></dd>
+        </div>
+
+        <div>
+          <dt>Location</dt>
+          <dd><%= @listing_request.location %></dd>
+        </div>
+
+        <div>
+          <dt>Expected price</dt>
+          <dd>
+            <%= @listing_request.price.present? ? number_to_currency(@listing_request.price, unit: "KSh ", precision: 0) : "Not provided" %>
+          </dd>
+        </div>
+
+        <div class="crm-facts__full">
+          <dt>Additional details</dt>
+          <dd class="listing-request-detail__description">
+            <%= @listing_request.details.presence || "No additional details provided." %>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <h2>Owner contact</h2>
+          <p>Use these details to follow up.</p>
+        </div>
+      </div>
+
+      <dl class="crm-facts">
+        <div>
+          <dt>Name</dt>
+          <dd><%= @listing_request.name %></dd>
+        </div>
+
+        <div>
+          <dt>Phone</dt>
+          <dd><%= @listing_request.phone %></dd>
+        </div>
+
+        <div>
+          <dt>Email</dt>
+          <dd><%= @listing_request.email.presence || "Not provided" %></dd>
+        </div>
+      </dl>
+
+      <div class="listing-request-contact-actions">
+        <%= link_to "Call owner", "tel:#{@listing_request.phone}",
+          class: "admin-button admin-button--secondary" %>
+
+        <%= link_to "WhatsApp",
+          "https://wa.me/#{@listing_request.phone.delete('^0-9')}",
+          target: "_blank",
+          rel: "noopener",
+          class: "admin-button admin-button--secondary" %>
+
+        <% if @listing_request.email.present? %>
+          <%= mail_to @listing_request.email, "Send email",
+            class: "admin-button admin-button--secondary" %>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="admin-panel listing-request-management">
+      <div class="admin-panel__header">
+        <div>
+          <h2>Manage request</h2>
+          <p>Update its progress and internal notes.</p>
+        </div>
+      </div>
+
+      <%= form_with model: [:admin, @listing_request],
+        class: "crm-form" do |form| %>
+
+        <% unless @listing_request.listed? %>
+          <div class="crm-form__field">
+            <%= form.label :status, "Request status" %>
+            <%= form.select :status,
+              ListingRequest::STATUS_LABELS.except("listed").map { |value, label| [label, value] } %>
+          </div>
+        <% end %>
+
+        <% if Current.user.owner? && !@listing_request.listed? %>
+          <div class="crm-form__field">
+            <%= form.label :assigned_agent_id, "Assign to agent" %>
+            <%= form.collection_select :assigned_agent_id,
+              @active_agents,
+              :id,
+              :name,
+              { include_blank: "Leave unassigned" } %>
+          </div>
+        <% elsif @listing_request.assigned_agent.present? %>
+          <p class="listing-request-assignment">
+            Assigned to <strong><%= @listing_request.assigned_agent.name %></strong>
+          </p>
+        <% else %>
+          <p class="listing-request-assignment">
+            This request has not yet been assigned to an agent.
+          </p>
+        <% end %>
+
+        <div class="crm-form__field">
+          <%= form.label :admin_notes, "Internal notes" %>
+          <%= form.text_area :admin_notes,
+            rows: 5,
+            maxlength: 3000,
+            placeholder: "Record call outcomes, next steps or useful information..." %>
+        </div>
+
+        <%= form.submit "Save changes", class: "admin-button" %>
+      <% end %>
+    </section>
+
+    <section class="admin-panel listing-request-conversion">
+      <div class="admin-panel__header">
+        <div>
+          <h2>Property listing</h2>
+          <p>Convert an accepted submission into a draft listing.</p>
+        </div>
+      </div>
+
+      <% if @listing_request.property.present? %>
+        <p>
+          This request has been converted into
+          <strong><%= @listing_request.property.reference %></strong>.
+        </p>
+
+        <%= link_to "View property",
+          admin_property_path(@listing_request.property),
+          class: "admin-button" %>
+      <% elsif @listing_request.assigned_agent.present? %>
+        <p>
+          The request is assigned to <strong><%= @listing_request.assigned_agent.name %></strong>.
+          You can now prepare its property listing.
+        </p>
+
+        <%= link_to "Create draft listing",
+          new_property_admin_listing_request_path(@listing_request),
+          class: "admin-button" %>
+      <% else %>
+        <p>
+          Assign this request to an active agent before creating a property listing.
+        </p>
+      <% end %>
+    </section>
+  </div>
+</div>

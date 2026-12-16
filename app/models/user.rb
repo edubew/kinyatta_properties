@@ -6,6 +6,11 @@ class User < ApplicationRecord
   foreign_key: :agent_id,
   inverse_of: :agent,
   dependent: :restrict_with_error
+  has_many :assigned_listing_requests,
+  class_name: "ListingRequest",
+  foreign_key: :assigned_agent_id,
+  inverse_of: :assigned_agent,
+  dependent: :restrict_with_error
 
   enum :role, { agent: "agent", owner: "owner" }, validate: true
 

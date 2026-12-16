@@ -5,6 +5,17 @@
   </head>
 
   <body>
+  <header class="public-site-header">
+  <div class="public-site-header__inner">
+    <%= link_to "Browse properties", root_path,
+      class: "public-site-header__home" %>
+
+    <nav aria-label="Main navigation">
+      <%= link_to "List your property", new_listing_request_path,
+        class: "public-site-header__cta" %>
+    </nav>
+  </div>
+</header>
     <main id="main" class="public-main">
       <% flash.each do |type, message| %>
         <p class="flash flash--<%= type %>" role="status"><%= message %></p>

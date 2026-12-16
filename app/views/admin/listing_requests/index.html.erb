@@ -1,0 +1,137 @@
+<div class="crm-page listing-requests-page">
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">PROPERTY LEADS</p>
+      <h1 class="admin-page__title">Listing requests</h1>
+      <p class="admin-page__intro">
+        Review property submissions, assign agents and turn suitable requests
+        into property listings.
+      </p>
+    </div>
+  </header>
+
+  <section class="stats listing-request-stats">
+    <div class="stat">
+      <span class="stat__label">All requests</span>
+      <strong class="stat__value"><%= @total_count %></strong>
+    </div>
+
+    <div class="stat">
+      <span class="stat__label">New</span>
+      <strong class="stat__value"><%= @status_counts.fetch("pending", 0) %></strong>
+    </div>
+
+    <div class="stat">
+      <span class="stat__label">Contacted</span>
+      <strong class="stat__value"><%= @status_counts.fetch("contacted", 0) %></strong>
+    </div>
+
+    <div class="stat">
+      <span class="stat__label">Accepted</span>
+      <strong class="stat__value"><%= @status_counts.fetch("accepted", 0) %></strong>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__header">
+      <div>
+        <h2>Submissions</h2>
+        <p>Most recently submitted requests appear first.</p>
+      </div>
+    </div>
+
+    <%= form_with url: admin_listing_requests_path,
+      method: :get,
+      class: "crm-toolbar" do |form| %>
+
+      <div class="crm-toolbar__search">
+        <%= form.label :q, "Search", class: "visually-hidden" %>
+        <%= form.search_field :q,
+          value: @query,
+          placeholder: "Search name, phone, location or reference..." %>
+      </div>
+
+      <div>
+        <%= form.label :status, "Status", class: "visually-hidden" %>
+        <%= form.select :status,
+          ListingRequest::STATUS_LABELS.map { |value, label| [label, value] },
+          { include_blank: "All statuses", selected: @selected_status } %>
+      </div>
+
+      <%= form.submit "Apply filters", class: "admin-button admin-button--secondary" %>
+
+      <% if @query.present? || @selected_status.present? %>
+        <%= link_to "Clear", admin_listing_requests_path, class: "crm-toolbar__clear" %>
+      <% end %>
+    <% end %>
+
+    <% if @listing_requests.any? %>
+      <div class="crm-table-wrap">
+        <table class="crm-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Property</th>
+              <th>Owner</th>
+              <th>Location</th>
+              <th>Assigned agent</th>
+              <th>Status</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @listing_requests.each do |listing_request| %>
+              <tr>
+                <td>
+                  <%= link_to listing_request.reference,
+                    admin_listing_request_path(listing_request),
+                    class: "crm-table__primary-link" %>
+                </td>
+
+                <td>
+                  <%= ListingRequest::KINDS.fetch(listing_request.kind) %>
+                  <span class="crm-table__secondary">
+                    <%= ListingRequest::PURPOSES.fetch(listing_request.purpose) %>
+                  </span>
+                </td>
+
+                <td>
+                  <strong><%= listing_request.name %></strong>
+                  <span class="crm-table__secondary"><%= listing_request.phone %></span>
+                </td>
+
+                <td><%= listing_request.location %></td>
+
+                <td>
+                  <%= listing_request.assigned_agent&.name || "Unassigned" %>
+                </td>
+
+                <td>
+                  <span class="badge badge--<%= listing_request.status %>">
+                    <%= listing_request.status_label %>
+                  </span>
+                </td>
+
+                <td>
+                  <%= l(listing_request.created_at, format: :short) %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="admin-empty-state">
+        <h3>No listing requests found</h3>
+        <p>
+          <% if @query.present? || @selected_status.present? %>
+            Try changing your search or filters.
+          <% else %>
+            New owner submissions will appear here.
+          <% end %>
+        </p>
+      </div>
+    <% end %>
+  </section>
+</div>

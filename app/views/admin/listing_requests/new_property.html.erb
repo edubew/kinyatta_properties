@@ -1,0 +1,153 @@
+<div class="crm-page listing-request-property-page">
+  <header class="admin-page__heading">
+    <div>
+      <%= link_to "← Back to listing request",
+        admin_listing_request_path(@listing_request),
+        class: "crm-back-link" %>
+
+      <p class="admin-eyebrow">
+        CONVERT <%= @listing_request.reference %>
+      </p>
+
+      <h1 class="admin-page__title">Prepare property listing</h1>
+
+      <p class="admin-page__intro">
+        Review the owner's submission and prepare the initial draft.
+        You can add photos and complete the listing from the Properties section.
+      </p>
+    </div>
+  </header>
+
+  <div class="listing-request-property-layout">
+    <section class="admin-panel">
+      <div class="admin-panel__header">
+        <div>
+          <h2>Draft property details</h2>
+          <p>The property will be saved as a draft.</p>
+        </div>
+      </div>
+
+      <% if @property.errors.any? %>
+        <div class="listing-request-form-errors" role="alert">
+          <strong>Please correct the following:</strong>
+          <ul>
+            <% @property.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <% if @listing_request.errors.any? %>
+        <div class="listing-request-form-errors" role="alert">
+          <strong>The request could not be converted:</strong>
+          <ul>
+            <% @listing_request.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: @property,
+        url: create_property_admin_listing_request_path(@listing_request),
+        method: :post,
+        class: "crm-form" do |form| %>
+
+        <div class="crm-form__field">
+          <%= form.label :title, "Property title *" %>
+          <%= form.text_field :title,
+            required: true,
+            maxlength: 150 %>
+        </div>
+
+        <div class="listing-request-property-fields">
+          <div class="crm-form__field">
+            <%= form.label :kind, "Property type" %>
+            <input type="text"
+              value="<%= ListingRequest::KINDS.fetch(@listing_request.kind) %>"
+              disabled>
+          </div>
+
+          <div class="crm-form__field">
+            <%= form.label :purpose, "Purpose" %>
+            <input type="text"
+              value="<%= ListingRequest::PURPOSES.fetch(@listing_request.purpose) %>"
+              disabled>
+          </div>
+        </div>
+
+        <div class="crm-form__field">
+          <%= form.label :location, "Location *" %>
+          <%= form.text_field :location,
+            required: true,
+            maxlength: 150 %>
+        </div>
+
+        <div class="crm-form__field">
+          <%= form.label :price, "Price (KSh)" %>
+          <%= form.number_field :price, min: 0, step: 1 %>
+        </div>
+
+        <div class="crm-form__field">
+          <%= form.label :description, "Property description" %>
+          <%= form.text_area :description,
+            rows: 7,
+            maxlength: 5000 %>
+        </div>
+
+        <div class="crm-form__field">
+          <%= form.label :confirmed_available_on, "Availability date" %>
+          <%= form.date_field :confirmed_available_on %>
+        </div>
+
+        <div class="listing-request-property-assignment">
+          <span>Assigned agent</span>
+          <strong><%= @listing_request.assigned_agent.name %></strong>
+        </div>
+
+        <div class="crm-form__actions">
+          <%= link_to "Cancel",
+            admin_listing_request_path(@listing_request),
+            class: "admin-button admin-button--secondary" %>
+
+          <%= form.submit "Create draft property",
+            class: "admin-button" %>
+        </div>
+      <% end %>
+    </section>
+
+    <aside class="admin-panel listing-request-source">
+      <p class="admin-eyebrow">ORIGINAL SUBMISSION</p>
+      <h2><%= @listing_request.name %></h2>
+
+      <dl class="crm-facts">
+        <div>
+          <dt>Reference</dt>
+          <dd><%= @listing_request.reference %></dd>
+        </div>
+
+        <div>
+          <dt>Phone</dt>
+          <dd><%= @listing_request.phone %></dd>
+        </div>
+
+        <div>
+          <dt>Location</dt>
+          <dd><%= @listing_request.location %></dd>
+        </div>
+
+        <div>
+          <dt>Expected price</dt>
+          <dd>
+            <%= @listing_request.price.present? ? number_to_currency(@listing_request.price, unit: "KSh ", precision: 0) : "Not provided" %>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="listing-request-source__details">
+        <%= @listing_request.details.presence || "No additional details provided." %>
+      </p>
+    </aside>
+  </div>
+</div>

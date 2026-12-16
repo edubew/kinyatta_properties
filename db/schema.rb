@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_190557) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_083204) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -85,6 +85,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_190557) do
     t.index ["enquiry_id"], name: "index_follow_ups_on_enquiry_id"
   end
 
+  create_table "listing_requests", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "phone", null: false
+    t.string "email"
+    t.string "kind", null: false
+    t.string "purpose", default: "sale", null: false
+    t.string "location", null: false
+    t.bigint "price"
+    t.text "details"
+    t.string "status", default: "pending", null: false
+    t.text "admin_notes"
+    t.bigint "assigned_agent_id"
+    t.bigint "property_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["assigned_agent_id"], name: "index_listing_requests_on_assigned_agent_id"
+    t.index ["property_id"], name: "index_listing_requests_on_property_id", unique: true
+    t.index ["status", "created_at"], name: "index_listing_requests_on_status_and_created_at"
+  end
+
   create_table "properties", force: :cascade do |t|
     t.string "title", null: false
     t.string "kind", null: false
@@ -141,6 +161,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_190557) do
   add_foreign_key "enquiries", "properties"
   add_foreign_key "follow_ups", "contacts"
   add_foreign_key "follow_ups", "enquiries"
+  add_foreign_key "listing_requests", "properties"
+  add_foreign_key "listing_requests", "users", column: "assigned_agent_id"
   add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
   add_foreign_key "properties", "users", column: "agent_id"
   add_foreign_key "sessions", "users"
