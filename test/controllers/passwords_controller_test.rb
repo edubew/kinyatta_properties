@@ -6,6 +6,10 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "new" do
     get new_password_path
     assert_response :success
+    assert_select "section.auth-page"
+    assert_select ".auth-card form.auth-form"
+    assert_select "input.auth-submit[value=?]", "Email reset instructions"
+    assert_select "link[rel='stylesheet'][href*='fonts.googleapis.com']", count: 1
   end
 
   test "create" do
@@ -29,6 +33,10 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "edit" do
     get edit_password_path(@user.password_reset_token)
     assert_response :success
+    assert_select "section.auth-page"
+    assert_select ".auth-card form.auth-form"
+    assert_select "input.auth-submit[value=?]", "Save new password"
+    assert_select "link[rel='stylesheet'][href*='fonts.googleapis.com']", count: 1
   end
 
   test "edit with invalid password reset token" do

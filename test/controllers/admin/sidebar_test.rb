@@ -32,4 +32,14 @@ class Admin::SidebarTest < ActionDispatch::IntegrationTest
 
     assert_select ".admin-nav a[href=?]", admin_agents_path
   end
+
+  test "listing requests use the shared navigation icon" do
+    sign_in_as users(:owner)
+
+    get admin_root_path
+
+    assert_select "a[href=?] svg.admin-nav__icon", admin_listing_requests_path, count: 1
+    assert_select "a[href=?] svg.admin-nav__icon path", admin_listing_requests_path, minimum: 1
+    assert_select ".admin-nav__request-icon", count: 0
+  end
 end
