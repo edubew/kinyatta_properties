@@ -21,6 +21,78 @@
   <dd><%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}", admin_property_path(@enquiry.property) %></dd>
 </dl>
 
+<section class="admin-panel crm-panel">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER RELATIONSHIP</p>
+      <h2 class="admin-panel__title">Contact record</h2>
+      <p class="admin-panel__description">
+        Save this person in your CRM or link an existing contact.
+      </p>
+    </div>
+  </div>
+
+  <% if @linked_contact.present? %>
+
+    <p>
+      This enquiry is linked to
+      <%= link_to @linked_contact.name,
+          admin_contact_path(@linked_contact),
+          class: "crm-table__name" %>.
+    </p>
+
+    <%= link_to "Schedule a follow-up",
+        new_admin_follow_up_path(
+          contact_id: @linked_contact.id,
+          enquiry_id: @enquiry.id
+        ),
+        class: "admin-button admin-button--primary" %>
+
+  <% elsif @enquiry.contact_id.present? %>
+
+    <p class="crm-muted">
+      This enquiry is linked to a contact managed outside your workspace.
+    </p>
+
+  <% else %>
+
+    <%= button_to "Save as contact",
+        save_contact_admin_enquiry_path(@enquiry),
+        method: :post,
+        class: "admin-button admin-button--primary" %>
+
+    <% if @contacts.any? %>
+
+      <div class="crm-link-contact">
+
+        <p>Or link an existing contact:</p>
+
+        <%= form_with url: link_contact_admin_enquiry_path(@enquiry),
+            method: :patch do |form| %>
+
+          <%= form.select :contact_id,
+              options_from_collection_for_select(
+                @contacts,
+                :id,
+                :name
+              ),
+              { prompt: "Choose an existing contact" },
+              { required: true } %>
+
+          <%= form.submit "Link contact",
+              class: "crm-outline-button" %>
+
+        <% end %>
+
+      </div>
+
+    <% end %>
+
+  <% end %>
+
+</section>
+
 <h2>Message</h2>
 <% if @enquiry.message.present? %>
   <%= simple_format(@enquiry.message) %>

@@ -1,0 +1,77 @@
+<% if follow_ups.any? %>
+
+  <ul class="crm-follow-up-list">
+
+    <% follow_ups.each do |follow_up| %>
+
+      <li class="crm-follow-up">
+
+        <div class="crm-follow-up__details">
+
+          <h3>
+            <%= link_to follow_up.title,
+                edit_admin_follow_up_path(follow_up) %>
+          </h3>
+
+          <p>
+            <%= link_to follow_up.contact.name,
+                admin_contact_path(follow_up.contact) %>
+          </p>
+
+          <% if follow_up.enquiry.present? %>
+            <p>
+              Enquiry:
+              <%= link_to follow_up.enquiry.property.title,
+                  admin_enquiry_path(follow_up.enquiry) %>
+            </p>
+          <% end %>
+
+          <% if follow_up.notes.present? %>
+            <p class="crm-muted"><%= follow_up.notes %></p>
+          <% end %>
+
+        </div>
+
+        <div class="crm-follow-up__action">
+
+          <% if local_assigns[:show_completed] %>
+
+            <span class="badge badge--completed">
+              Completed
+            </span>
+
+          <% else %>
+
+            <% if overdue && follow_up.pending? %>
+              <span class="badge badge--overdue">Overdue</span>
+            <% else %>
+              <span class="badge badge--pending">Pending</span>
+            <% end %>
+
+            <span class="crm-follow-up__date">
+              Due <%= l(follow_up.due_on, format: :long) %>
+            </span>
+
+            <%= button_to "Mark complete",
+                complete_admin_follow_up_path(follow_up),
+                method: :patch,
+                class: "crm-complete-button" %>
+
+          <% end %>
+
+        </div>
+
+      </li>
+
+    <% end %>
+
+  </ul>
+
+<% else %>
+
+  <div class="admin-empty-state">
+    <h3>Nothing to show</h3>
+    <p><%= empty_message %></p>
+  </div>
+
+<% end %>

@@ -121,4 +121,31 @@ class Admin::AgentsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert users(:agent).reload.active?
   end
+
+  test "the agent role cannot be changed through the edit form" do
+    sign_in_as users(:owner)
+
+    get edit_admin_agent_url(users(:agent))
+
+    assert_response :success
+    assert_select "select[name='agent[role]']", count: 0
+    assert_select "input[name='agent[role]']", count: 0
+  end
+
+  test "an agent cannot be promoted to owner through an update request" do
+    sign_in_as users(:owner)
+
+    patch admin_agent_url(users(:agent)), params: {
+      agent: {
+        name: "SAMPLE Updated Agent",
+        role: "owner"
+      }
+    }
+
+    assert_redirected_to admin_agents_url
+    agent = users(:agent).reload
+
+    assert_equal "SAMPLE Updated Agent", agent.name
+    assert agent.agent?
+  end
 end

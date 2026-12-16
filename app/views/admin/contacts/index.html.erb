@@ -1,0 +1,180 @@
+<% content_for :title, "Contacts" %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+      <h1 class="admin-page__title">Your contacts</h1>
+      <p class="admin-page__intro">
+        Keep track of prospective buyers, sellers and client relationships.
+      </p>
+    </div>
+
+    <%= link_to "Add contact",
+        new_admin_contact_path,
+        class: "admin-button admin-button--primary" %>
+  </header>
+
+  <section class="stats" aria-label="Contact statistics">
+
+    <article class="stat stat--highlight">
+      <p class="stat__label">Total contacts</p>
+      <p class="stat__value"><%= @total_count %></p>
+      <p class="stat__note">Your contact database</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Buyers</p>
+      <p class="stat__value"><%= @type_counts.fetch("buyer", 0) %></p>
+      <p class="stat__note">Prospective property buyers</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Sellers</p>
+      <p class="stat__value"><%= @type_counts.fetch("seller", 0) %></p>
+      <p class="stat__note">Prospective property sellers</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Buyer & seller</p>
+      <p class="stat__value"><%= @type_counts.fetch("both", 0) %></p>
+      <p class="stat__note">Interested in both</p>
+    </article>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">CONTACT DATABASE</p>
+        <h2 class="admin-panel__title">All contacts</h2>
+        <p class="admin-panel__description">
+          Search and manage your customer relationships.
+        </p>
+      </div>
+    </div>
+
+    <%= form_with url: admin_contacts_path,
+        method: :get,
+        local: true,
+        class: "crm-toolbar" do |form| %>
+
+      <div class="crm-toolbar__field">
+        <%= form.label :q, "Search contacts" %>
+        <%= form.search_field :q,
+            value: @search_query,
+            placeholder: "Name, phone or email..." %>
+      </div>
+
+      <div class="crm-toolbar__field">
+        <%= form.label :contact_type, "Contact type" %>
+        <%= form.select :contact_type,
+            [
+              ["All contact types", ""],
+              ["Buyers", "buyer"],
+              ["Sellers", "seller"],
+              ["Buyers & sellers", "both"]
+            ],
+            { selected: @selected_type } %>
+      </div>
+
+      <div class="crm-toolbar__actions">
+        <%= form.submit "Search",
+            class: "admin-button admin-button--primary" %>
+
+        <% if @search_query.present? || @selected_type.present? %>
+          <%= link_to "Clear",
+              admin_contacts_path,
+              class: "crm-clear-link" %>
+        <% end %>
+      </div>
+
+    <% end %>
+
+    <div class="crm-table-wrap">
+
+      <% if @contacts.any? %>
+
+        <table class="crm-table">
+          <thead>
+            <tr>
+              <th scope="col">Contact</th>
+              <th scope="col">Type</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Email</th>
+              <% if Current.user.owner? %>
+                <th scope="col">Assigned to</th>
+              <% end %>
+              <th scope="col">Follow-ups</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @contacts.each do |contact| %>
+              <tr>
+                <td>
+                  <%= link_to contact.name,
+                      admin_contact_path(contact),
+                      class: "crm-table__name" %>
+                </td>
+
+                <td>
+                  <span class="badge badge--<%= contact.contact_type %>">
+                    <%= contact.contact_type.humanize %>
+                  </span>
+                </td>
+
+                <td><%= contact.phone %></td>
+
+                <td>
+                  <%= contact.email.presence || "—" %>
+                </td>
+
+                <% if Current.user.owner? %>
+                  <td><%= contact.agent.name %></td>
+                <% end %>
+
+                <td><%= contact.follow_ups.size %></td>
+
+                <td>
+                  <%= link_to "View",
+                      admin_contact_path(contact),
+                      class: "crm-table__action" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+
+      <% else %>
+
+        <div class="admin-empty-state">
+          <h3>
+            <%= @total_count.zero? ? "No contacts yet" : "No matching contacts" %>
+          </h3>
+
+          <p>
+            <% if @total_count.zero? %>
+              Add your first contact to start building your customer database.
+            <% else %>
+              Try a different search term or contact type.
+            <% end %>
+          </p>
+
+          <% if @total_count.zero? %>
+            <%= link_to "Add your first contact",
+                new_admin_contact_path,
+                class: "admin-button admin-button--primary" %>
+          <% end %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+</div>

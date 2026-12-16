@@ -1,7 +1,12 @@
-<%= form_with model: agent, scope: :agent, url: url do |form| %>
+<%= form_with model: agent,
+    scope: :agent,
+    url: url,
+    class: "crm-form agent-form" do |form| %>
+
   <% if agent.errors.any? %>
-    <div class="flash flash--alert" role="alert">
-      <p>Please fix the following:</p>
+    <div class="crm-form__errors" role="alert">
+      <p>Please correct the following:</p>
+
       <ul>
         <% agent.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -10,30 +15,106 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= form.label :name %>
-    <%= form.text_field :name, required: true %>
+  <section class="admin-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <h2 class="admin-panel__title">Account information</h2>
+        <p class="admin-panel__description">
+          Basic details used to identify and contact this team member.
+        </p>
+      </div>
+    </div>
+
+    <div class="crm-form__grid">
+
+      <div class="crm-form__field">
+        <%= form.label :name, "Full name" %>
+
+        <%= form.text_field :name,
+            required: true,
+            maxlength: 100,
+            autocomplete: "name",
+            placeholder: "Agent's full name" %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :email_address, "Email address" %>
+
+        <%= form.email_field :email_address,
+            required: true,
+            autocomplete: "email",
+            placeholder: "agent@example.com" %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :phone, "Phone number" %>
+
+        <%= form.telephone_field :phone,
+            required: true,
+            autocomplete: "tel",
+            placeholder: "0712 345 678" %>
+
+        <p class="crm-form__hint">
+          Used for the WhatsApp and Call buttons on this agent's listings.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="admin-panel agent-form__password-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <h2 class="admin-panel__title">
+          <%= agent.new_record? ? "Starting password" : "Password management" %>
+        </h2>
+
+        <p class="admin-panel__description">
+          <%= agent.new_record? ?
+            "Set the initial password the agent will use to sign in." :
+            "Change the agent's password when necessary." %>
+        </p>
+      </div>
+    </div>
+
+    <div class="crm-form__field">
+      <%= form.label :password,
+          agent.new_record? ? "Initial password" : "New password" %>
+
+      <%= form.password_field :password,
+          required: agent.new_record?,
+          minlength: 10,
+          autocomplete: "new-password",
+          placeholder: agent.new_record? ? "At least 10 characters" : "Leave blank to keep the current password" %>
+
+      <p class="crm-form__hint">
+        At least 10 characters.
+        <%= "Leave blank to keep the current password." if agent.persisted? %>
+      </p>
+    </div>
+
+    <% if agent.persisted? %>
+      <p class="agent-form__notice">
+        Saving a new password will end the agent's other active sessions.
+      </p>
+    <% end %>
+
+  </section>
+
+  <div class="crm-form__actions">
+
+    <%= form.submit(
+      agent.new_record? ? "Create agent account" : "Save changes",
+      class: "admin-button admin-button--primary"
+    ) %>
+
+    <%= link_to "Cancel",
+        admin_agents_path,
+        class: "crm-clear-link" %>
+
   </div>
 
-  <div class="field">
-    <%= form.label :email_address, "Email" %>
-    <%= form.email_field :email_address, required: true, autocomplete: "off" %>
-  </div>
-
-  <div class="field">
-    <%= form.label :phone %>
-    <%= form.telephone_field :phone, required: true, autocomplete: "off" %>
-    <p class="muted">Used for the WhatsApp and Call buttons on this agent's listings. For example 0712 345 678 or +254 712 345 678.</p>
-  </div>
-
-  <div class="field">
-    <%= form.label :password, agent.new_record? ? "Starting password" : "New password" %>
-    <%= form.password_field :password, required: agent.new_record?, minlength: 10, autocomplete: "new-password" %>
-    <p class="muted">
-      At least 10 characters.
-      <%= "Leave blank to keep the current password." if agent.persisted? %>
-    </p>
-  </div>
-
-  <%= form.submit(agent.new_record? ? "Add agent" : "Save changes") %>
 <% end %>

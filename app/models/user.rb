@@ -2,6 +2,10 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :properties, foreign_key: :agent_id, inverse_of: :agent, dependent: :restrict_with_error
+  has_many :contacts,
+  foreign_key: :agent_id,
+  inverse_of: :agent,
+  dependent: :restrict_with_error
 
   enum :role, { agent: "agent", owner: "owner" }, validate: true
 

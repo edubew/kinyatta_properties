@@ -1,39 +1,182 @@
 <% content_for :title, "Agents" %>
 
-<h1>Agents</h1>
+<div class="crm-page agents-page">
 
-<p><%= link_to "Add an agent", new_admin_agent_path %></p>
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">TEAM MANAGEMENT</p>
+      <h1 class="admin-page__title">Your team</h1>
+      <p class="admin-page__intro">
+        Manage team access and keep track of each member's activity.
+      </p>
+    </div>
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Name</th>
-      <th scope="col">Email</th>
-      <th scope="col">Phone</th>
-      <th scope="col">Role</th>
-      <th scope="col">Status</th>
-      <th scope="col">Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @agents.each do |agent| %>
-      <tr>
-        <td><%= agent.name %></td>
-        <td><%= agent.email_address %></td>
-        <td><%= agent.phone %></td>
-        <td><%= agent.role.humanize %></td>
-        <td><%= agent.active? ? "Active" : "Deactivated" %></td>
-        <td>
-          <%= link_to "Edit", edit_admin_agent_path(agent) %>
-          <% unless agent.owner? %>
-            <% if agent.active? %>
-              <%= button_to "Deactivate", deactivate_admin_agent_path(agent), method: :patch %>
-            <% else %>
-              <%= button_to "Reactivate", reactivate_admin_agent_path(agent), method: :patch %>
+    <%= link_to "Add an agent",
+        new_admin_agent_path,
+        class: "admin-button admin-button--primary" %>
+  </header>
+
+  <section class="stats" aria-label="Team statistics">
+
+    <article class="stat stat--highlight">
+      <p class="stat__label">Team members</p>
+      <p class="stat__value"><%= @team_count %></p>
+      <p class="stat__note">All registered accounts</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Active</p>
+      <p class="stat__value"><%= @active_count %></p>
+      <p class="stat__note">Can currently sign in</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Deactivated</p>
+      <p class="stat__value"><%= @deactivated_count %></p>
+      <p class="stat__note">Access has been suspended</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Managed listings</p>
+      <p class="stat__value"><%= @total_listings %></p>
+      <p class="stat__note">Across the team</p>
+    </article>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">PEOPLE & ACCESS</p>
+        <h2 class="admin-panel__title">Team directory</h2>
+        <p class="admin-panel__description">
+          Account details, responsibilities and access status.
+        </p>
+      </div>
+    </div>
+
+    <% if @agents.any? %>
+
+      <div class="crm-table-wrap">
+
+        <table class="crm-table agents-table">
+
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Role</th>
+              <th scope="col">Listings</th>
+              <th scope="col">Contacts</th>
+              <th scope="col">Enquiries</th>
+              <th scope="col">Access</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @agents.each do |agent| %>
+
+              <tr>
+                <td class="agents-table__name">
+                  <%= agent.name %>
+                </td>
+
+                <td>
+                  <%= mail_to agent.email_address %>
+                </td>
+
+                <td>
+                  <span class="badge badge--role">
+                    <%= agent.role.humanize %>
+                  </span>
+                </td>
+
+                <td>
+                  <%= @property_counts.fetch(agent.id, 0) %>
+                </td>
+
+                <td>
+                  <%= @contact_counts.fetch(agent.id, 0) %>
+                </td>
+
+                <td>
+                  <%= @enquiry_counts.fetch(agent.id, 0) %>
+                </td>
+
+                <td>
+                  <% if agent.active? %>
+                    <span class="badge badge--active">Active</span>
+                  <% else %>
+                    <span class="badge badge--deactivated">Deactivated</span>
+                  <% end %>
+                </td>
+
+                <td>
+                  <div class="agents-table__actions">
+
+                    <%= link_to "Edit",
+                        edit_admin_agent_path(agent),
+                        class: "agents-table__edit" %>
+
+                    <% unless agent.owner? %>
+
+                      <% if agent.active? %>
+
+                        <%= button_to "Deactivate",
+                            deactivate_admin_agent_path(agent),
+                            method: :patch,
+                            class: "agent-action-button agent-action-button--danger",
+                            form: {
+                              class: "agent-action-form",
+                              data: {
+                                turbo_confirm: "Deactivate #{agent.name}? They will lose access to the dashboard."
+                              }
+                            } %>
+
+                      <% else %>
+
+                        <%= button_to "Reactivate",
+                            reactivate_admin_agent_path(agent),
+                            method: :patch,
+                            class: "agent-action-button agent-action-button--restore",
+                            form: { class: "agent-action-form" } %>
+
+                      <% end %>
+
+                    <% end %>
+
+                  </div>
+                </td>
+
+              </tr>
+
             <% end %>
-          <% end %>
-        </td>
-      </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    <% else %>
+
+      <div class="admin-empty-state">
+        <h3>No team members yet</h3>
+        <p>Add an agent to start building your team.</p>
+
+        <%= link_to "Add an agent",
+            new_admin_agent_path,
+            class: "admin-button admin-button--primary" %>
+      </div>
+
     <% end %>
-  </tbody>
-</table>
+
+    <p class="agents-page__note">
+      Deactivating an account ends its existing sessions. Its property
+      listings remain assigned until the owner reassigns them.
+    </p>
+
+  </section>
+
+</div>

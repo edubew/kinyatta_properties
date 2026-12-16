@@ -67,6 +67,20 @@
                 <% end %>
               <% end %>
 
+              <%= link_to admin_contacts_path,
+                  class: ["admin-nav__link",
+                    ("is-active" if request.path.start_with?(admin_contacts_path))] do %>
+                  <%= render "admin/shared/icon", name: "contacts" %>
+                  <span>Contacts</span>
+              <% end %>
+
+              <%= link_to admin_follow_ups_path,
+                  class: ["admin-nav__link",
+                    ("is-active" if request.path.start_with?(admin_follow_ups_path))] do %>
+                  <%= render "admin/shared/icon", name: "follow-ups" %>
+                  <span>Follow-ups</span>
+              <% end %>
+
               <% if Current.user.owner? %>
                 <%= link_to admin_agents_path,
                     class: ["admin-nav__link",

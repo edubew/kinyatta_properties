@@ -1,0 +1,17 @@
+<% content_for :title, "Edit contact" %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+      <h1 class="admin-page__title">Edit contact</h1>
+      <p class="admin-page__intro">
+        Update <%= @contact.name %>'s details.
+      </p>
+    </div>
+  </header>
+
+  <%= render "form", contact: @contact %>
+
+</div>

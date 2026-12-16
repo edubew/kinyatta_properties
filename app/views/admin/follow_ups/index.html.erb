@@ -1,0 +1,99 @@
+<% content_for :title, "Follow-ups" %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER RELATIONSHIPS</p>
+      <h1 class="admin-page__title">Follow-ups</h1>
+      <p class="admin-page__intro">
+        Stay on top of customer conversations and important next steps.
+      </p>
+    </div>
+
+    <%= link_to "Schedule follow-up",
+        new_admin_follow_up_path,
+        class: "admin-button admin-button--primary" %>
+  </header>
+
+  <section class="stats" aria-label="Follow-up statistics">
+
+    <article class="stat stat--highlight">
+      <p class="stat__label">Pending</p>
+      <p class="stat__value"><%= @pending_count %></p>
+      <p class="stat__note">Still requiring action</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Overdue</p>
+      <p class="stat__value"><%= @overdue_count %></p>
+      <p class="stat__note">Past their due date</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Completed</p>
+      <p class="stat__value"><%= @completed_count %></p>
+      <p class="stat__note">Successfully followed up</p>
+    </article>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">ACTION REQUIRED</p>
+        <h2 class="admin-panel__title">Overdue follow-ups</h2>
+        <p class="admin-panel__description">
+          These follow-ups have passed their due date.
+        </p>
+      </div>
+    </div>
+
+    <%= render "follow_up_list",
+        follow_ups: @overdue_follow_ups,
+        empty_message: "You're all caught up. There are no overdue follow-ups.",
+        overdue: true %>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">COMING UP</p>
+        <h2 class="admin-panel__title">Upcoming follow-ups</h2>
+        <p class="admin-panel__description">
+          Keep these customer commitments on your radar.
+        </p>
+      </div>
+    </div>
+
+    <%= render "follow_up_list",
+        follow_ups: @upcoming_follow_ups,
+        empty_message: "No upcoming follow-ups have been scheduled.",
+        overdue: false %>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">HISTORY</p>
+        <h2 class="admin-panel__title">Recently completed</h2>
+        <p class="admin-panel__description">
+          Your latest completed customer follow-ups.
+        </p>
+      </div>
+    </div>
+
+    <%= render "follow_up_list",
+        follow_ups: @completed_follow_ups,
+        empty_message: "Completed follow-ups will appear here.",
+        overdue: false,
+        show_completed: true %>
+
+  </section>
+
+</div>

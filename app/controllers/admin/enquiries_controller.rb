@@ -1,11 +1,16 @@
 class Admin::EnquiriesController < Admin::BaseController
-  before_action :set_enquiry, only: %i[show update]
+  before_action :set_enquiry, only: %i[show update save_contact link_contact]
 
   def index
     @enquiries = Enquiry.visible_to(Current.user).includes(:property).order(created_at: :desc)
   end
 
   def show
+    @contacts = Contact.visible_to(Current.user).order(:name)
+
+    @linked_contact = if @enquiry.contact_id.present?
+      @contacts.find { |contact| contact.id == @enquiry.contact_id }
+    end
   end
 
   def update
@@ -14,6 +19,51 @@ class Admin::EnquiriesController < Admin::BaseController
     else
       redirect_to admin_enquiry_path(@enquiry), alert: "That status could not be saved."
     end
+  end
+
+  def save_contact
+    if @enquiry.contact_id.present?
+      redirect_to admin_enquiry_path(@enquiry),
+        notice: "This enquiry is already linked to a contact."
+      return
+    end
+
+    candidate = Current.user.contacts.build(
+      name: @enquiry.name,
+      phone: @enquiry.phone,
+      email: @enquiry.email,
+      contact_type: "buyer",
+      notes: @enquiry.message
+    )
+
+    existing_contact = Contact.visible_to(Current.user)
+      .find_by(phone: candidate.phone)
+
+    Contact.transaction do
+      candidate.save! unless existing_contact
+
+      @enquiry.update!(contact: existing_contact || candidate)
+    end
+
+    redirect_to admin_contact_path(existing_contact || candidate),
+      notice: existing_contact.present? ?
+        "Existing contact linked to this enquiry." :
+        "Enquiry saved as a new contact."
+
+  rescue ActiveRecord::RecordInvalid => error
+    redirect_to admin_enquiry_path(@enquiry),
+      alert: error.record.errors.full_messages.join(", ")
+  end
+
+  def link_contact
+    contact = if params[:contact_id].present?
+      Contact.visible_to(Current.user).find(params[:contact_id])
+    end
+
+    @enquiry.update!(contact: contact)
+
+    redirect_to admin_enquiry_path(@enquiry),
+      notice: contact.present? ? "Contact linked." : "Contact unlinked."
   end
 
   private

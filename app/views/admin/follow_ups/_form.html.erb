@@ -1,0 +1,91 @@
+<%= form_with model: [:admin, follow_up], class: "crm-form" do |form| %>
+
+  <% if follow_up.errors.any? %>
+    <div class="crm-form__errors" role="alert">
+      <p>Please correct the following:</p>
+
+      <ul>
+        <% follow_up.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="admin-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <h2 class="admin-panel__title">Follow-up details</h2>
+        <p class="admin-panel__description">
+          Select the customer and describe the next action.
+        </p>
+      </div>
+    </div>
+
+    <div class="crm-form__grid">
+
+      <div class="crm-form__field crm-form__field--full">
+        <%= form.label :title, "What needs to be done?" %>
+        <%= form.text_field :title,
+            required: true,
+            maxlength: 150,
+            placeholder: "e.g. Call buyer about Karen property" %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :contact_id, "Contact" %>
+        <%= form.collection_select :contact_id,
+            @contacts,
+            :id,
+            :name,
+            { prompt: "Choose a contact" },
+            { required: true } %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :due_on, "Due date" %>
+        <%= form.date_field :due_on, required: true %>
+      </div>
+
+      <div class="crm-form__field crm-form__field--full">
+        <%= form.label :enquiry_id, "Related enquiry (optional)" %>
+        <%= form.select :enquiry_id,
+            options_for_select(
+              @enquiries.map { |enquiry|
+                [
+                  "#{enquiry.contact.name} — #{enquiry.property.title}",
+                  enquiry.id
+                ]
+              },
+              follow_up.enquiry_id
+            ),
+            { include_blank: "No specific enquiry" } %>
+        <p class="crm-form__hint">
+          Only enquiries already linked to a contact are available here.
+        </p>
+      </div>
+
+      <div class="crm-form__field crm-form__field--full">
+        <%= form.label :notes, "Additional notes (optional)" %>
+        <%= form.text_area :notes,
+            rows: 5,
+            placeholder: "What should you remember before the conversation?" %>
+      </div>
+
+    </div>
+
+    <div class="crm-form__actions">
+      <%= form.submit(
+        follow_up.new_record? ? "Schedule follow-up" : "Save changes",
+        class: "admin-button admin-button--primary"
+      ) %>
+
+      <%= link_to "Cancel",
+          admin_follow_ups_path,
+          class: "crm-clear-link" %>
+    </div>
+
+  </section>
+
+<% end %>
