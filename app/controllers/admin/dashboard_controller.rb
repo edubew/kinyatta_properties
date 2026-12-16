@@ -25,5 +25,14 @@ class Admin::DashboardController < Admin::BaseController
       .with_attached_photos
       .order(updated_at: :desc)
       .limit(4)
+
+    listing_requests = ListingRequest.visible_to(Current.user)
+
+    @listing_request_pending_count = listing_requests.pending.count
+
+    @recent_listing_requests = listing_requests
+      .includes(:assigned_agent)
+      .order(created_at: :desc)
+      .limit(5)
   end
 end

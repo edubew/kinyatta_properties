@@ -1,11 +1,64 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__intro">
+      <%= link_to "← Back to website", root_path,
+        class: "auth-back-link" %>
 
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
+      <p class="auth-eyebrow">AGENT PORTAL</p>
 
-<%= link_to "Forgot password?", new_password_path %>
+      <h1>Welcome back.</h1>
+
+      <p>
+        Sign in to manage your property listings, enquiries
+        and client relationships.
+      </p>
+    </div>
+
+    <div class="auth-card__content">
+      <% if flash[:alert].present? %>
+        <div class="auth-message auth-message--error" role="alert">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+
+      <% if flash[:notice].present? %>
+        <div class="auth-message auth-message--success" role="status">
+          <%= flash[:notice] %>
+        </div>
+      <% end %>
+
+      <%= form_with url: session_path, class: "auth-form" do |form| %>
+        <div class="auth-field">
+          <%= form.label :email_address, "Email address" %>
+
+          <%= form.email_field :email_address,
+            required: true,
+            autofocus: true,
+            autocomplete: "username",
+            placeholder: "Enter your email address",
+            value: params[:email_address] %>
+        </div>
+
+        <div class="auth-field">
+          <%= form.label :password, "Password" %>
+
+          <%= form.password_field :password,
+            required: true,
+            autocomplete: "current-password",
+            placeholder: "Enter your password",
+            maxlength: 72 %>
+        </div>
+
+        <div class="auth-form__options">
+          <%= link_to "Forgot your password?", new_password_path %>
+        </div>
+
+        <%= form.submit "Sign in", class: "auth-submit" %>
+      <% end %>
+    </div>
+
+    <footer class="auth-card__footer">
+      <span>Secure access to your property management workspace.</span>
+    </footer>
+  </div>
+</section>
