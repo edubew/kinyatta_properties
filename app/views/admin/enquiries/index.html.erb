@@ -1,34 +1,209 @@
 <% content_for :title, "Enquiries" %>
 
-<h1>Enquiries</h1>
+<div class="crm-page enquiries-page">
 
-<% if @enquiries.any? %>
-  <table class="listings-table">
-    <thead>
-      <tr>
-        <th scope="col">Received</th>
-        <th scope="col">From</th>
-        <th scope="col">Property</th>
-        <th scope="col">Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @enquiries.each do |enquiry| %>
-        <tr>
-          <td><%= link_to "#{time_ago_in_words(enquiry.created_at)} ago", admin_enquiry_path(enquiry) %></td>
-          <td>
-            <%= enquiry.name %>
-            <div class="muted"><%= enquiry.phone %></div>
-          </td>
-          <td>
-            <%= link_to enquiry.property.title, admin_property_path(enquiry.property) %>
-            <div class="muted"><%= enquiry.property.reference %></div>
-          </td>
-          <td><span class="badge badge--<%= enquiry.status %>"><%= enquiry.status_label %></span></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>No enquiries yet. They'll appear here as soon as someone uses the form on a listing.</p>
-<% end %>
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER INQUIRIES</p>
+      <h1 class="admin-page__title">Enquiries</h1>
+      <p class="admin-page__intro">
+        Review buyer interest, respond to enquiries and manage customer relationships.
+      </p>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Enquiry statistics">
+
+    <article class="stat stat--highlight">
+      <p class="stat__label">All enquiries</p>
+      <p class="stat__value"><%= @total_count %></p>
+      <p class="stat__note">Received across your listings</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">New</p>
+      <p class="stat__value"><%= @status_counts.fetch("pending", 0) %></p>
+      <p class="stat__note">Awaiting a response</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Contacted</p>
+      <p class="stat__value"><%= @status_counts.fetch("contacted", 0) %></p>
+      <p class="stat__note">Response initiated</p>
+    </article>
+
+    <article class="stat">
+      <p class="stat__label">Closed</p>
+      <p class="stat__value"><%= @status_counts.fetch("closed", 0) %></p>
+      <p class="stat__note">No further action pending</p>
+    </article>
+
+  </section>
+
+  <section class="admin-panel crm-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">INQUIRY INBOX</p>
+        <h2 class="admin-panel__title">All enquiries</h2>
+        <p class="admin-panel__description">
+          Search by customer or property, or filter by response status.
+        </p>
+      </div>
+    </div>
+
+    <%= form_with url: admin_enquiries_path,
+        method: :get,
+        local: true,
+        class: "crm-toolbar enquiry-toolbar" do |form| %>
+
+      <div class="crm-toolbar__field">
+        <%= form.label :q, "Search enquiries" %>
+        <%= form.search_field :q,
+            value: @search_query,
+            placeholder: "Name, phone, email or property..." %>
+      </div>
+
+      <div class="crm-toolbar__field">
+        <%= form.label :status, "Response status" %>
+        <%= form.select :status,
+            [
+              ["All statuses", ""],
+              ["New", "pending"],
+              ["Contacted", "contacted"],
+              ["Closed", "closed"]
+            ],
+            { selected: @selected_status } %>
+      </div>
+
+      <div class="crm-toolbar__actions">
+        <%= form.submit "Apply filters",
+            class: "admin-button admin-button--primary" %>
+
+        <% if @search_query.present? || @selected_status.present? %>
+          <%= link_to "Clear",
+              admin_enquiries_path,
+              class: "crm-clear-link" %>
+        <% end %>
+      </div>
+
+    <% end %>
+
+    <div class="enquiry-results__heading">
+      <span>
+        Showing <strong><%= @enquiries.size %></strong>
+        <%= "enquiry".pluralize(@enquiries.size) %>
+      </span>
+    </div>
+
+    <% if @enquiries.any? %>
+
+      <div class="crm-table-wrap">
+
+        <table class="crm-table enquiry-table">
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Property</th>
+              <th scope="col">Received</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @enquiries.each do |enquiry| %>
+
+              <tr>
+
+                <td>
+                  <%= link_to enquiry.name,
+                      admin_enquiry_path(enquiry),
+                      class: "crm-table__name" %>
+
+                  <span class="enquiry-table__secondary">
+                    <%= enquiry.phone %>
+                  </span>
+
+                  <% if enquiry.email.present? %>
+                    <span class="enquiry-table__secondary">
+                      <%= enquiry.email %>
+                    </span>
+                  <% end %>
+                </td>
+
+                <td>
+                  <%= link_to enquiry.property.title,
+                      admin_property_path(enquiry.property),
+                      class: "enquiry-table__property" %>
+
+                  <span class="enquiry-table__secondary">
+                    <%= enquiry.property.reference %>
+                    &middot;
+                    <%= enquiry.property.location %>
+                  </span>
+
+                  <% if Current.user.owner? %>
+                    <span class="enquiry-table__secondary">
+                      Assigned to <%= enquiry.property.agent.name %>
+                    </span>
+                  <% end %>
+                </td>
+
+                <td>
+                  <span class="enquiry-table__date">
+                    <%= l(enquiry.created_at.to_date, format: :long) %>
+                  </span>
+
+                  <span class="enquiry-table__secondary">
+                    <%= time_ago_in_words(enquiry.created_at) %> ago
+                  </span>
+                </td>
+
+                <td>
+                  <span class="badge badge--<%= enquiry.status %>">
+                    <%= enquiry.status_label %>
+                  </span>
+                </td>
+
+                <td>
+                  <%= link_to "View enquiry",
+                      admin_enquiry_path(enquiry),
+                      class: "crm-table__action" %>
+                </td>
+
+              </tr>
+
+            <% end %>
+          </tbody>
+        </table>
+
+      </div>
+
+    <% else %>
+
+      <div class="admin-empty-state enquiry-empty-state">
+
+        <% if @total_count.zero? %>
+          <h3>No enquiries yet</h3>
+          <p>
+            Enquiries submitted through your property listings will appear here.
+          </p>
+        <% else %>
+          <h3>No matching enquiries</h3>
+          <p>
+            Try changing your search or response-status filters.
+          </p>
+
+          <%= link_to "Clear filters",
+              admin_enquiries_path,
+              class: "crm-clear-link" %>
+        <% end %>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+</div>

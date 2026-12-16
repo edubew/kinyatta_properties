@@ -1,109 +1,245 @@
 <% content_for :title, "Enquiry from #{@enquiry.name}" %>
 
-<p class="muted">Received <%= time_ago_in_words(@enquiry.created_at) %> ago</p>
-<h1><%= @enquiry.name %></h1>
-<span class="badge badge--<%= @enquiry.status %>"><%= @enquiry.status_label %></span>
+<div class="crm-page enquiry-detail-page">
 
-<dl class="facts">
-  <dt>Phone</dt>
-  <dd>
-    <%= link_to @enquiry.phone, "tel:#{@enquiry.phone}" %>
-    ·
-    <%= link_to "Reply on WhatsApp", "https://wa.me/#{kenyan_international(@enquiry.phone)}", target: "_blank", rel: "noopener" %>
-  </dd>
+  <header class="admin-page__heading">
 
-  <% if @enquiry.email.present? %>
-    <dt>Email</dt>
-    <dd><%= mail_to @enquiry.email %></dd>
-  <% end %>
-
-  <dt>Property</dt>
-  <dd><%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}", admin_property_path(@enquiry.property) %></dd>
-</dl>
-
-<section class="admin-panel crm-panel">
-
-  <div class="admin-panel__header">
     <div>
-      <p class="admin-eyebrow">CUSTOMER RELATIONSHIP</p>
-      <h2 class="admin-panel__title">Contact record</h2>
-      <p class="admin-panel__description">
-        Save this person in your CRM or link an existing contact.
+      <p class="admin-eyebrow">ENQUIRY DETAILS</p>
+      <h1 class="admin-page__title"><%= @enquiry.name %></h1>
+
+      <p class="admin-page__intro">
+        Received <%= time_ago_in_words(@enquiry.created_at) %> ago
+        &middot;
+        <%= l(@enquiry.created_at, format: :long) %>
       </p>
     </div>
-  </div>
 
-  <% if @linked_contact.present? %>
+    <div class="enquiry-heading__actions">
 
-    <p>
-      This enquiry is linked to
-      <%= link_to @linked_contact.name,
-          admin_contact_path(@linked_contact),
-          class: "crm-table__name" %>.
-    </p>
+      <span class="badge badge--<%= @enquiry.status %>">
+        <%= @enquiry.status_label %>
+      </span>
 
-    <%= link_to "Schedule a follow-up",
-        new_admin_follow_up_path(
-          contact_id: @linked_contact.id,
-          enquiry_id: @enquiry.id
-        ),
-        class: "admin-button admin-button--primary" %>
+      <%= link_to "Back to enquiries",
+          admin_enquiries_path,
+          class: "crm-clear-link" %>
 
-  <% elsif @enquiry.contact_id.present? %>
+    </div>
 
-    <p class="crm-muted">
-      This enquiry is linked to a contact managed outside your workspace.
-    </p>
+  </header>
 
-  <% else %>
+  <div class="enquiry-detail-grid">
 
-    <%= button_to "Save as contact",
-        save_contact_admin_enquiry_path(@enquiry),
-        method: :post,
-        class: "admin-button admin-button--primary" %>
+    <div class="enquiry-detail-main">
 
-    <% if @contacts.any? %>
+      <section class="admin-panel">
 
-      <div class="crm-link-contact">
+        <div class="admin-panel__header">
+          <div>
+            <p class="admin-eyebrow">CUSTOMER INFORMATION</p>
+            <h2 class="admin-panel__title">Enquiry from <%= @enquiry.name %></h2>
+            <p class="admin-panel__description">
+              Contact details supplied with this enquiry.
+            </p>
+          </div>
+        </div>
 
-        <p>Or link an existing contact:</p>
+        <dl class="crm-facts enquiry-facts">
 
-        <%= form_with url: link_contact_admin_enquiry_path(@enquiry),
-            method: :patch do |form| %>
+          <dt>Phone</dt>
+          <dd><%= link_to @enquiry.phone, "tel:#{@enquiry.phone}" %></dd>
 
-          <%= form.select :contact_id,
-              options_from_collection_for_select(
-                @contacts,
-                :id,
-                :name
-              ),
-              { prompt: "Choose an existing contact" },
-              { required: true } %>
+          <% if @enquiry.email.present? %>
+            <dt>Email</dt>
+            <dd><%= mail_to @enquiry.email %></dd>
+          <% end %>
 
-          <%= form.submit "Link contact",
+          <dt>Property</dt>
+          <dd>
+            <%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}",
+                admin_property_path(@enquiry.property) %>
+          </dd>
+
+          <dt>Location</dt>
+          <dd><%= @enquiry.property.location %></dd>
+
+          <% if Current.user.owner? %>
+            <dt>Assigned agent</dt>
+            <dd><%= @enquiry.property.agent.name %></dd>
+          <% end %>
+
+        </dl>
+
+        <div class="crm-quick-actions">
+
+          <%= link_to "Call customer",
+              "tel:#{@enquiry.phone}",
+              class: "admin-button admin-button--primary" %>
+
+          <%= link_to "WhatsApp",
+              "https://wa.me/#{kenyan_international(@enquiry.phone)}",
+              target: "_blank",
+              rel: "noopener",
               class: "crm-outline-button" %>
+
+          <% if @enquiry.email.present? %>
+            <%= mail_to @enquiry.email,
+                "Send email",
+                class: "crm-outline-button" %>
+          <% end %>
+
+          <%= link_to "View property",
+              admin_property_path(@enquiry.property),
+              class: "crm-outline-button" %>
+
+        </div>
+
+      </section>
+
+      <section class="admin-panel enquiry-message-panel">
+
+        <div class="admin-panel__header">
+          <div>
+            <p class="admin-eyebrow">CUSTOMER MESSAGE</p>
+            <h2 class="admin-panel__title">Enquiry message</h2>
+          </div>
+        </div>
+
+        <% if @enquiry.message.present? %>
+          <div class="enquiry-message">
+            <%= simple_format(@enquiry.message) %>
+          </div>
+        <% else %>
+          <p class="crm-muted">
+            No message was included with this enquiry.
+          </p>
+        <% end %>
+
+      </section>
+
+    </div>
+
+    <div class="enquiry-detail-side">
+
+      <section class="admin-panel">
+
+        <div class="admin-panel__header">
+          <div>
+            <p class="admin-eyebrow">RESPONSE TRACKING</p>
+            <h2 class="admin-panel__title">Enquiry status</h2>
+            <p class="admin-panel__description">
+              Keep the response status up to date.
+            </p>
+          </div>
+        </div>
+
+        <%= form_with model: [:admin, @enquiry],
+            class: "enquiry-status-form" do |form| %>
+
+          <div class="crm-form__field">
+            <%= form.label :status, "Current status" %>
+
+            <%= form.select :status,
+                Enquiry::STATUS_LABELS.invert,
+                {},
+                { required: true } %>
+          </div>
+
+          <%= form.submit "Update status",
+              class: "admin-button admin-button--primary" %>
 
         <% end %>
 
-      </div>
+      </section>
 
-    <% end %>
+      <section class="admin-panel enquiry-contact-panel">
 
-  <% end %>
+        <div class="admin-panel__header">
+          <div>
+            <p class="admin-eyebrow">CUSTOMER RELATIONSHIP</p>
+            <h2 class="admin-panel__title">Contact record</h2>
+            <p class="admin-panel__description">
+              Keep this person in your customer database.
+            </p>
+          </div>
+        </div>
 
-</section>
+        <% if @linked_contact.present? %>
 
-<h2>Message</h2>
-<% if @enquiry.message.present? %>
-  <%= simple_format(@enquiry.message) %>
-<% else %>
-  <p>No message, just contact details.</p>
-<% end %>
+          <div class="enquiry-linked-contact">
 
-<%= form_with model: [:admin, @enquiry] do |form| %>
-  <%= form.label :status %>
-  <%= form.select :status, Enquiry::STATUS_LABELS.invert %>
-  <%= form.submit "Update status" %>
-<% end %>
+            <p class="enquiry-linked-contact__label">
+              Linked contact
+            </p>
 
-<p><%= link_to "Back to enquiries", admin_enquiries_path %></p>
+            <%= link_to @linked_contact.name,
+                admin_contact_path(@linked_contact),
+                class: "crm-table__name" %>
+
+            <p class="crm-muted">
+              <%= @linked_contact.phone %>
+            </p>
+
+            <%= link_to "View contact",
+                admin_contact_path(@linked_contact),
+                class: "crm-outline-button" %>
+
+          </div>
+
+          <%= link_to "Schedule a follow-up",
+              new_admin_follow_up_path(
+                contact_id: @linked_contact.id,
+                enquiry_id: @enquiry.id
+              ),
+              class: "admin-button admin-button--primary enquiry-contact-panel__follow-up" %>
+
+        <% elsif @enquiry.contact_id.present? %>
+
+          <p class="crm-muted">
+            This enquiry is linked to a contact managed outside your workspace.
+          </p>
+
+        <% else %>
+
+          <%= button_to "Save as contact",
+              save_contact_admin_enquiry_path(@enquiry),
+              method: :post,
+              class: "admin-button admin-button--primary enquiry-contact-panel__save" %>
+
+          <% if @contacts.any? %>
+
+            <div class="crm-link-contact">
+
+              <p>Or link an existing contact:</p>
+
+              <%= form_with url: link_contact_admin_enquiry_path(@enquiry),
+                  method: :patch do |form| %>
+
+                <%= form.select :contact_id,
+                    options_from_collection_for_select(
+                      @contacts,
+                      :id,
+                      :name
+                    ),
+                    { prompt: "Choose an existing contact" },
+                    { required: true } %>
+
+                <%= form.submit "Link contact",
+                    class: "crm-outline-button" %>
+
+              <% end %>
+
+            </div>
+
+          <% end %>
+
+        <% end %>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</div>

@@ -2,7 +2,41 @@ class Admin::EnquiriesController < Admin::BaseController
   before_action :set_enquiry, only: %i[show update save_contact link_contact]
 
   def index
-    @enquiries = Enquiry.visible_to(Current.user).includes(:property).order(created_at: :desc)
+    visible_enquiries = Enquiry.visible_to(Current.user)
+
+    @total_count = visible_enquiries.count
+    @status_counts = visible_enquiries.group(:status).count
+
+    @selected_status = params[:status].to_s
+    unless Enquiry.statuses.value?(@selected_status)
+      @selected_status = ""
+    end
+
+    @search_query = params[:q].to_s.strip
+
+    enquiries = visible_enquiries.includes(:property)
+
+    if @search_query.present?
+      query = "%#{ActiveRecord::Base.sanitize_sql_like(@search_query)}%"
+
+      enquiries = enquiries.joins(:property).where(
+        <<~SQL.squish,
+          enquiries.name ILIKE :query
+          OR enquiries.phone ILIKE :query
+          OR enquiries.email ILIKE :query
+          OR properties.title ILIKE :query
+          OR properties.reference ILIKE :query
+          OR properties.location ILIKE :query
+        SQL
+        query: query
+      )
+    end
+
+    if @selected_status.present?
+      enquiries = enquiries.where(status: @selected_status)
+    end
+
+    @enquiries = enquiries.order(created_at: :desc)
   end
 
   def show
@@ -14,10 +48,12 @@ class Admin::EnquiriesController < Admin::BaseController
   end
 
   def update
-    if @enquiry.update(params.expect(enquiry: [ :status ]))
-      redirect_to admin_enquiry_path(@enquiry), notice: "Marked as #{@enquiry.status_label.downcase}."
+    if @enquiry.update(params.expect(enquiry: [:status]))
+      redirect_to admin_enquiry_path(@enquiry),
+        notice: "Marked as #{@enquiry.status_label.downcase}."
     else
-      redirect_to admin_enquiry_path(@enquiry), alert: "That status could not be saved."
+      redirect_to admin_enquiry_path(@enquiry),
+        alert: "That status could not be saved."
     end
   end
 
@@ -45,7 +81,9 @@ class Admin::EnquiriesController < Admin::BaseController
       @enquiry.update!(contact: existing_contact || candidate)
     end
 
-    redirect_to admin_contact_path(existing_contact || candidate),
+    contact = existing_contact || candidate
+
+    redirect_to admin_contact_path(contact),
       notice: existing_contact.present? ?
         "Existing contact linked to this enquiry." :
         "Enquiry saved as a new contact."

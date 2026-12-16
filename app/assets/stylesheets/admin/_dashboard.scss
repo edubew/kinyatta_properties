@@ -1208,4 +1208,224 @@
       flex-direction: column;
     }
   }
+
+  /* ENQUIRIES */
+
+  .enquiries-page .stats {
+    margin-bottom: 24px;
+  }
+
+  .enquiry-toolbar {
+    grid-template-columns: minmax(200px, 1fr) minmax(170px, 220px) auto;
+  }
+
+  .enquiry-results__heading {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    color: var(--color-text-muted);
+    font-size: 10px;
+  }
+
+  .enquiry-results__heading strong {
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .enquiry-table {
+    min-width: 760px;
+  }
+
+  .enquiry-table td {
+    vertical-align: middle;
+  }
+
+  .enquiry-table__secondary {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  .enquiry-table__date {
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .enquiry-table__property {
+    display: block;
+
+    max-width: 240px;
+    overflow: hidden;
+
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    text-overflow: ellipsis;
+  }
+
+  .enquiry-table__property:hover {
+    color: var(--color-accent);
+  }
+
+  .enquiry-empty-state {
+    margin-top: 8px;
+  }
+
+  .enquiry-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  .enquiry-detail-main,
+  .enquiry-detail-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+  }
+
+  .enquiry-heading__actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .enquiry-facts {
+    grid-template-columns: 115px minmax(0, 1fr);
+  }
+
+  .enquiry-facts a {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .enquiry-facts a:hover {
+    text-decoration: underline;
+  }
+
+  .enquiry-message {
+    padding: 18px 20px;
+
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .enquiry-message p {
+    margin: 0 0 12px;
+  }
+
+  .enquiry-message p:last-child {
+    margin-bottom: 0;
+  }
+
+  .enquiry-status-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .enquiry-status-form .crm-form__field {
+    width: 100%;
+  }
+
+  .enquiry-status-form select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font: inherit;
+    font-size: 12px;
+  }
+
+  .enquiry-linked-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    padding: 14px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background: var(--color-background);
+  }
+
+  .enquiry-linked-contact__label {
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .enquiry-linked-contact .crm-muted {
+    margin: 0;
+  }
+
+  .enquiry-contact-panel__follow-up {
+    margin-top: 16px;
+  }
+
+  .enquiry-contact-panel__save {
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .enquiry-detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .enquiry-toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .enquiry-heading__actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .enquiry-facts {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .enquiry-facts dd {
+      margin-bottom: 12px;
+    }
+  }
 }
