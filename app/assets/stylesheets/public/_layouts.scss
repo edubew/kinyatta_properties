@@ -1,0 +1,36 @@
+.public-site-header {
+  background: #2d3536;
+  color: #f3efe8;
+}
+
+.public-site-header__inner {
+  width: min(1120px, calc(100% - 40px));
+  min-height: 68px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.public-site-header__home {
+  color: #f3efe8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.public-site-header__cta {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid rgba(243, 239, 232, 0.35);
+  border-radius: 4px;
+  color: #f3efe8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.public-site-header__cta:hover {
+  background: #a6533c;
+  border-color: #a6533c;
+}

@@ -1,0 +1,246 @@
+// ==================================================
+// ADMIN INTERFACE REFINEMENT
+// ==================================================
+
+.admin-page__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+
+  .admin-page__title {
+    margin: 0;
+    color: #2d3536;
+    font-family: Georgia, serif;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .admin-page__intro {
+    max-width: 620px;
+    margin: 10px 0 0;
+    color: #777d78;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+}
+
+.admin-eyebrow {
+  margin-bottom: 9px;
+  color: #a6533c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+// --------------------------------------------------
+// Panels and sections
+// --------------------------------------------------
+
+.admin-panel {
+  overflow: hidden;
+  border: 1px solid #e8e3da;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 3px 15px rgba(45, 53, 54, 0.035);
+}
+
+.admin-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 21px 24px;
+  border-bottom: 1px solid #eeeae3;
+
+  h2 {
+    margin: 0;
+    color: #2d3536;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #858982;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+
+// --------------------------------------------------
+// Statistics
+// --------------------------------------------------
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e8e3da;
+  border-radius: 6px;
+  background: #fff;
+
+  .stat__label {
+    display: block;
+    margin-bottom: 11px;
+    color: #777d78;
+    font-size: 0.79rem;
+    font-weight: 500;
+  }
+
+  .stat__value {
+    display: block;
+    color: #2d3536;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// --------------------------------------------------
+// Buttons
+// --------------------------------------------------
+
+.admin-button,
+button.admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 10px 17px;
+  border: 1px solid #2d3536;
+  border-radius: 4px;
+  background: #2d3536;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+
+  &:hover {
+    border-color: #a6533c;
+    background: #a6533c;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(166, 83, 60, 0.25);
+    outline-offset: 3px;
+  }
+}
+
+.admin-button--secondary {
+  border-color: #deded7;
+  background: #fff;
+  color: #424b47;
+
+  &:hover {
+    border-color: #a6533c;
+    background: #faf5f2;
+    color: #87432f;
+  }
+}
+
+.badge--contacted {
+  background: #e9eff0;
+  color: #425b60;
+}
+
+.badge--accepted {
+  background: #edf1e8;
+  color: #526444;
+}
+
+.badge--declined {
+  background: #f4e9e5;
+  color: #854a39;
+}
+
+.badge--listed {
+  background: #eeeae2;
+  color: #655942;
+}
+
+// --------------------------------------------------
+// Status indicators
+// --------------------------------------------------
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  padding: 4px 9px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge--pending {
+  background: #f7ece7;
+  color: #914b36;
+}
+
+.badge--contacted {
+  background: #e9eff0;
+  color: #425b60;
+}
+
+.badge--accepted,
+.badge--published {
+  background: #edf1e8;
+  color: #526444;
+}
+
+.badge--declined,
+.badge--archived {
+  background: #f4e9e5;
+  color: #854a39;
+}
+
+.badge--listed {
+  background: #eeeae2;
+  color: #655942;
+}
+
+// --------------------------------------------------
+// Empty states
+// --------------------------------------------------
+
+.admin-empty-state {
+  padding: 55px 24px;
+  text-align: center;
+
+  h3 {
+    margin: 0 0 9px;
+    color: #2d3536;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    color: #858982;
+    font-size: 0.87rem;
+    line-height: 1.6;
+  }
+}
