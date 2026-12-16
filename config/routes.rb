@@ -15,7 +15,22 @@ Rails.application.routes.draw do
         member { patch :cover }
       end
     end
-    resources :enquiries, only: %i[index show update]
+
+    resources :enquiries, only: %i[index show update] do
+      member do
+        post :save_contact
+        patch :link_contact
+      end
+    end
+
+    resources :contacts, except: :destroy
+
+    resources :follow_ups, only: %i[index new create edit update] do
+      member do
+        patch :complete
+      end
+    end
+
     resources :agents, except: %i[show destroy] do
       member do
         patch :deactivate

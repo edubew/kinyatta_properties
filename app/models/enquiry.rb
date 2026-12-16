@@ -2,6 +2,9 @@ class Enquiry < ApplicationRecord
   STATUS_LABELS = { "pending" => "New", "contacted" => "Contacted", "closed" => "Closed" }.freeze
 
   belongs_to :property
+  belongs_to :contact, optional: true, inverse_of: :enquiries
+  has_many :follow_ups, dependent: :nullify
+
   scope :visible_to, ->(user) { user.owner? ? all : where(property: Property.visible_to(user)) }
 
   enum :status, { pending: "pending", contacted: "contacted", closed: "closed" }, validate: true

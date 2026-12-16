@@ -1,0 +1,17 @@
+<% content_for :title, "Add contact" %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+      <h1 class="admin-page__title">Add a contact</h1>
+      <p class="admin-page__intro">
+        Save a prospective buyer or seller to your contact database.
+      </p>
+    </div>
+  </header>
+
+  <%= render "form", contact: @contact %>
+
+</div>

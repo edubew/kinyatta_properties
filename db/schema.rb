@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_162822) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_190557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_162822) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "contacts", force: :cascade do |t|
+    t.bigint "agent_id", null: false
+    t.string "name", null: false
+    t.string "phone", null: false
+    t.string "email"
+    t.string "contact_type", default: "buyer", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["agent_id", "phone"], name: "index_contacts_on_agent_id_and_phone", unique: true
+  end
+
   create_table "enquiries", force: :cascade do |t|
     t.bigint "property_id", null: false
     t.string "name", null: false
@@ -51,8 +63,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_162822) do
     t.string "status", default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "contact_id"
+    t.index ["contact_id"], name: "index_enquiries_on_contact_id"
     t.index ["property_id"], name: "index_enquiries_on_property_id"
     t.index ["status"], name: "index_enquiries_on_status"
+  end
+
+  create_table "follow_ups", force: :cascade do |t|
+    t.bigint "contact_id", null: false
+    t.bigint "enquiry_id"
+    t.string "title", null: false
+    t.text "notes"
+    t.date "due_on", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id", "status"], name: "index_follow_ups_on_contact_id_and_status"
+    t.index ["contact_id"], name: "index_follow_ups_on_contact_id"
+    t.index ["due_on", "status"], name: "index_follow_ups_on_due_on_and_status"
+    t.index ["enquiry_id"], name: "index_follow_ups_on_enquiry_id"
   end
 
   create_table "properties", force: :cascade do |t|
@@ -106,7 +136,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_162822) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "contacts", "users", column: "agent_id"
+  add_foreign_key "enquiries", "contacts"
   add_foreign_key "enquiries", "properties"
+  add_foreign_key "follow_ups", "contacts"
+  add_foreign_key "follow_ups", "enquiries"
   add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
   add_foreign_key "properties", "users", column: "agent_id"
   add_foreign_key "sessions", "users"

@@ -3,7 +3,30 @@ class Admin::AgentsController < Admin::BaseController
   before_action :set_agent, only: %i[edit update deactivate reactivate]
 
   def index
-    @agents = User.order(:name)
+    @agents = User.order(:name).to_a
+
+    user_ids = @agents.map(&:id)
+
+    @property_counts = Property
+      .where(agent_id: user_ids)
+      .group(:agent_id)
+      .count
+
+    @contact_counts = Contact
+      .where(agent_id: user_ids)
+      .group(:agent_id)
+      .count
+
+    @enquiry_counts = Enquiry
+      .joins(:property)
+      .where(properties: { agent_id: user_ids })
+      .group("properties.agent_id")
+      .count
+
+    @team_count = @agents.size
+    @active_count = @agents.count(&:active?)
+    @deactivated_count = @team_count - @active_count
+    @total_listings = @property_counts.values.sum
   end
 
   def new

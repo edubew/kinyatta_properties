@@ -1,7 +1,7 @@
 class Admin::PropertiesController < Admin::BaseController
   before_action :set_property, only: %i[show edit update]
 
-  
+
   def index
     listings = Property.visible_to(Current.user)
 

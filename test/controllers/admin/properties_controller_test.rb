@@ -118,5 +118,4 @@ class Admin::PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.property-form"
     assert_select ".property-form__errors"
   end
-
 end

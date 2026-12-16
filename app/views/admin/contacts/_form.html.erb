@@ -1,0 +1,82 @@
+<%= form_with model: [:admin, contact], class: "crm-form" do |form| %>
+
+  <% if contact.errors.any? %>
+    <div class="crm-form__errors" role="alert">
+      <p>Please correct the following:</p>
+
+      <ul>
+        <% contact.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="admin-panel">
+
+    <div class="admin-panel__header">
+      <div>
+        <h2 class="admin-panel__title">Contact information</h2>
+        <p class="admin-panel__description">
+          Basic details and customer relationship type.
+        </p>
+      </div>
+    </div>
+
+    <div class="crm-form__grid">
+
+      <div class="crm-form__field">
+        <%= form.label :name, "Full name" %>
+        <%= form.text_field :name,
+            required: true,
+            maxlength: 100,
+            placeholder: "e.g. Jane Doe" %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :contact_type, "Contact type" %>
+        <%= form.select :contact_type,
+            Contact::CONTACT_TYPES.invert.map { |label, value| [label, value] } %>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :phone, "Phone number" %>
+        <%= form.telephone_field :phone,
+            required: true,
+            placeholder: "0712 345 678",
+            autocomplete: "tel" %>
+        <p class="crm-form__hint">
+          Kenyan numbers are stored in international format.
+        </p>
+      </div>
+
+      <div class="crm-form__field">
+        <%= form.label :email %>
+        <%= form.email_field :email,
+            placeholder: "name@example.com",
+            autocomplete: "email" %>
+      </div>
+
+      <div class="crm-form__field crm-form__field--full">
+        <%= form.label :notes, "Notes" %>
+        <%= form.text_area :notes,
+            rows: 5,
+            placeholder: "Customer preferences, property requirements, or other useful details..." %>
+      </div>
+
+    </div>
+
+    <div class="crm-form__actions">
+      <%= form.submit(
+        contact.new_record? ? "Save contact" : "Save changes",
+        class: "admin-button admin-button--primary"
+      ) %>
+
+      <%= link_to "Cancel",
+          contact.persisted? ? admin_contact_path(contact) : admin_contacts_path,
+          class: "crm-clear-link" %>
+    </div>
+
+  </section>
+
+<% end %>

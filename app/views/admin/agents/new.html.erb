@@ -1,7 +1,21 @@
 <% content_for :title, "Add an agent" %>
 
-<h1>Add an agent</h1>
+<div class="crm-page agents-page">
 
-<%= render "form", agent: @agent, url: admin_agents_path %>
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">TEAM MANAGEMENT</p>
+      <h1 class="admin-page__title">Add an agent</h1>
+      <p class="admin-page__intro">
+        Create an account for a new member of your team.
+      </p>
+    </div>
 
-<p><%= link_to "Back to agents", admin_agents_path %></p>
+    <%= link_to "Back to team",
+        admin_agents_path,
+        class: "crm-clear-link" %>
+  </header>
+
+  <%= render "form", agent: @agent, url: admin_agents_path %>
+
+</div>

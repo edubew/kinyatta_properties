@@ -1,0 +1,196 @@
+<% content_for :title, @contact.name %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">CUSTOMER MANAGEMENT</p>
+      <h1 class="admin-page__title"><%= @contact.name %></h1>
+      <p class="admin-page__intro">
+        <%= @contact.contact_type.humanize %>
+        · Added <%= l(@contact.created_at.to_date, format: :long) %>
+      </p>
+    </div>
+
+    <div class="crm-heading__actions">
+      <%= link_to "Back to contacts",
+          admin_contacts_path,
+          class: "crm-clear-link" %>
+
+      <%= link_to "Edit contact",
+          edit_admin_contact_path(@contact),
+          class: "admin-button admin-button--primary" %>
+    </div>
+  </header>
+
+  <div class="crm-detail-grid">
+
+    <section class="admin-panel">
+
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">CONTACT DETAILS</p>
+          <h2 class="admin-panel__title">Information</h2>
+        </div>
+
+        <span class="badge badge--<%= @contact.contact_type %>">
+          <%= @contact.contact_type.humanize %>
+        </span>
+      </div>
+
+      <dl class="crm-facts">
+
+        <dt>Phone</dt>
+        <dd><%= @contact.phone %></dd>
+
+        <% if @contact.email.present? %>
+          <dt>Email</dt>
+          <dd><%= mail_to @contact.email %></dd>
+        <% end %>
+
+        <% if Current.user.owner? %>
+          <dt>Assigned to</dt>
+          <dd><%= @contact.agent.name %></dd>
+        <% end %>
+
+        <dt>Notes</dt>
+        <dd>
+          <% if @contact.notes.present? %>
+            <%= simple_format(@contact.notes) %>
+          <% else %>
+            <span class="crm-muted">No notes added.</span>
+          <% end %>
+        </dd>
+
+      </dl>
+
+      <div class="crm-quick-actions">
+        <%= link_to "Call",
+            "tel:#{@contact.phone}",
+            class: "admin-button admin-button--primary" %>
+
+        <%= link_to "WhatsApp",
+            "https://wa.me/#{kenyan_international(@contact.phone)}",
+            target: "_blank",
+            rel: "noopener",
+            class: "crm-outline-button" %>
+
+        <% if @contact.email.present? %>
+          <%= mail_to @contact.email,
+              "Send email",
+              class: "crm-outline-button" %>
+        <% end %>
+      </div>
+
+    </section>
+
+    <section class="admin-panel">
+
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">RELATIONSHIP HISTORY</p>
+          <h2 class="admin-panel__title">Enquiries</h2>
+          <p class="admin-panel__description">
+            Enquiries associated with this contact.
+          </p>
+        </div>
+
+        <strong><%= @enquiries.size %></strong>
+      </div>
+
+      <% if @enquiries.any? %>
+
+        <ul class="crm-history-list">
+          <% @enquiries.each do |enquiry| %>
+            <li>
+              <div>
+                <%= link_to enquiry.property.title,
+                    admin_enquiry_path(enquiry),
+                    class: "crm-table__name" %>
+
+                <p class="crm-muted">
+                  <%= enquiry.property.location %>
+                  · <%= time_ago_in_words(enquiry.created_at) %> ago
+                </p>
+              </div>
+
+              <span class="badge badge--<%= enquiry.status %>">
+                <%= enquiry.status_label %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+
+      <% else %>
+
+        <div class="admin-empty-state">
+          <h3>No linked enquiries</h3>
+          <p>
+            Enquiries associated with this contact will appear here.
+          </p>
+        </div>
+
+      <% end %>
+
+    </section>
+
+  </div>
+
+  <section class="admin-panel">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">NEXT STEPS</p>
+      <h2 class="admin-panel__title">Follow-ups</h2>
+      <p class="admin-panel__description">
+        Scheduled actions for this contact.
+      </p>
+    </div>
+
+    <%= link_to "Add follow-up",
+        new_admin_follow_up_path(contact_id: @contact.id),
+        class: "admin-panel__action" %>
+  </div>
+
+  <% follow_ups = @contact.follow_ups.order(:due_on) %>
+
+  <% if follow_ups.any? %>
+
+    <ul class="crm-history-list">
+
+      <% follow_ups.each do |follow_up| %>
+
+        <li>
+          <div>
+            <%= link_to follow_up.title,
+                edit_admin_follow_up_path(follow_up),
+                class: "crm-table__name" %>
+
+            <p class="crm-muted">
+              Due <%= l(follow_up.due_on, format: :long) %>
+            </p>
+          </div>
+
+          <% if follow_up.completed? %>
+            <span class="badge badge--completed">Completed</span>
+          <% else %>
+            <span class="badge badge--pending">Pending</span>
+          <% end %>
+        </li>
+
+      <% end %>
+
+    </ul>
+
+  <% else %>
+
+    <div class="admin-empty-state">
+      <h3>No follow-ups yet</h3>
+      <p>Schedule a reminder to keep this customer relationship moving.</p>
+    </div>
+
+  <% end %>
+
+  </section>
+
+</div>
