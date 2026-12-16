@@ -3,11 +3,6 @@
   <head>
     <%= render "layouts/head" %>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet">
   </head>
 
   <body class="admin">
@@ -75,7 +70,7 @@
                   ("is-active" if request.path.start_with?(admin_listing_requests_path))],
                 aria: { current: (request.path.start_with?(admin_listing_requests_path) ? "page" : nil) } do %>
 
-              <span class="admin-nav__request-icon" aria-hidden="true"></span>
+              <%= render "admin/shared/icon", name: "listing-requests" %>
               <span>Listing Requests</span>
 
               <% pending_listing_requests = ListingRequest.visible_to(Current.user).pending.count %>

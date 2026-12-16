@@ -524,7 +524,7 @@
 
   @media (max-width: 1150px) {
     .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .dashboard-grid,
@@ -534,6 +534,10 @@
   }
 
   @media (max-width: 720px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .admin-page__heading {
       align-items: flex-start;
       flex-direction: column;

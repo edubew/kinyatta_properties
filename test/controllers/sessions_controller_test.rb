@@ -6,6 +6,10 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
   test "new" do
     get new_session_path
     assert_response :success
+    assert_select "section.auth-page"
+    assert_select ".auth-card form.auth-form"
+    assert_select "input.auth-submit[value=?]", "Sign in"
+    assert_select "link[rel='stylesheet'][href*='fonts.googleapis.com']", count: 1
   end
 
   test "create with valid credentials" do

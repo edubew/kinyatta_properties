@@ -18,4 +18,14 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select ".inventory-row", count: 3
     assert_select ".dashboard-listing"
   end
+
+  test "shows five summary cards and keeps listing requests outside the inventory grid" do
+    get admin_root_url
+
+    assert_response :success
+    assert_select ".stats > .stat", count: 5
+    assert_select ".stats > a.dashboard-request-stat", count: 1
+    assert_select ".dashboard-requests-panel", count: 1
+    assert_select ".dashboard-grid--secondary > .dashboard-requests-panel", count: 0
+  end
 end

@@ -43,6 +43,21 @@
       <p class="stat__note">Awaiting attention</p>
     </article>
 
+    <%= link_to admin_listing_requests_path,
+        class: "stat stat--link dashboard-request-stat" do %>
+
+      <p class="stat__label">New listing requests</p>
+
+      <p class="stat__value">
+        <%= @listing_request_pending_count %>
+      </p>
+
+      <p class="stat__note">
+        Awaiting attention
+      </p>
+
+    <% end %>
+
     <article class="stat">
       <p class="stat__label">Archived listings</p>
       <p class="stat__value"><%= @archived_count %></p>
@@ -144,20 +159,6 @@
       <% end %>
     </section>
 
-    <%= link_to admin_listing_requests_path,
-        class: "stat stat--link dashboard-request-stat" do %>
-
-      <p class="stat__label">New listing requests</p>
-
-      <p class="stat__value">
-        <%= @listing_request_pending_count %>
-      </p>
-
-      <p class="stat__note">
-        Awaiting attention
-      </p>
-
-    <% end %>
 
 
     <!-- Enquiry pipeline -->
@@ -330,96 +331,97 @@
 
     </section>
 
-    <!-- Recent property owner submissions -->
-    <section class="admin-panel dashboard-requests-panel">
 
-      <div class="admin-panel__header">
-        <div>
-          <p class="admin-eyebrow">PROPERTY ACQUISITION</p>
+  </div>
 
-          <h2 class="admin-panel__title">Latest listing requests</h2>
+  <!-- Recent property owner submissions -->
+  <section class="admin-panel dashboard-requests-panel">
 
-          <p class="admin-panel__description">
-            Recent submissions from property owners.
-          </p>
-        </div>
+    <div class="admin-panel__header">
+      <div>
+        <p class="admin-eyebrow">PROPERTY ACQUISITION</p>
 
-        <%= link_to "View all",
-            admin_listing_requests_path,
-            class: "admin-panel__action" %>
+        <h2 class="admin-panel__title">Latest listing requests</h2>
+
+        <p class="admin-panel__description">
+          Recent submissions from property owners.
+        </p>
       </div>
 
-      <% if @recent_listing_requests.any? %>
+      <%= link_to "View all",
+          admin_listing_requests_path,
+          class: "admin-panel__action" %>
+    </div>
 
-        <ul class="dashboard-requests">
+    <% if @recent_listing_requests.any? %>
 
-          <% @recent_listing_requests.each do |listing_request| %>
+      <ul class="dashboard-requests">
 
-            <li class="dashboard-request">
+        <% @recent_listing_requests.each do |listing_request| %>
 
-              <div class="dashboard-request__main">
+          <li class="dashboard-request">
 
-                <div class="dashboard-request__topline">
+            <div class="dashboard-request__main">
 
-                  <%= link_to listing_request.reference,
-                      admin_listing_request_path(listing_request),
-                      class: "dashboard-request__reference" %>
+              <div class="dashboard-request__topline">
 
-                  <span class="badge badge--<%= listing_request.status %>">
-                    <%= listing_request.status_label %>
-                  </span>
+                <%= link_to listing_request.reference,
+                    admin_listing_request_path(listing_request),
+                    class: "dashboard-request__reference" %>
 
-                </div>
-
-                <p class="dashboard-request__owner">
-                  <%= listing_request.name %>
-                </p>
-
-                <p class="dashboard-request__meta">
-                  <%= ListingRequest::KINDS.fetch(listing_request.kind) %>
-                  &middot;
-                  <%= ListingRequest::PURPOSES.fetch(listing_request.purpose) %>
-                  &middot;
-                  <%= listing_request.location %>
-                </p>
-
-              </div>
-
-              <div class="dashboard-request__side">
-
-                <% if Current.user.owner? %>
-                  <span class="dashboard-request__assignment">
-                    <%= listing_request.assigned_agent&.name || "Unassigned" %>
-                  </span>
-                <% end %>
-
-                <span class="dashboard-request__date">
-                  <%= time_ago_in_words(listing_request.created_at) %> ago
+                <span class="badge badge--<%= listing_request.status %>">
+                  <%= listing_request.status_label %>
                 </span>
 
               </div>
 
-            </li>
+              <p class="dashboard-request__owner">
+                <%= listing_request.name %>
+              </p>
 
-          <% end %>
+              <p class="dashboard-request__meta">
+                <%= ListingRequest::KINDS.fetch(listing_request.kind) %>
+                &middot;
+                <%= ListingRequest::PURPOSES.fetch(listing_request.purpose) %>
+                &middot;
+                <%= listing_request.location %>
+              </p>
 
-        </ul>
+            </div>
 
-      <% else %>
+            <div class="dashboard-request__side">
 
-        <div class="admin-empty-state">
-          <h3>No listing requests yet</h3>
+              <% if Current.user.owner? %>
+                <span class="dashboard-request__assignment">
+                  <%= listing_request.assigned_agent&.name || "Unassigned" %>
+                </span>
+              <% end %>
 
-          <p>
-            Property owner submissions will appear here when someone
-            submits a property for consideration.
-          </p>
-        </div>
+              <span class="dashboard-request__date">
+                <%= time_ago_in_words(listing_request.created_at) %> ago
+              </span>
 
-      <% end %>
+            </div>
 
-    </section>
+          </li>
 
-  </div>
+        <% end %>
+
+      </ul>
+
+    <% else %>
+
+      <div class="admin-empty-state">
+        <h3>No listing requests yet</h3>
+
+        <p>
+          Property owner submissions will appear here when someone
+          submits a property for consideration.
+        </p>
+      </div>
+
+    <% end %>
+
+  </section>
 
 </div>
