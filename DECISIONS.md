@@ -54,7 +54,9 @@
 
 **Decision:** Build the agent dashboard first, in this order: layout and navigation, overview, property management, enquiries, then listing requests, contacts and follow-ups, then polish. The first milestone is one complete workflow: the agent adds a property, publishes it, an enquiry arrives, and the agent sees it in the dashboard.
 
-**Trade-offs:** There is little public-facing work to show early on. The first milestone still needs a minimal public listing page with an enquiry form, otherwise enquiries have nowhere to come from. The full public design (homepage, catalogue, listing details) waits until the dashboard workflow works
+**Trade-offs:** There is little public-facing work to show early on. The first milestone still needs a minimal public listing page with an enquiry form, otherwise enquiries have nowhere to come from. The full public design (homepage, catalogue, listing details) waits until the dashboard workflow works.
+
+**Status update (16 December 2026):** The initial dashboard-first sequence has served its purpose. The next delivery milestone prioritises the public-facing website and lead-generation journey. The admin workspace is being held stable unless a critical bug or security issue requires attention.
 
 ## 6. Agent access, account lifecycle and roles
 
@@ -69,6 +71,6 @@
 - Deactivate accounts instead of deleting them. User#properties uses dependent: :restrict_with_error to prevent deletion while properties are associated with a user
 - The owner cannot be deactivated
 - Only the owner creates agent accounts. Roles are assigned by the application and cannot be set through the form
-- No "My account" password-change page; the owner sets starting password. No password reset by email.
+- No dedicated "My account" password-change page; the owner sets starting passwords for agents. A password-reset-by-email flow was subsequently implemented through `PasswordsController` and `PasswordsMailer`; production email delivery and reset-link host configuration still need verification.
 
 **Trade-offs:** Deactivated agents' listings remain assigned to them until the owner reassigns them. This requires manual intervention but preserves historical records. Password management also remains the owner's responsibility. The missing password features are intentional omissions, not bugs.
