@@ -1,0 +1,114 @@
+<section class="listing-request-page">
+  <div class="listing-request-page__intro">
+    <p class="listing-request-page__eyebrow">WORK WITH US</p>
+
+    <h1>Have a property to sell or rent?</h1>
+
+    <p>
+      Tell us a little about your property. Our team will review the details
+      and get in touch to discuss the next steps.
+    </p>
+  </div>
+
+  <div class="listing-request-panel">
+    <div class="listing-request-panel__heading">
+      <h2>Property details</h2>
+      <p>Fields marked with * are required.</p>
+    </div>
+
+    <% if @listing_request.errors.any? %>
+      <div class="listing-request-errors" role="alert">
+        <p>Please correct the following before submitting:</p>
+
+        <ul>
+          <% @listing_request.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @listing_request,
+      class: "listing-request-form" do |form| %>
+
+      <div class="listing-request-form__grid">
+        <div class="listing-request-field">
+          <%= form.label :name, "Your full name *" %>
+          <%= form.text_field :name,
+            required: true,
+            maxlength: 100,
+            autocomplete: "name",
+            placeholder: "Enter your full name" %>
+        </div>
+
+        <div class="listing-request-field">
+          <%= form.label :phone, "Phone number *" %>
+          <%= form.telephone_field :phone,
+            required: true,
+            autocomplete: "tel",
+            placeholder: "e.g. 0712 345 678" %>
+        </div>
+
+        <div class="listing-request-field">
+          <%= form.label :email, "Email address" %>
+          <%= form.email_field :email,
+            autocomplete: "email",
+            placeholder: "you@example.com" %>
+        </div>
+
+        <div class="listing-request-field">
+          <%= form.label :kind, "Property type *" %>
+          <%= form.select :kind,
+            ListingRequest::KINDS.map { |value, label| [label, value] },
+            { prompt: "Select property type" },
+            required: true %>
+        </div>
+
+        <div class="listing-request-field">
+          <%= form.label :purpose, "What are you looking to do? *" %>
+          <%= form.select :purpose,
+            ListingRequest::PURPOSES.map { |value, label| [label, value] },
+            { prompt: "Select purpose" },
+            required: true %>
+        </div>
+
+        <div class="listing-request-field">
+          <%= form.label :location, "Property location *" %>
+          <%= form.text_field :location,
+            required: true,
+            maxlength: 150,
+            placeholder: "e.g. Karen, Nairobi" %>
+        </div>
+
+        <div class="listing-request-field listing-request-field--full">
+          <%= form.label :price, "Expected price (KSh)" %>
+          <%= form.number_field :price,
+            min: 0,
+            step: 1,
+            placeholder: "Enter your asking price, if known" %>
+          <p class="listing-request-field__hint">
+            You can leave this blank if the price is not yet decided.
+          </p>
+        </div>
+
+        <div class="listing-request-field listing-request-field--full">
+          <%= form.label :details, "Tell us more about the property" %>
+          <%= form.text_area :details,
+            rows: 5,
+            maxlength: 3000,
+            placeholder: "Share any useful details about the property..." %>
+        </div>
+      </div>
+
+      <div class="listing-request-form__footer">
+        <p>
+          Your details will only be used by our team to follow up on
+          your property submission.
+        </p>
+
+        <%= form.submit "Submit property details",
+          class: "listing-request-submit" %>
+      </div>
+    <% end %>
+  </div>
+</section>

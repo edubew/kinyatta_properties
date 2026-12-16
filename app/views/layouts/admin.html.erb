@@ -76,6 +76,20 @@
             <% end %>
           <% end %>
 
+          <%= link_to admin_listing_requests_path,
+            class: "admin-nav__link #{'is-active' if controller_name == 'listing_requests'}" do %>
+            <span>Listing Requests</span>
+
+            <% pending_listing_requests_count =
+              ListingRequest.visible_to(Current.user).pending.count %>
+
+            <% if pending_listing_requests_count.positive? %>
+              <span class="badge badge--pending">
+                <%= pending_listing_requests_count %>
+              </span>
+            <% end %>
+          <% end %>
+
           <%= link_to admin_contacts_path,
               class: ["admin-nav__link",
                 ("is-active" if request.path.start_with?(admin_contacts_path))],

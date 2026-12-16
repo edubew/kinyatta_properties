@@ -18,17 +18,24 @@ class Admin::EnquiriesController < Admin::BaseController
 
     if @search_query.present?
       query = "%#{ActiveRecord::Base.sanitize_sql_like(@search_query)}%"
+      reference_id = @search_query.match(/\AREF-(\d+)\z/i)&.captures&.first&.to_i
+
+      search_conditions = <<~SQL.squish
+        enquiries.name ILIKE :query
+        OR enquiries.phone ILIKE :query
+        OR enquiries.email ILIKE :query
+        OR properties.title ILIKE :query
+        OR properties.location ILIKE :query
+      SQL
+
+      if reference_id.present?
+        search_conditions = "(#{search_conditions}) OR properties.id = :reference_id"
+      end
 
       enquiries = enquiries.joins(:property).where(
-        <<~SQL.squish,
-          enquiries.name ILIKE :query
-          OR enquiries.phone ILIKE :query
-          OR enquiries.email ILIKE :query
-          OR properties.title ILIKE :query
-          OR properties.reference ILIKE :query
-          OR properties.location ILIKE :query
-        SQL
-        query: query
+        search_conditions,
+        query: query,
+        reference_id: reference_id
       )
     end
 
@@ -48,7 +55,7 @@ class Admin::EnquiriesController < Admin::BaseController
   end
 
   def update
-    if @enquiry.update(params.expect(enquiry: [:status]))
+    if @enquiry.update(params.expect(enquiry: [ :status ]))
       redirect_to admin_enquiry_path(@enquiry),
         notice: "Marked as #{@enquiry.status_label.downcase}."
     else

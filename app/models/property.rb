@@ -22,6 +22,7 @@ class Property < ApplicationRecord
   has_many_attached :photos
   has_many :enquiries, dependent: :restrict_with_error
   belongs_to :agent, class_name: "User", inverse_of: :properties
+  has_one :listing_request, inverse_of: :property, dependent: :restrict_with_error
   scope :visible_to, ->(user) { user.owner? ? all : where(agent: user) }
 
   def cover_photo

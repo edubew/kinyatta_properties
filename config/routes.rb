@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     resources :enquiries, only: :create
   end
 
+  resources :listing_requests, only: %i[new create]
 
   namespace :admin do
     root "dashboard#show"
@@ -20,6 +21,13 @@ Rails.application.routes.draw do
       member do
         post :save_contact
         patch :link_contact
+      end
+    end
+
+    resources :listing_requests, only: %i[index show update] do
+      member do
+        get :new_property
+        post :create_property
       end
     end
 
