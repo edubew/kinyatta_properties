@@ -1,0 +1,57 @@
+<% content_for :title, "Contact Kinyatta Properties" %>
+
+<section class="public-page-hero public-page-hero--contact">
+  <div>
+    <p>Get in touch</p>
+    <h1>Your next move starts with a conversation.</h1>
+  </div>
+</section>
+
+<section class="public-contact">
+  <div class="public-contact__details">
+    <p class="public-section-eyebrow">Contact details</p>
+    <a href="tel:+254700000000">+254 700 000 000</a>
+    <a href="mailto:hello@kinyattaproperties.com">hello@kinyattaproperties.com</a>
+    <p>Karen, Nairobi, Kenya</p>
+    <div>
+      <strong>Office hours</strong>
+      <p>Monday-Friday: 8:30am-5:30pm<br>Saturday: By appointment</p>
+    </div>
+  </div>
+
+  <div class="public-contact__card">
+    <p class="public-section-eyebrow">Start a conversation</p>
+    <h2>Tell us what you are looking for.</h2>
+    <p>An advisor will respond within one business day.</p>
+    <%= form_with model: ListingRequest.new,
+      url: listing_requests_path,
+      class: "public-contact-form",
+      html: { data: { turbo: false } } do |form| %>
+      <div class="public-contact-form__grid">
+        <div>
+          <%= form.label :name, "Name" %>
+          <%= form.text_field :name, required: true, autocomplete: "name", placeholder: "Your full name" %>
+        </div>
+        <div>
+          <%= form.label :email, "Email" %>
+          <%= form.email_field :email, autocomplete: "email", placeholder: "you@example.com" %>
+        </div>
+        <div>
+          <%= form.label :phone, "Phone" %>
+          <%= form.telephone_field :phone, required: true, autocomplete: "tel", placeholder: "+254" %>
+        </div>
+        <div>
+          <%= label_tag :interest, "I am interested in" %>
+          <%= select_tag :interest,
+            [["Buying a property", "Buying a property"], ["Selling a property", "Selling a property"], ["Property valuation", "Property valuation"], ["General enquiry", "General enquiry"]] %>
+        </div>
+      </div>
+      <%= form.hidden_field :kind, value: "house" %>
+      <%= form.hidden_field :purpose, value: "sale" %>
+      <%= form.hidden_field :location, value: "General enquiry" %>
+      <%= form.label :details, "Message" %>
+      <%= form.text_area :details, required: true, rows: 5, placeholder: "Tell us a little about what you need..." %>
+      <%= form.submit "Send enquiry", class: "public-button" %>
+    <% end %>
+  </div>
+</section>

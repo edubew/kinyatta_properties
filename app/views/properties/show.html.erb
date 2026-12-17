@@ -1,39 +1,48 @@
 <% content_for :title, @property.title %>
 
-<p class="muted"><%= @property.reference %> · <%= @property.kind.humanize %> · <%= @property.location %></p>
-<h1><%= @property.title %></h1>
-<p class="price"><strong><%= property_price(@property) %></strong></p>
-
-<% if @property.photos.attached? %>
-  <div class="photo-grid">
-    <% @property.photos_cover_first.each_with_index do |photo, index| %>
-      <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}", class: "listing-photo" %>
-    <% end %>
+<section class="public-property-detail">
+  <div class="public-property-detail__heading">
+    <div>
+      <p><%= @property.location %> · <%= @property.reference %></p>
+      <h1><%= @property.title %></h1>
+    </div>
+    <strong><%= property_price(@property) %></strong>
   </div>
-<% end %>
 
-<%= render "properties/facts", property: @property %>
+  <% if @property.photos.attached? %>
+    <div class="public-property-detail__photos">
+      <% @property.photos_cover_first.each_with_index do |photo, index| %>
+        <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}" %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="public-property-detail__placeholder">Kinyatta Properties</div>
+  <% end %>
 
-<% if @property.description.present? %>
-  <h2>About this property</h2>
-  <%= simple_format(@property.description) %>
-<% end %>
+  <div class="public-property-detail__grid">
+    <div>
+      <h2>Property details</h2>
+      <%= render "properties/facts", property: @property %>
+      <% if @property.description.present? %>
+        <h2>About this property</h2>
+        <%= simple_format(@property.description) %>
+      <% end %>
+      <p>Listed by <strong><%= @property.agent.name %></strong></p>
+    </div>
 
-<p class="muted">Listed by <%= @property.agent.name %></p>
+    <aside id="enquire" aria-labelledby="enquire-heading">
+      <h2 id="enquire-heading">Ask about this property</h2>
 
-<% if agent_phone_digits(@property) %>
-  <div class="contact-actions">
-    <%= link_to "WhatsApp", property_whatsapp_url(@property), target: "_blank", rel: "noopener" %>
-    <%= link_to "Call", agent_tel_url(@property) %>
-  </div>
-<% end %>
+      <% if agent_phone_digits(@property) %>
+        <div class="public-property-detail__actions">
+          <%= link_to "WhatsApp", property_whatsapp_url(@property), target: "_blank", rel: "noopener" %>
+          <%= link_to "Call", agent_tel_url(@property) %>
+        </div>
+      <% end %>
 
-<section id="enquire" aria-labelledby="enquire-heading">
-  <h2 id="enquire-heading">Ask about this property</h2>
-
-  <%= form_with model: [@property, @enquiry], class: "enquiry-form" do |form| %>
+      <%= form_with model: [@property, @enquiry], class: "public-enquiry-form" do |form| %>
     <% if @enquiry.errors.any? %>
-      <div class="form-errors" role="alert">
+      <div class="listing-request-errors" role="alert">
         <p>Please check the form:</p>
         <ul>
           <% @enquiry.errors.full_messages.each do |message| %>
@@ -43,28 +52,30 @@
       </div>
     <% end %>
 
-    <div class="field">
+    <div>
       <%= form.label :name, "Your name" %>
       <%= form.text_field :name, required: true, autocomplete: "name" %>
     </div>
 
-    <div class="field">
+    <div>
       <%= form.label :phone, "Phone number" %>
       <%= form.telephone_field :phone, required: true, autocomplete: "tel", placeholder: "e.g. 0712 345 678" %>
     </div>
 
-    <div class="field">
+    <div>
       <%= form.label :email, "Email (optional)" %>
       <%= form.email_field :email, autocomplete: "email" %>
     </div>
 
-    <div class="field">
+    <div>
       <%= form.label :message, "Message (optional)" %>
       <%= form.text_area :message, rows: 4 %>
     </div>
 
-    <p class="muted">Your details go to the agent handling this listing and to the LEUK Properties owner.</p>
+    <p>Your details go to the agent handling this listing and to the Kinyatta Properties owner.</p>
 
     <%= form.submit "Send enquiry" %>
-  <% end %>
+      <% end %>
+    </aside>
+  </div>
 </section>

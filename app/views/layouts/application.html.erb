@@ -5,22 +5,78 @@
   </head>
 
   <body>
-  <header class="public-site-header">
-  <div class="public-site-header__inner">
-    <%= link_to "Browse properties", root_path,
-      class: "public-site-header__home" %>
+    <header class="public-site-header <%= "public-site-header--overlay" if current_page?(root_path) %>">
+      <div class="public-site-header__inner">
+        <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Kinyatta Properties home" } do %>
+          <span class="public-site-header__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span><strong>KINYATTA</strong><small>PROPERTIES</small></span>
+        <% end %>
 
-    <nav aria-label="Main navigation">
-      <%= link_to "List your property", new_listing_request_path,
-        class: "public-site-header__cta" %>
-    </nav>
-  </div>
-</header>
+        <nav class="public-site-header__nav" aria-label="Main navigation">
+          <%= link_to "Home", root_path, class: ("is-active" if current_page?(root_path)) %>
+          <%= link_to "Properties", properties_path, class: ("is-active" if current_page?(properties_path)) %>
+          <%= link_to "About", about_path, class: ("is-active" if current_page?(about_path)) %>
+          <%= link_to "Contact", contact_path, class: ("is-active" if current_page?(contact_path)) %>
+        </nav>
+
+        <%= link_to "List your property", new_listing_request_path, class: "public-site-header__cta" %>
+        <details class="public-site-header__menu">
+          <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
+          <nav aria-label="Mobile navigation">
+            <%= link_to "Home", root_path %>
+            <%= link_to "Properties", properties_path %>
+            <%= link_to "About", about_path %>
+            <%= link_to "Contact", contact_path %>
+            <%= link_to "List your property", new_listing_request_path %>
+          </nav>
+        </details>
+      </div>
+    </header>
+
     <main id="main" class="public-main">
       <% flash.each do |type, message| %>
         <p class="flash flash--<%= type %>" role="status"><%= message %></p>
       <% end %>
       <%= yield %>
     </main>
+
+    <footer class="public-site-footer">
+      <div class="public-site-footer__inner">
+        <div>
+          <%= link_to root_path, class: "public-site-footer__brand" do %>
+            <span class="public-site-header__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span><strong>KINYATTA</strong><small>PROPERTIES</small></span>
+          <% end %>
+          <p>Considered homes and personal property guidance across Nairobi's finest neighbourhoods.</p>
+        </div>
+        <div>
+          <p class="public-site-footer__heading">Explore</p>
+          <%= link_to "Home", root_path %>
+          <%= link_to "Properties", properties_path %>
+          <%= link_to "About", about_path %>
+          <%= link_to "Contact", contact_path %>
+        </div>
+        <div>
+          <p class="public-site-footer__heading">Services</p>
+          <span>Buy a home</span>
+          <span>Sell a property</span>
+          <span>Property valuation</span>
+          <%= link_to "Private viewings", contact_path %>
+        </div>
+        <div>
+          <p class="public-site-footer__heading">Stay connected</p>
+          <a href="mailto:hello@kinyattaproperties.com">hello@kinyattaproperties.com</a>
+          <div class="public-site-footer__social">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+          </div>
+        </div>
+      </div>
+      <div class="public-site-footer__bottom">
+        <span>&copy; <%= Time.current.year %> Kinyatta Properties</span>
+        <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </footer>
   </body>
 </html>
