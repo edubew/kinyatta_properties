@@ -3,6 +3,9 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   root "properties#index"
 
+  get "about", to: "public_pages#about"
+  get "contact", to: "public_pages#contact"
+
   resources :properties, only: %i[index show] do
     resources :enquiries, only: :create
   end

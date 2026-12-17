@@ -16,4 +16,11 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href^='https://wa.me/254700000002']"
     assert_select "a[href='tel:+254700000002']"
   end
+
+  test "filters the public catalogue" do
+    get properties_url, params: { kind: "house", beds: "3" }
+
+    assert_response :success
+    assert_select "a", "SAMPLE 3-bedroom house"
+  end
 end

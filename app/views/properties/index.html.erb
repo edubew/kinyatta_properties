@@ -1,22 +1,106 @@
 
-<% content_for :title, "Available properties" %>
+<% content_for :title, "Exceptional homes in Nairobi" %>
 
-<h1>Available properties</h1>
+<% if current_page?(root_path) %>
+  <section class="public-home-hero">
+    <div>
+      <p class="public-home-hero__eyebrow"><span></span>Exceptional homes. Honest guidance.</p>
+      <h1>Find a place that feels like you.</h1>
+      <p>Curated homes in Nairobi's most sought-after neighbourhoods, with personal service from first viewing to final handover.</p>
+    </div>
+  </section>
+<% else %>
+  <section class="public-page-hero public-page-hero--properties">
+    <div>
+      <p>The portfolio</p>
+      <h1>Exceptional homes, thoughtfully selected.</h1>
+    </div>
+  </section>
+<% end %>
 
-<% if @properties.any? %>
-  <div class="property-cards">
-    <% @properties.each do |property| %>
-      <article class="property-card">
-        <% if property.photos.attached? %>
-          <%= image_tag property.cover_photo, alt: "", class: "property-card__photo" %>
-        <% end %>
-        <h2><%= link_to property.title, property_path(property) %></h2>
-        <p class="muted"><%= property.location %> &middot; <%= property.reference %></p>
-        <p><strong><%= property_price(property) %></strong></p>
-        <p><%= property_summary(property) %></p>
-      </article>
+<section class="public-property-search">
+  <%= form_with url: (current_page?(root_path) ? root_path : properties_path), method: :get, local: true do |form| %>
+    <label>
+      <span>Location</span>
+      <%= form.search_field :location, value: params[:location], placeholder: "Where do you want to live?" %>
+    </label>
+    <label>
+      <span>Property type</span>
+      <%= form.select :kind, [["Any type", ""], ["House", "house"], ["Apartment", "apartment"], ["Land", "land"]], selected: params[:kind] %>
+    </label>
+    <label>
+      <span>Bedrooms</span>
+      <%= form.select :beds, [["Any beds", ""], ["3+ beds", "3"], ["4+ beds", "4"], ["5+ beds", "5"]], selected: params[:beds] %>
+    </label>
+    <%= form.submit "Search" %>
+  <% end %>
+</section>
+
+<section class="public-properties" id="properties">
+  <div class="public-properties__heading">
+    <div>
+      <p class="public-section-eyebrow"><%= current_page?(root_path) ? "Featured collection" : "The portfolio" %></p>
+      <h2><%= current_page?(root_path) ? "Homes of distinction" : "Available properties" %></h2>
+    </div>
+    <% if current_page?(root_path) %>
+      <%= link_to "View all properties", properties_path %>
     <% end %>
   </div>
-<% else %>
-  <p>No properties are listed right now. Please check back soon.</p>
+
+  <% displayed_properties = current_page?(root_path) ? @properties.first(3) : @properties %>
+  <% if displayed_properties.any? %>
+    <div class="public-property-grid">
+      <% displayed_properties.each do |property| %>
+        <article class="public-property-card">
+          <%= link_to property_path(property), class: "public-property-card__media" do %>
+            <% if property.cover_photo %>
+              <%= image_tag property.cover_photo, alt: property.title %>
+            <% else %>
+              <% fallback_images = ["ridgecrest-villa.jpg", "greenview-house.jpg", "sunset-residence.jpg", "kileleshwa-gardens.jpg", "lavington-court.jpg", "nyari-heights.jpg"] %>
+              <%= image_tag fallback_images.fetch(property.id.to_i % fallback_images.length), alt: property.title %>
+            <% end %>
+            <span><%= property.purpose == "rent" ? "For rent" : "For sale" %></span>
+          <% end %>
+          <div class="public-property-card__body">
+            <p><%= property.location %></p>
+            <h3><%= link_to property.title, property_path(property) %></h3>
+            <div><span><%= property_summary(property) %></span></div>
+            <strong><%= property_price(property) %></strong>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="public-empty">
+      <h3>No properties match those filters.</h3>
+      <%= link_to "Clear search", current_page?(root_path) ? root_path : properties_path %>
+    </div>
+  <% end %>
+</section>
+
+<% if current_page?(root_path) %>
+  <section class="public-about public-about--home">
+    <div class="public-about__image"></div>
+    <div class="public-about__copy">
+      <p class="public-section-eyebrow public-section-eyebrow--light">Local knowledge. Personal attention.</p>
+      <h2>A considered approach to finding home.</h2>
+      <p>We combine deep market insight with a tailored, discreet service. Every client receives clear advice, carefully selected opportunities, and a dedicated partner throughout the journey.</p>
+      <%= link_to "Meet Kinyatta", about_path %>
+    </div>
+  </section>
+
+  <section class="public-faq">
+    <div><p class="public-section-eyebrow">Frequently asked questions</p><h2>A few useful answers.</h2></div>
+    <div class="public-faq__items">
+      <details open><summary>How do I begin my property search?</summary><p>Start by telling us your preferred location, budget, property type, and timeline. A dedicated advisor will curate a private shortlist and arrange viewings around your schedule.</p></details>
+      <details><summary>Do you help with property valuation?</summary><p>Yes. We provide informed, market-based valuations for sellers and owners considering a future sale, with comparable sales and current neighbourhood data.</p></details>
+      <details><summary>Can you assist international buyers?</summary><p>We regularly advise clients abroad. We can coordinate virtual viewings, due diligence, legal introductions, and every stage of the purchase remotely.</p></details>
+      <details><summary>What areas of Nairobi do you cover?</summary><p>Our portfolio covers Karen, Kileleshwa, Lavington, Muthaiga, Nyari, Runda, Kilimani, and selected emerging premium neighbourhoods.</p></details>
+    </div>
+  </section>
+
+  <section class="public-contact-strip">
+    <p>Prefer a private conversation?</p>
+    <%= link_to "Contact an advisor", contact_path %>
+  </section>
 <% end %>
