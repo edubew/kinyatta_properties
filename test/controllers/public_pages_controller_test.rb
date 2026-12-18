@@ -5,7 +5,9 @@ class PublicPagesControllerTest < ActionDispatch::IntegrationTest
     get about_url
 
     assert_response :success
-    assert_select "h1", "Property is personal. Our service is too."
+    assert_select "h1", "Property decisions become easier with clear guidance."
+    assert_select ".leuk-about-header"
+    assert_select "img", count: 0
   end
 
   test "shows the contact page" do

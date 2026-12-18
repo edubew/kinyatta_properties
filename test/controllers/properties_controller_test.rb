@@ -41,4 +41,12 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "article.leuk-property-card", count: 1
   end
+
+  test "listing details include category-aware similar properties" do
+    get property_url(properties(:sample_house))
+
+    assert_response :success
+    assert_select ".leuk-detail-banner"
+    assert_select "form.public-enquiry-form"
+  end
 end

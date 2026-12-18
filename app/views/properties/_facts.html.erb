@@ -1,4 +1,10 @@
 <dl class="facts">
+  <dt>Listing type</dt>
+  <dd><%= property.purpose == "rent" ? "For rent" : "For sale" %></dd>
+
+  <dt>Property type</dt>
+  <dd><%= property.kind.humanize %></dd>
+
   <dt>Price</dt>
   <dd><%= property_price(property) %></dd>
 

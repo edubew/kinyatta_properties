@@ -1,10 +1,22 @@
 <% content_for :title, @property.title %>
 
+<section class="leuk-detail-banner">
+  <% if @property.cover_photo %>
+    <%= image_tag @property.cover_photo, alt: "#{@property.title} property photograph", class: "leuk-detail-banner__image" %>
+  <% else %>
+    <%= image_tag "property-portfolio.jpg", alt: "", role: "presentation", class: "leuk-detail-banner__image" %>
+  <% end %>
+  <div class="leuk-detail-banner__overlay">
+    <p><%= @property.kind.humanize %> · <%= @property.purpose == "rent" ? "For rent" : "For sale" %></p>
+    <h1><%= @property.title %></h1>
+  </div>
+</section>
+
 <section class="public-property-detail">
   <div class="public-property-detail__heading">
     <div>
       <p><%= @property.location %> · <%= @property.reference %></p>
-      <h1><%= @property.title %></h1>
+      <h2><%= @property.kind.humanize %> in <%= @property.location %></h2>
     </div>
     <strong><%= property_price(@property) %></strong>
   </div>
@@ -27,7 +39,13 @@
         <h2>About this property</h2>
         <%= simple_format(@property.description) %>
       <% end %>
-      <p>Listed by <strong><%= @property.agent.name %></strong></p>
+      <div class="public-property-detail__agent">
+        <p class="public-section-eyebrow">Listing agent</p>
+        <p><strong><%= @property.agent.name %></strong></p>
+        <% if @property.agent.phone.present? %>
+          <p>For current availability and viewing arrangements, contact the agent directly.</p>
+        <% end %>
+      </div>
     </div>
 
     <aside id="enquire" aria-labelledby="enquire-heading">
@@ -78,4 +96,17 @@
       <% end %>
     </aside>
   </div>
+
+  <% if @similar_properties.any? %>
+    <section class="leuk-similar-properties" aria-labelledby="similar-properties-heading">
+      <div class="leuk-section-heading">
+        <div>
+          <p>More to consider</p>
+          <h2 id="similar-properties-heading">Similar <%= @property.kind.humanize.downcase.pluralize %></h2>
+        </div>
+        <%= link_to "View all properties", properties_path(kind: @property.kind, purpose: @property.purpose) %>
+      </div>
+      <%= render "properties/public_grid", properties: @similar_properties %>
+    </section>
+  <% end %>
 </section>

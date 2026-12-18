@@ -18,6 +18,12 @@ class PropertiesController < ApplicationController
   def show
     @property = Property.published.find(params.expect(:id))
     @enquiry = Enquiry.new(property: @property)
+    @similar_properties = Property.published
+      .with_attached_photos
+      .where(kind: @property.kind)
+      .where.not(id: @property.id)
+      .order(updated_at: :desc)
+      .limit(3)
   end
 
   private
