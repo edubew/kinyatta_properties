@@ -18,9 +18,27 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "filters the public catalogue" do
-    get properties_url, params: { kind: "house", beds: "3" }
+    get properties_url, params: { purpose: "sale", kind: "house", beds: "3", max_price: "15000000" }
 
     assert_response :success
     assert_select "a", "SAMPLE 3-bedroom house"
+  end
+
+  test "homepage renders published property card actions" do
+    get root_url
+
+    assert_response :success
+    assert_select "h1", "Your next property move deserves a clearer plan."
+    assert_select ".leuk-property-card"
+    assert_select ".leuk-property-card__view", text: "View Details"
+    assert_select ".leuk-property-card__compact", text: "Call"
+    assert_select ".leuk-property-card__compact", text: "WhatsApp"
+  end
+
+  test "archived and draft listings stay out of the public catalogue" do
+    get properties_url
+
+    assert_response :success
+    assert_select "article.leuk-property-card", count: 1
   end
 end

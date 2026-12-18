@@ -12,6 +12,14 @@ class PublicPagesControllerTest < ActionDispatch::IntegrationTest
     get contact_url
 
     assert_response :success
-    assert_select "a[href='mailto:hello@kinyattaproperties.com']"
+    assert_select "form.public-contact-form"
+  end
+
+  test "shows the frequently asked questions page" do
+    get faqs_url
+
+    assert_response :success
+    assert_select "h1", "Property questions, answered clearly."
+    assert_select "details", minimum: 3
   end
 end

@@ -5,7 +5,14 @@ class PropertiesController < ApplicationController
     @properties = Property.published.with_attached_photos.order(updated_at: :desc)
     @properties = @properties.where("location ILIKE ?", "%#{sanitize_search(params[:location])}%") if params[:location].present?
     @properties = @properties.where(kind: params[:kind]) if params[:kind].present? && Property.kinds.key?(params[:kind])
+    @properties = @properties.where(purpose: params[:purpose]) if params[:purpose].present? && Property.purposes.key?(params[:purpose])
     @properties = @properties.where("bedrooms >= ?", params[:beds].to_i) if params[:beds].present? && params[:beds].to_i.positive?
+    @properties = @properties.where("price >= ?", params[:min_price].to_i) if params[:min_price].present? && params[:min_price].to_i.positive?
+    @properties = @properties.where("price <= ?", params[:max_price].to_i) if params[:max_price].present? && params[:max_price].to_i.positive?
+
+    @featured_properties = @properties.to_a
+      .sort_by { |property| property.land? ? 1 : 0 }
+      .first(6)
   end
 
   def show

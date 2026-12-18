@@ -1,0 +1,46 @@
+<% if properties.any? %>
+  <div class="leuk-property-grid">
+    <% properties.each do |property| %>
+      <article class="leuk-property-card">
+        <%= link_to property_path(property), class: "leuk-property-card__media" do %>
+          <% if property.cover_photo %>
+            <%= image_tag property.cover_photo, alt: property.title %>
+          <% else %>
+            <div class="leuk-property-card__placeholder">
+              <span>Photo not available</span>
+            </div>
+          <% end %>
+          <span class="leuk-property-card__badge"><%= property.purpose == "rent" ? "For rent" : "For sale" %></span>
+        <% end %>
+        <div class="leuk-property-card__body">
+          <p class="leuk-property-card__location"><%= property.location %></p>
+          <h3><%= link_to property.title, property_path(property) %></h3>
+          <strong class="leuk-property-card__price"><%= property_price(property) %></strong>
+          <dl class="leuk-property-card__facts">
+            <% if property.home? %>
+              <% if property.bedrooms %><div><dt>Bedrooms</dt><dd><%= property.bedrooms %></dd></div><% end %>
+              <% if property.bathrooms %><div><dt>Bathrooms</dt><dd><%= property.bathrooms %></dd></div><% end %>
+              <% if property.parking_spaces %><div><dt>Parking</dt><dd><%= property.parking_spaces %></dd></div><% end %>
+              <% if property.floor_area_sqm %><div><dt>Floor area</dt><dd><%= property.floor_area_sqm %> m²</dd></div><% end %>
+            <% else %>
+              <% if property.land_size %><div><dt>Land size</dt><dd><%= property_land_size(property) %></dd></div><% end %>
+            <% end %>
+          </dl>
+          <div class="leuk-property-card__actions">
+            <%= link_to "View Details", property_path(property), class: "leuk-property-card__view" %>
+            <% if agent_phone_digits(property) %>
+              <%= link_to "Call", agent_tel_url(property), class: "leuk-property-card__compact", aria: { label: "Call about #{property.title}" } %>
+              <%= link_to "WhatsApp", property_whatsapp_url(property), class: "leuk-property-card__compact", target: "_blank", rel: "noopener", aria: { label: "WhatsApp about #{property.title}" } %>
+            <% end %>
+          </div>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="leuk-empty">
+    <h3>No published properties match this search.</h3>
+    <p>Try another location or remove a filter. New listings will appear here when they are published.</p>
+    <%= link_to "Clear filters", (current_page?(root_path) ? root_path : properties_path), class: "leuk-button leuk-button--primary" %>
+  </div>
+<% end %>

@@ -6,8 +6,10 @@
 
 @use "auth/forms";
 
-@use "public/layouts";
+@use "public/layout" as public-layout;
 @use "public/listing_request";
+@use "public/home";
+@use "public/properties" as public-properties;
 
 @use "admin/layout";
 @use "admin/components";
