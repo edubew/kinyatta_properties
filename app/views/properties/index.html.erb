@@ -155,8 +155,9 @@
     <%= link_to "Submit your property", new_listing_request_path, class: "leuk-button leuk-button--primary" %>
   </section>
 <% else %>
-  <section class="leuk-page-hero">
-    <div>
+  <section class="leuk-page-banner">
+    <%= image_tag "property-portfolio.jpg", alt: "", role: "presentation", class: "leuk-page-banner__image" %>
+    <div class="leuk-page-banner__overlay">
       <p>Property search</p>
       <h1>Available properties in Nairobi.</h1>
     </div>
