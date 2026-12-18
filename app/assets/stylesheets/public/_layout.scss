@@ -1,8 +1,8 @@
 body:not(.admin) {
   margin: 0;
   min-width: 320px;
-  background: #f8f5ed;
-  color: #173b32;
+  background: #f3efe8;
+  color: #202a29;
   font-family: "Manrope", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -24,15 +24,15 @@ body:not(.admin) a {
   position: relative;
   z-index: 20;
   height: 96px;
-  background: #173b32;
+  background: #202a29;
   color: #fff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.public-site-header--overlay {
+.public-site-header--home {
   position: absolute;
   inset: 0 0 auto;
-  background: transparent;
+  background: rgba(32, 42, 41, 0.72);
 }
 
 .public-site-header__inner {
@@ -48,7 +48,8 @@ body:not(.admin) a {
 .public-site-header__brand,
 .public-site-footer__brand {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   color: #fff;
 }
@@ -58,6 +59,12 @@ body:not(.admin) a {
   display: block;
   font-size: 19px;
   letter-spacing: 0.16em;
+}
+
+.public-site-header__brand,
+.public-site-footer__brand {
+  line-height: 1;
+  gap: 5px;
 }
 
 .public-site-header__brand small,
@@ -89,7 +96,7 @@ body:not(.admin) a {
 
 .public-site-header__nav {
   display: flex;
-  gap: 36px;
+  gap: 24px;
   font-size: 13px;
   font-weight: 600;
 }
@@ -118,15 +125,36 @@ body:not(.admin) a {
   color: #173b32;
 }
 
+.public-site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-site-header__enquire {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.public-site-header__cta {
+  background: #87432f;
+  border-color: #87432f;
+}
+
 .public-home-hero {
   min-height: 720px;
   display: flex;
   align-items: flex-end;
   padding: 150px 48px 128px;
   color: #fff;
-  background:
-    linear-gradient(90deg, rgba(20, 48, 39, 0.88), rgba(20, 48, 39, 0.46) 58%, rgba(20, 48, 39, 0.12)),
-    url("images/home-hero.jpg") center 58% / cover;
+  background: #202a29;
 }
 
 .public-home-hero > div,
@@ -177,9 +205,7 @@ body:not(.admin) a {
   align-items: center;
   padding: 72px 48px;
   color: #fff;
-  background:
-    linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("images/property-portfolio.jpg") center / cover;
+  background: #202a29;
 }
 
 .public-page-hero h1 {
@@ -188,15 +214,11 @@ body:not(.admin) a {
 }
 
 .public-page-hero--office {
-  background-image:
-    linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("images/office.jpg");
+  background: #202a29;
 }
 
 .public-page-hero--contact {
-  background-image:
-    linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("images/contact-office.jpg");
+  background: #202a29;
 }
 
 .public-property-search {
@@ -412,7 +434,16 @@ body:not(.admin) a {
 
 .public-about__image {
   min-height: 620px;
-  background: url("images/kinyatta-advisor.jpg") center 20% / cover;
+  background: #d8cdbd;
+}
+
+.public-about__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .public-about__copy {
@@ -956,7 +987,7 @@ body:not(.admin) a {
 
 @media (max-width: 900px) {
   .public-site-header__nav,
-  .public-site-header__cta {
+  .public-site-header__actions {
     display: none;
   }
 

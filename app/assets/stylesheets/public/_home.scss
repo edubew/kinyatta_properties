@@ -1,0 +1,720 @@
+.leuk-hero {
+  min-height: 680px;
+  display: flex;
+  align-items: flex-end;
+  padding: 168px 48px 112px;
+  color: #fff;
+  background: #202a29;
+  position: relative;
+  isolation: isolate;
+}
+
+.leuk-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.leuk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(32, 42, 41, 0.48);
+}
+
+.leuk-hero__content {
+  width: min(1380px, 100%);
+  margin: 0 auto;
+}
+
+.leuk-hero__eyebrow,
+.leuk-section-heading p,
+.leuk-categories p,
+.leuk-value__intro p,
+.leuk-diaspora p:first-child,
+.leuk-virtual__copy p:first-child,
+.leuk-faq-preview > div:first-child p,
+.leuk-seller p:first-child,
+.leuk-page-hero p {
+  margin: 0 0 14px;
+  color: #87432f;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.leuk-hero__eyebrow {
+  color: #d8cdbd;
+}
+
+.leuk-hero h1,
+.leuk-section-heading h2,
+.leuk-value h2,
+.leuk-diaspora h2,
+.leuk-virtual h2,
+.leuk-faq-preview h2,
+.leuk-seller h2,
+.leuk-page-hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.leuk-hero h1 {
+  max-width: 760px;
+  font-size: clamp(52px, 6.5vw, 82px);
+}
+
+.leuk-hero__copy {
+  max-width: 620px;
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.leuk-hero__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.leuk-button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-button--primary {
+  background: #87432f;
+  color: #fff;
+}
+
+.leuk-button--light {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: #202a29;
+  color: #fff;
+}
+
+.leuk-search {
+  width: min(1380px, calc(100% - 48px));
+  position: relative;
+  z-index: 10;
+  margin: -44px auto 0;
+  background: #fff;
+  box-shadow: 0 18px 45px rgba(32, 42, 41, 0.14);
+}
+
+.leuk-search form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: stretch;
+}
+
+.leuk-search label {
+  min-width: 0;
+  padding: 18px 20px;
+  border-right: 1px solid #d8cdbd;
+}
+
+.leuk-search label > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #747d79;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.leuk-search input,
+.leuk-search select {
+  width: 100%;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: #202a29;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.leuk-search__submit {
+  width: auto;
+  min-height: 76px;
+  margin: 8px;
+  padding: 0 20px;
+  border: 0;
+  background: #87432f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  cursor: pointer;
+}
+
+.leuk-categories,
+.leuk-featured,
+.leuk-value,
+.leuk-process,
+.leuk-virtual,
+.leuk-faq-preview,
+.leuk-seller {
+  width: min(1380px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.leuk-categories {
+  padding-top: 112px;
+}
+
+.leuk-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.leuk-section-heading h2,
+.leuk-value h2,
+.leuk-diaspora h2,
+.leuk-virtual h2,
+.leuk-faq-preview h2,
+.leuk-seller h2 {
+  color: #202a29;
+  font-size: clamp(38px, 4vw, 54px);
+}
+
+.leuk-section-heading > a {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #202a29;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-categories__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.875fr 0.875fr;
+  gap: 16px;
+}
+
+.leuk-category {
+  height: 390px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #202a29;
+  color: #fff;
+}
+
+.leuk-category--wide {
+  height: 390px;
+}
+
+.leuk-category img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition: transform 0.5s ease;
+}
+
+.leuk-category:hover img {
+  transform: scale(1.035);
+}
+
+.leuk-category div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px;
+  background: rgba(32, 42, 41, 0.82);
+}
+
+.leuk-category p {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.leuk-category span {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-featured {
+  padding: 112px 0;
+}
+
+.leuk-value {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 64px;
+  padding: 112px 0;
+  border-top: 1px solid #d8cdbd;
+  border-bottom: 1px solid #d8cdbd;
+}
+
+.leuk-value__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #d8cdbd;
+}
+
+.leuk-value__grid article {
+  min-height: 220px;
+  padding: 32px;
+  background: #f3efe8;
+}
+
+.leuk-value__grid span {
+  color: #87432f;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.leuk-value__grid h3 {
+  margin: 44px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.leuk-value__grid p {
+  margin: 0;
+  color: #65706c;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.leuk-process {
+  padding: 112px 0;
+}
+
+.leuk-process ol {
+  margin: 0 0 36px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  border-top: 1px solid #d8cdbd;
+}
+
+.leuk-process li {
+  min-height: 230px;
+  padding: 28px 24px 24px 0;
+  border-right: 1px solid #d8cdbd;
+}
+
+.leuk-process li:not(:first-child) {
+  padding-left: 24px;
+}
+
+.leuk-process li:last-child {
+  border-right: 0;
+}
+
+.leuk-process li > span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #87432f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.leuk-process h3 {
+  margin: 36px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.leuk-process p {
+  margin: 0;
+  color: #65706c;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.leuk-diaspora {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 64px max(24px, calc((100% - 1380px) / 2));
+  color: #fff;
+  background: #202a29;
+  position: relative;
+  overflow: hidden;
+}
+
+.leuk-diaspora__image {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leuk-diaspora > div {
+  position: relative;
+  z-index: 2;
+}
+
+.leuk-diaspora > div {
+  width: 48%;
+  padding-right: 48px;
+}
+
+.leuk-diaspora p:first-child,
+.leuk-diaspora h2 {
+  color: #fff;
+}
+
+.leuk-diaspora p {
+  line-height: 1.8;
+}
+
+.leuk-diaspora .leuk-button {
+  margin-top: 24px;
+}
+
+.leuk-virtual {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: center;
+  min-height: 390px;
+  margin-top: 112px;
+  background: #d8cdbd;
+}
+
+.leuk-virtual__copy {
+  padding: 64px;
+}
+
+.leuk-virtual__copy p:last-of-type {
+  max-width: 520px;
+  color: #65706c;
+  line-height: 1.8;
+}
+
+.leuk-virtual__copy a {
+  display: inline-block;
+  margin-top: 18px;
+  border-bottom: 1px solid #202a29;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-faq-preview {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 64px;
+  padding: 112px 0;
+}
+
+.leuk-faq-preview details {
+  border-bottom: 1px solid #d8cdbd;
+}
+
+.leuk-faq-preview summary,
+.leuk-faq-page summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.leuk-faq-preview summary {
+  padding: 22px 0;
+}
+
+.leuk-faq-preview summary::after,
+.leuk-faq-page summary::after {
+  content: "+";
+  float: right;
+  color: #87432f;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+}
+
+.leuk-faq-preview details[open] summary::after,
+.leuk-faq-page details[open] summary::after {
+  content: "-";
+}
+
+.leuk-faq-preview details p,
+.leuk-faq-page details p {
+  margin: 0;
+  padding: 0 32px 22px 0;
+  color: #65706c;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.leuk-faq-preview > div:last-child > a {
+  display: inline-block;
+  margin-top: 28px;
+  border-bottom: 1px solid #202a29;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-seller {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 112px;
+  padding: 48px;
+  background: #d8cdbd;
+}
+
+.leuk-seller p:last-child {
+  max-width: 700px;
+  margin: 18px 0 0;
+  color: #65706c;
+  line-height: 1.75;
+}
+
+.leuk-page-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 64px 48px;
+  background: #202a29;
+  color: #fff;
+}
+
+.leuk-page-hero > div {
+  width: min(1380px, 100%);
+  margin: 0 auto;
+}
+
+.leuk-page-hero p {
+  color: #d8cdbd;
+}
+
+.leuk-page-hero h1 {
+  max-width: 900px;
+  font-size: clamp(44px, 5vw, 68px);
+}
+
+.leuk-faq-page {
+  width: min(900px, calc(100% - 48px));
+  margin: 96px auto 112px;
+}
+
+.leuk-faq-page details {
+  border-bottom: 1px solid #d8cdbd;
+}
+
+.leuk-faq-page summary {
+  padding: 24px 0;
+}
+
+@media (max-width: 1100px) {
+  .leuk-search form {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .leuk-search__submit {
+    min-height: 64px;
+  }
+
+  .leuk-categories__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leuk-category--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .leuk-hero {
+    min-height: 620px;
+    padding: 136px 24px 88px;
+  }
+
+  .leuk-hero h1 {
+    font-size: 52px;
+  }
+
+  .leuk-search {
+    margin-top: 24px;
+  }
+
+  .leuk-search form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leuk-search label {
+    border-bottom: 1px solid #d8cdbd;
+  }
+
+  .leuk-search__submit {
+    grid-column: 1 / -1;
+  }
+
+  .leuk-value,
+  .leuk-faq-preview,
+  .leuk-virtual {
+    grid-template-columns: 1fr;
+  }
+
+  .leuk-diaspora {
+    background-position: center;
+    background-size: cover;
+  }
+
+  .leuk-diaspora > div {
+    width: 70%;
+    padding: 40px;
+    background: rgba(32, 42, 41, 0.88);
+  }
+
+  .leuk-process ol {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leuk-process li:nth-child(2) {
+    border-right: 0;
+  }
+
+  .leuk-process li {
+    border-bottom: 1px solid #d8cdbd;
+  }
+}
+
+@media (max-width: 640px) {
+  .leuk-hero {
+    min-height: 580px;
+    padding: 120px 20px 56px;
+  }
+
+  .leuk-hero h1 {
+    font-size: 42px;
+  }
+
+  .leuk-hero__actions,
+  .leuk-seller {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .leuk-button {
+    width: 100%;
+  }
+
+  .leuk-search,
+  .leuk-categories,
+  .leuk-featured,
+  .leuk-value,
+  .leuk-process,
+  .leuk-virtual,
+  .leuk-faq-preview,
+  .leuk-seller,
+  .leuk-faq-page {
+    width: calc(100% - 32px);
+  }
+
+  .leuk-search form {
+    grid-template-columns: 1fr;
+  }
+
+  .leuk-search__submit {
+    grid-column: auto;
+  }
+
+  .leuk-categories,
+  .leuk-featured,
+  .leuk-value,
+  .leuk-process,
+  .leuk-faq-preview {
+    padding-top: 72px;
+  }
+
+  .leuk-categories__grid,
+  .leuk-value__grid,
+  .leuk-process ol {
+    grid-template-columns: 1fr;
+  }
+
+  .leuk-category--wide {
+    grid-column: auto;
+  }
+
+  .leuk-category {
+    height: 300px;
+  }
+
+  .leuk-section-heading {
+    align-items: flex-start;
+  }
+
+  .leuk-section-heading > a {
+    display: none;
+  }
+
+  .leuk-process li,
+  .leuk-process li:not(:first-child) {
+    min-height: 190px;
+    padding: 24px 0;
+    border-right: 0;
+  }
+
+  .leuk-diaspora {
+    min-height: 520px;
+    padding: 24px;
+  }
+
+  .leuk-diaspora > div {
+    width: 100%;
+    padding: 32px 24px;
+  }
+
+  .leuk-virtual__copy {
+    padding: 48px 24px;
+  }
+
+  .leuk-seller {
+    margin-bottom: 72px;
+    padding: 32px 24px;
+  }
+
+  .leuk-page-hero {
+    min-height: 260px;
+    padding: 56px 24px;
+  }
+}

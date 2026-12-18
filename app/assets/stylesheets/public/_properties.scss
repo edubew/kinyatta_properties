@@ -1,0 +1,202 @@
+.leuk-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.leuk-property-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4dfd6;
+}
+
+.leuk-property-card__media {
+  height: 320px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #d8cdbd;
+}
+
+.leuk-property-card__media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.leuk-property-card:hover .leuk-property-card__media img {
+  transform: scale(1.03);
+}
+
+.leuk-property-card__placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #65706c;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-property-card__badge {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  padding: 8px 10px;
+  background: #202a29;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.leuk-property-card__body {
+  padding: 22px;
+}
+
+.leuk-property-card__location {
+  margin: 0 0 8px;
+  color: #87432f;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.leuk-property-card h3 {
+  margin: 0;
+  color: #202a29;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.leuk-property-card__price {
+  display: block;
+  margin-top: 14px;
+  color: #202a29;
+  font-size: 17px;
+}
+
+.leuk-property-card__facts {
+  min-height: 82px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  border-top: 1px solid #e4dfd6;
+}
+
+.leuk-property-card__facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.leuk-property-card__facts dt,
+.leuk-property-card__facts dd {
+  margin: 0;
+  font-size: 11px;
+}
+
+.leuk-property-card__facts dt {
+  color: #747d79;
+}
+
+.leuk-property-card__facts dd {
+  color: #202a29;
+  font-weight: 800;
+  text-align: right;
+}
+
+.leuk-property-card__actions {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.leuk-property-card__view,
+.leuk-property-card__compact {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #202a29;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.leuk-property-card__view {
+  background: #87432f;
+  border-color: #87432f;
+  color: #fff;
+}
+
+.leuk-property-card__compact {
+  padding: 0 10px;
+  color: #202a29;
+}
+
+.leuk-empty {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  border: 1px solid #d8cdbd;
+  background: #fff;
+  text-align: center;
+}
+
+.leuk-empty h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.leuk-empty p {
+  margin: 16px 0 24px;
+  color: #65706c;
+  line-height: 1.75;
+}
+
+.leuk-featured--catalogue {
+  padding-top: 72px;
+}
+
+.leuk-search--page {
+  margin-top: 32px;
+}
+
+@media (max-width: 1100px) {
+  .leuk-property-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .leuk-property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leuk-property-card__media {
+    height: 280px;
+  }
+
+  .leuk-property-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .leuk-property-card__view {
+    grid-column: 1 / -1;
+  }
+}

@@ -6,4 +6,7 @@ class PublicPagesController < ApplicationController
 
   def contact
   end
+
+  def faqs
+  end
 end

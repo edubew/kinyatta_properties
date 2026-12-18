@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
   get "about", to: "public_pages#about"
   get "contact", to: "public_pages#contact"
+  get "faqs", to: "public_pages#faqs"
 
   resources :properties, only: %i[index show] do
     resources :enquiries, only: :create
