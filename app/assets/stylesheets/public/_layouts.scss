@@ -126,7 +126,7 @@ body:not(.admin) a {
   color: #fff;
   background:
     linear-gradient(90deg, rgba(20, 48, 39, 0.88), rgba(20, 48, 39, 0.46) 58%, rgba(20, 48, 39, 0.12)),
-    url("/assets/images/home-hero.jpg") center 58% / cover;
+    url("images/home-hero.jpg") center 58% / cover;
 }
 
 .public-home-hero > div,
@@ -179,7 +179,7 @@ body:not(.admin) a {
   color: #fff;
   background:
     linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("/assets/images/property-portfolio.jpg") center / cover;
+    url("images/property-portfolio.jpg") center / cover;
 }
 
 .public-page-hero h1 {
@@ -190,13 +190,13 @@ body:not(.admin) a {
 .public-page-hero--office {
   background-image:
     linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("/assets/images/office.jpg");
+    url("images/office.jpg");
 }
 
 .public-page-hero--contact {
   background-image:
     linear-gradient(90deg, rgba(20, 48, 39, 0.94), rgba(20, 48, 39, 0.72) 55%, rgba(20, 48, 39, 0.25)),
-    url("/assets/images/contact-office.jpg");
+    url("images/contact-office.jpg");
 }
 
 .public-property-search {
@@ -412,7 +412,7 @@ body:not(.admin) a {
 
 .public-about__image {
   min-height: 620px;
-  background: url("/assets/images/kinyatta-advisor.jpg") center 20% / cover;
+  background: url("images/kinyatta-advisor.jpg") center 20% / cover;
 }
 
 .public-about__copy {

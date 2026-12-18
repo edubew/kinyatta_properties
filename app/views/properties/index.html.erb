@@ -57,7 +57,7 @@
               <%= image_tag property.cover_photo, alt: property.title %>
             <% else %>
               <% fallback_images = ["ridgecrest-villa.jpg", "greenview-house.jpg", "sunset-residence.jpg", "kileleshwa-gardens.jpg", "lavington-court.jpg", "nyari-heights.jpg"] %>
-              <%= image_tag fallback_images.fetch(property.id.to_i % fallback_images.length), alt: property.title %>
+              <%= image_tag "images/#{fallback_images.fetch(property.id.to_i % fallback_images.length)}", alt: property.title %>
             <% end %>
             <span><%= property.purpose == "rent" ? "For rent" : "For sale" %></span>
           <% end %>
