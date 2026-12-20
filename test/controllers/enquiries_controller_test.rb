@@ -17,4 +17,20 @@ class EnquiriesControllerTest < ActionDispatch::IntegrationTest
 
          assert_response :not_found
   end
+
+  test "a visitor can send a general enquiry without a property" do
+    assert_difference("Enquiry.count", 1) do
+      post general_enquiries_url, params: {
+        enquiry: {
+          name: "SAMPLE General Enquirer",
+          phone: "0712345678",
+          email: "general@example.com",
+          message: "Do you cover Kilimani?"
+        }
+      }
+    end
+
+    assert_redirected_to contact_url
+    assert_nil Enquiry.order(:id).last.property
+  end
 end

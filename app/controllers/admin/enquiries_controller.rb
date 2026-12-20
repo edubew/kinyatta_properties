@@ -14,7 +14,7 @@ class Admin::EnquiriesController < Admin::BaseController
 
     @search_query = params[:q].to_s.strip
 
-    enquiries = visible_enquiries.includes(:property)
+    enquiries = visible_enquiries.includes(:property).left_joins(:property)
 
     if @search_query.present?
       query = "%#{ActiveRecord::Base.sanitize_sql_like(@search_query)}%"
@@ -32,7 +32,7 @@ class Admin::EnquiriesController < Admin::BaseController
         search_conditions = "(#{search_conditions}) OR properties.id = :reference_id"
       end
 
-      enquiries = enquiries.joins(:property).where(
+      enquiries = enquiries.where(
         search_conditions,
         query: query,
         reference_id: reference_id

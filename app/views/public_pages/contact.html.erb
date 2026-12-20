@@ -23,8 +23,8 @@
     <p class="public-section-eyebrow">Start a conversation</p>
     <h2>Tell us what you are looking for.</h2>
     <p>An advisor will respond within one business day.</p>
-    <%= form_with model: ListingRequest.new,
-      url: listing_requests_path,
+    <%= form_with model: Enquiry.new,
+      url: general_enquiries_path,
       class: "public-contact-form",
       html: { data: { turbo: false } } do |form| %>
       <div class="public-contact-form__grid">
@@ -46,11 +46,8 @@
             [["Buying a property", "Buying a property"], ["Selling a property", "Selling a property"], ["Property valuation", "Property valuation"], ["General enquiry", "General enquiry"]] %>
         </div>
       </div>
-      <%= form.hidden_field :kind, value: "house" %>
-      <%= form.hidden_field :purpose, value: "sale" %>
-      <%= form.hidden_field :location, value: "General enquiry" %>
-      <%= form.label :details, "Message" %>
-      <%= form.text_area :details, required: true, rows: 5, placeholder: "Tell us a little about what you need..." %>
+      <%= form.label :message, "Message" %>
+      <%= form.text_area :message, required: true, rows: 5, placeholder: "Tell us a little about what you need..." %>
       <%= form.submit "Send enquiry", class: "public-button" %>
     <% end %>
   </div>

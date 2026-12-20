@@ -1,0 +1,29 @@
+<section class="property-assistant" aria-label="Property assistant">
+  <button type="button"
+    class="property-assistant__button"
+    aria-controls="property-assistant-panel"
+    aria-expanded="false"
+    id="property-assistant-toggle">
+    <span aria-hidden="true">?</span>
+    <span>Property Assistant</span>
+  </button>
+
+  <div class="property-assistant__panel"
+    id="property-assistant-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="property-assistant-title"
+    hidden>
+    <header class="property-assistant__header">
+      <div>
+        <p>Leuk Properties</p>
+        <h2 id="property-assistant-title">How can we help?</h2>
+      </div>
+      <button type="button" class="property-assistant__close" aria-label="Close assistant">Close</button>
+    </header>
+
+    <div class="property-assistant__messages" id="property-assistant-messages" aria-live="polite"></div>
+
+    <div class="property-assistant__controls" id="property-assistant-controls"></div>
+  </div>
+</section>

@@ -57,16 +57,20 @@
 
           <dt>Property</dt>
           <dd>
-            <%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}",
-                admin_property_path(@enquiry.property) %>
+            <% if @enquiry.property %>
+              <%= link_to "#{@enquiry.property.reference}: #{@enquiry.property.title}",
+                  admin_property_path(@enquiry.property) %>
+            <% else %>
+              General enquiry
+            <% end %>
           </dd>
 
           <dt>Location</dt>
-          <dd><%= @enquiry.property.location %></dd>
+          <dd><%= @enquiry.property&.location || "Not applicable" %></dd>
 
           <% if Current.user.owner? %>
             <dt>Assigned agent</dt>
-            <dd><%= @enquiry.property.agent.name %></dd>
+            <dd><%= @enquiry.property&.agent&.name || "General enquiries team" %></dd>
           <% end %>
 
         </dl>
@@ -89,9 +93,11 @@
                 class: "crm-outline-button" %>
           <% end %>
 
-          <%= link_to "View property",
-              admin_property_path(@enquiry.property),
-              class: "crm-outline-button" %>
+          <% if @enquiry.property %>
+            <%= link_to "View property",
+                admin_property_path(@enquiry.property),
+                class: "crm-outline-button" %>
+          <% end %>
 
         </div>
 

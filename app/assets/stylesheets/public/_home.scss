@@ -1,8 +1,8 @@
 .leuk-hero {
   min-height: 610px;
   display: flex;
-  align-items: flex-end;
-  padding: 148px 48px 104px;
+  align-items: center;
+  padding: 150px 48px 112px;
   color: #fff;
   background: #202a29;
   position: relative;
@@ -73,8 +73,8 @@
 }
 
 .leuk-hero__copy {
-  max-width: 620px;
-  margin: 24px 0 0;
+  max-width: 590px;
+  margin: 26px 0 0;
   font-size: 17px;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.88);
@@ -82,8 +82,9 @@
 
 .leuk-hero__actions {
   display: flex;
-  gap: 12px;
-  margin-top: 32px;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
 }
 
 .leuk-button {
@@ -91,17 +92,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 22px;
+  padding: 14px 24px;
   border: 1px solid transparent;
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .leuk-button--primary {
   background: #87432f;
   color: #fff;
+}
+
+.leuk-button--primary:hover {
+  background: #713624;
 }
 
 .leuk-button--light {
@@ -111,12 +117,13 @@
 }
 
 .leuk-search {
-  width: min(1380px, calc(100% - 48px));
+  width: min(1380px, calc(100% - 96px));
   position: relative;
   z-index: 10;
-  margin: -44px auto 0;
+  margin: -52px auto 0;
   background: #fff;
-  box-shadow: 0 18px 45px rgba(32, 42, 41, 0.14);
+  border: 1px solid rgba(216, 205, 189, 0.8);
+  box-shadow: 0 14px 38px rgba(32, 42, 41, 0.14);
 }
 
 .leuk-search form {
@@ -127,8 +134,15 @@
 
 .leuk-search label {
   min-width: 0;
-  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 17px 20px;
   border-right: 1px solid #d8cdbd;
+}
+
+.leuk-search label:focus-within {
+  background: #faf8f4;
 }
 
 .leuk-search label > span {
@@ -146,26 +160,30 @@
   width: 100%;
   min-height: 32px;
   border: 0;
+  padding: 0;
   background: transparent;
   color: #202a29;
-  font: inherit;
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 13px;
   outline: none;
 }
 
 .leuk-search__submit {
-  width: auto;
+  min-width: 168px;
   min-height: 76px;
+  align-self: center;
   margin: 8px;
   padding: 0 20px;
   border: 0;
   background: #87432f;
   color: #fff;
   font-size: 11px;
+  font-family: "Manrope", Arial, sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.11em;
   cursor: pointer;
+  transition: background-color 180ms ease;
 }
 
 .leuk-categories,
@@ -657,11 +675,12 @@
 
 @media (max-width: 1100px) {
   .leuk-search form {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .leuk-search__submit {
-    min-height: 64px;
+    grid-column: 1/-1;
+    min-height: 60px;
   }
 
   .leuk-categories__grid {
@@ -676,11 +695,11 @@
 @media (max-width: 900px) {
   .leuk-hero {
     min-height: 620px;
-    padding: 136px 24px 88px;
+    padding: 136px 32px 88px;
   }
 
   .leuk-hero h1 {
-    font-size: 52px;
+    font-size: 58px;
   }
 
   .leuk-search {
@@ -731,12 +750,12 @@
 
 @media (max-width: 640px) {
   .leuk-hero {
-    min-height: 580px;
-    padding: 120px 20px 56px;
+    min-height: 590px;
+    padding: 120px 20px 64px;
   }
 
   .leuk-hero h1 {
-    font-size: 42px;
+    font-size: 44px;
   }
 
   .leuk-hero__actions,

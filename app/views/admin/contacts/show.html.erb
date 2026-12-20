@@ -104,12 +104,12 @@
           <% @enquiries.each do |enquiry| %>
             <li>
               <div>
-                <%= link_to enquiry.property.title,
+                <%= link_to (enquiry.property&.title || "General enquiry"),
                     admin_enquiry_path(enquiry),
                     class: "crm-table__name" %>
 
                 <p class="crm-muted">
-                  <%= enquiry.property.location %>
+                  <%= enquiry.property&.location || "No specific property" %>
                   · <%= time_ago_in_words(enquiry.created_at) %> ago
                 </p>
               </div>

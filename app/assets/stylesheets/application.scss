@@ -9,7 +9,9 @@
 @use "public/layout" as public-layout;
 @use "public/listing_request";
 @use "public/home";
+@use "public/homepage";
 @use "public/properties" as public-properties;
+@use "public/assistant";
 
 @use "admin/layout";
 @use "admin/components";

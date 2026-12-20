@@ -14,9 +14,23 @@ class EnquiriesController < ApplicationController
     end
   end
 
+  def general
+    @enquiry = Enquiry.new(general_enquiry_params)
+
+    if @enquiry.save
+      redirect_to contact_path, notice: "Thanks, your question has been sent."
+    else
+      redirect_to contact_path, alert: @enquiry.errors.full_messages.to_sentence
+    end
+  end
+
   private
 
   def enquiry_params
+    params.expect(enquiry: [ :name, :phone, :email, :message ])
+  end
+
+  def general_enquiry_params
     params.expect(enquiry: [ :name, :phone, :email, :message ])
   end
 end
