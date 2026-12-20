@@ -133,20 +133,23 @@
                 </td>
 
                 <td>
-                  <%= link_to enquiry.property.title,
-                      admin_property_path(enquiry.property),
-                      class: "enquiry-table__property" %>
-
-                  <span class="enquiry-table__secondary">
-                    <%= enquiry.property.reference %>
-                    &middot;
-                    <%= enquiry.property.location %>
-                  </span>
-
-                  <% if Current.user.owner? %>
+                  <% if enquiry.property %>
+                    <%= link_to enquiry.property.title,
+                        admin_property_path(enquiry.property),
+                        class: "enquiry-table__property" %>
                     <span class="enquiry-table__secondary">
-                      Assigned to <%= enquiry.property.agent.name %>
+                      <%= enquiry.property.reference %>
+                      &middot;
+                      <%= enquiry.property.location %>
                     </span>
+                    <% if Current.user.owner? %>
+                      <span class="enquiry-table__secondary">
+                        Assigned to <%= enquiry.property.agent.name %>
+                      </span>
+                    <% end %>
+                  <% else %>
+                    <span class="enquiry-table__property">General enquiry</span>
+                    <span class="enquiry-table__secondary">No specific property</span>
                   <% end %>
                 </td>
 

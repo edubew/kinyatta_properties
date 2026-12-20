@@ -1,7 +1,7 @@
 class Enquiry < ApplicationRecord
   STATUS_LABELS = { "pending" => "New", "contacted" => "Contacted", "closed" => "Closed" }.freeze
 
-  belongs_to :property
+  belongs_to :property, optional: true
   belongs_to :contact, optional: true, inverse_of: :enquiries
   has_many :follow_ups, dependent: :nullify
 

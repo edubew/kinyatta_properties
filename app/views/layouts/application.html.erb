@@ -5,39 +5,76 @@
   </head>
 
   <body>
-    <header class="public-site-header <%= "public-site-header--home" if current_page?(root_path) %>">
-      <div class="public-site-header__inner">
-        <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Leuk Properties home" } do %>
-          <strong>LEUK</strong>
-          <small>PROPERTIES</small>
-        <% end %>
+    <% if current_page?(root_path) %>
+      <header class="leuk-home-header">
+        <div class="leuk-home-header__inner">
+          <%= link_to root_path, class: "leuk-home-header__brand", aria: { label: "Leuk Properties home" } do %>
+            <strong>LEUK</strong>
+            <small>PROPERTIES</small>
+          <% end %>
 
-        <nav class="public-site-header__nav" aria-label="Main navigation">
-          <%= link_to "Home", root_path, class: ("is-active" if current_page?(root_path)) %>
-          <%= link_to "Properties", properties_path, class: ("is-active" if current_page?(properties_path)) %>
-          <%= link_to "About Us", about_path, class: ("is-active" if current_page?(about_path)) %>
-          <%= link_to "FAQs", faqs_path, class: ("is-active" if current_page?(faqs_path)) %>
-          <%= link_to "Contact", contact_path, class: ("is-active" if current_page?(contact_path)) %>
-        </nav>
-
-        <div class="public-site-header__actions">
-          <%= link_to "Enquire Now", contact_path, class: "public-site-header__enquire" %>
-          <%= link_to "List Your Property", new_listing_request_path, class: "public-site-header__cta" %>
-        </div>
-        <details class="public-site-header__menu">
-          <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
-          <nav aria-label="Mobile navigation">
-            <%= link_to "Home", root_path %>
+          <nav class="leuk-home-header__nav" aria-label="Main navigation">
+            <%= link_to "Home", root_path, aria: { current: "page" } %>
             <%= link_to "Properties", properties_path %>
             <%= link_to "About Us", about_path %>
             <%= link_to "FAQs", faqs_path %>
             <%= link_to "Contact", contact_path %>
-            <%= link_to "Enquire Now", contact_path %>
-            <%= link_to "List Your Property", new_listing_request_path %>
           </nav>
-        </details>
-      </div>
-    </header>
+
+          <%= link_to "List Your Property", new_listing_request_path, class: "leuk-home-header__cta" %>
+
+          <details class="leuk-home-header__menu">
+            <summary aria-label="Toggle navigation">
+              <span></span><span></span><span></span>
+            </summary>
+            <nav aria-label="Mobile navigation">
+              <%= link_to "Home", root_path %>
+              <%= link_to "Properties", properties_path %>
+              <%= link_to "About Us", about_path %>
+              <%= link_to "FAQs", faqs_path %>
+              <%= link_to "Contact", contact_path %>
+              <%= link_to "Enquire Now", contact_path %>
+              <%= link_to "List Your Property", new_listing_request_path %>
+            </nav>
+          </details>
+        </div>
+      </header>
+    <% else %>
+      <header class="public-site-header">
+        <div class="public-site-header__inner">
+          <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Leuk Properties home" } do %>
+            <strong>LEUK</strong>
+            <small>PROPERTIES</small>
+          <% end %>
+
+          <nav class="public-site-header__nav" aria-label="Main navigation">
+            <%= link_to "Home", root_path, class: ("is-active" if current_page?(root_path)) %>
+            <%= link_to "Properties", properties_path, class: ("is-active" if current_page?(properties_path)) %>
+            <%= link_to "About Us", about_path, class: ("is-active" if current_page?(about_path)) %>
+            <%= link_to "FAQs", faqs_path, class: ("is-active" if current_page?(faqs_path)) %>
+            <%= link_to "Contact", contact_path, class: ("is-active" if current_page?(contact_path)) %>
+          </nav>
+
+          <div class="public-site-header__actions">
+            <%= link_to "Enquire Now", contact_path, class: "public-site-header__enquire" %>
+            <%= link_to "List Your Property", new_listing_request_path, class: "public-site-header__cta" %>
+          </div>
+
+          <details class="public-site-header__menu">
+            <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
+            <nav aria-label="Mobile navigation">
+              <%= link_to "Home", root_path %>
+              <%= link_to "Properties", properties_path %>
+              <%= link_to "About Us", about_path %>
+              <%= link_to "FAQs", faqs_path %>
+              <%= link_to "Contact", contact_path %>
+              <%= link_to "Enquire Now", contact_path %>
+              <%= link_to "List Your Property", new_listing_request_path %>
+            </nav>
+          </details>
+        </div>
+      </header>
+    <% end %>
 
     <main id="main" class="public-main">
       <% flash.each do |type, message| %>
@@ -79,5 +116,6 @@
         <span>&copy; <%= Time.current.year %> Leuk Properties</span>
       </div>
     </footer>
+    <%= render "layouts/property_assistant" %>
   </body>
 </html>

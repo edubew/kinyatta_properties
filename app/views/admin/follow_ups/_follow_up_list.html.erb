@@ -21,7 +21,7 @@
           <% if follow_up.enquiry.present? %>
             <p>
               Enquiry:
-              <%= link_to follow_up.enquiry.property.title,
+              <%= link_to (follow_up.enquiry.property&.title || "General enquiry"),
                   admin_enquiry_path(follow_up.enquiry) %>
             </p>
           <% end %>

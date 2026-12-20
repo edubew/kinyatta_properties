@@ -54,7 +54,7 @@
             options_for_select(
               @enquiries.map { |enquiry|
                 [
-                  "#{enquiry.contact.name} — #{enquiry.property.title}",
+                  "#{enquiry.contact.name} — #{enquiry.property&.title || "General enquiry"}",
                   enquiry.id
                 ]
               },

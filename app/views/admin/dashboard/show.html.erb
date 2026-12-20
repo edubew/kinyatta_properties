@@ -134,8 +134,7 @@
                     class: "enquiry-list__name" %>
 
                 <p class="enquiry-list__meta">
-                  <%= enquiry.property.reference %>
-                  &middot;
+                  <%= enquiry.property ? "#{enquiry.property.reference} · " : "General enquiry · " %>
                   <%= time_ago_in_words(enquiry.created_at) %> ago
                 </p>
               </div>

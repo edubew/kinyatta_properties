@@ -7,6 +7,14 @@ Rails.application.routes.draw do
   get "contact", to: "public_pages#contact"
   get "faqs", to: "public_pages#faqs"
 
+  post "enquiries", to: "enquiries#general", as: :general_enquiries
+
+  namespace :property_assistant do
+    get "search", action: :search
+    get "agents", action: :agents
+    post "submit", action: :submit
+  end
+
   resources :properties, only: %i[index show] do
     resources :enquiries, only: :create
   end
