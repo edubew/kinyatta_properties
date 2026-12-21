@@ -1,1212 +1,976 @@
-.leuk-home-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 50;
-  width: 100%;
-  background: rgba(32, 42, 41, 0.28);
-  color: #fff;
-}
+@use "../abstracts/mixins" as *;
 
-.leuk-home-header__inner {
-  min-height: 76px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.leuk-home-header__brand {
-  color: #fff;
-}
-
-.leuk-home-header__nav a {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.leuk-home-header__nav a:hover,
-.leuk-home-header__nav a[aria-current="page"] {
-  color: #d8cdbd;
-}
-
-.leuk-home-header__cta {
-  background: #87432f;
-  color: #fff;
-}
-
-.leuk-home-header__menu summary {
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.leuk-home-header__menu summary span {
-  background: #fff;
-}
-
-.leuk-home-header__menu nav {
-  background: #202a29;
-  border-color: rgba(216, 205, 189, 0.3);
-}
-
-.leuk-home-header__menu nav a {
-  color: #fff;
-  border-color: rgba(216, 205, 189, 0.2);
-}
-
-.leuk-hero-cover {
-  min-height: 660px;
-}
-
-.leuk-hero-cover__image {
-  background-size: cover;
-  background-position: center 55%;
-}
-
-.leuk-hero-cover__content .leuk-home-hero__description {
-  margin: 24px 0 0;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.leuk-hero-cover__content .leuk-home-hero__actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 30px;
-}
-
-.leuk-hero-cover__secondary-link {
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
-  border-bottom: 1px solid #d8cdbd;
-  padding-bottom: 7px;
-}
-
-@media (max-width: 640px) {
-  .leuk-hero-cover {
-    min-height: 620px;
-  }
-
-  .leuk-hero-cover__content {
-    padding-top: 110px;
-  }
-
-  .leuk-hero-cover__content h1 {
-    font-size: 54px;
-  }
-}
-
-/* Search panel */
-
-.leuk-home-search-wrap {
+// ---- 1. Hero (search panel lives in _components.scss) ----------------------------------------------------------------
+.home-hero {
   position: relative;
-  z-index: 2;
-  width: min(1240px, calc(100% - 80px));
-  margin: -66px auto 0;
-}
-
-.leuk-home-search {
-  padding: 30px 34px 34px;
-  background: #fff;
-  box-shadow: 0 18px 55px rgba(32, 42, 41, 0.1);
-}
-
-.leuk-home-search__intro {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  margin-bottom: 22px;
-}
-
-.leuk-home-search__intro .leuk-home-eyebrow {
-  margin: 0;
-}
-
-.leuk-home-search__intro h2 {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 27px;
-  font-weight: 500;
-}
-
-.leuk-home-search__form {
-  display: grid;
-  grid-template-columns: 0.85fr 1fr 1.35fr 1.1fr auto;
-  align-items: stretch;
-  border: 1px solid var(--home-border);
-}
-
-.leuk-home-search__form label {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 14px 16px;
-  border-right: 1px solid var(--home-border);
-}
-
-.leuk-home-search__form label:focus-within {
-  background: #faf8f4;
-}
-
-.leuk-home-search__form label > span {
-  margin-bottom: 8px;
-  color: #77807b;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.leuk-home-search__form input,
-.leuk-home-search__form select {
-  width: 100%;
-  min-width: 0;
-  min-height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: none;
-  background: transparent;
-  color: var(--home-green);
-  font-family: "Manrope", Arial, sans-serif;
-  font-size: 12px;
-}
-
-.leuk-home-search__form input::placeholder {
-  color: #929993;
-  opacity: 1;
-}
-
-.leuk-home-search__submit {
-  min-width: 156px;
-  margin: 7px;
-  padding: 0 17px;
-  border: 0;
-  background: var(--home-rust);
-  color: #fff;
-  font-family: "Manrope", Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.leuk-home-search__submit:hover {
-  background: #713624;
-}
-
-/* Categories */
-
-.leuk-home-categories {
-  padding-top: 116px;
-  padding-bottom: 112px;
-}
-
-.leuk-home-categories .leuk-home-section-heading h2 {
-  max-width: 580px;
-}
-
-.leuk-home-categories__grid {
-  display: grid;
-  grid-template-columns: 1.18fr 1fr 1fr;
-  gap: 18px;
-}
-
-.leuk-home-category {
-  min-width: 0;
-  min-height: 400px;
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: var(--home-green);
-  color: #fff;
-  text-decoration: none;
-}
-
-.leuk-home-category--large {
-  min-height: 450px;
-}
-
-.leuk-home-category > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform 450ms ease;
-}
-
-.leuk-home-category:hover > img {
-  transform: scale(1.045);
-}
-
-.leuk-home-category::after {
-  content: "";
-  position: absolute;
-  inset: 48% 0 0;
-  background: rgba(24, 33, 31, 0.68);
-}
-
-.leuk-home-category__number {
-  position: absolute;
-  top: 23px;
-  left: 24px;
-  z-index: 1;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.leuk-home-category__details {
-  position: absolute;
-  right: 54px;
-  bottom: 27px;
-  left: 27px;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.leuk-home-category__details strong {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 36px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.leuk-home-category__details small {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.leuk-home-category__arrow {
-  position: absolute;
-  right: 24px;
-  bottom: 30px;
-  z-index: 1;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 50%;
-  font-size: 17px;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.leuk-home-category:hover .leuk-home-category__arrow {
-  background: #fff;
-  color: var(--home-green);
-}
-
-.leuk-home-disclaimer {
-  margin: 13px 0 0;
-  color: #818983;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-/* Recently updated listings */
-
-.leuk-home-listings {
-  padding: 105px 0 112px;
-  background: #f7f5f1;
-}
-
-.leuk-home-listings .leuk-home-section-heading {
   align-items: flex-end;
+  min-height: clamp(640px, 92vh, 860px);
+  padding: calc(var(--header-h) + var(--space-16)) 0
+    calc(var(--space-16) + 4.5rem);
+  background: var(--slate-deep);
+  color: var(--cream);
+  isolation: isolate;
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  // Flat slate scrim so the headline always reads, whatever the photo.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--overlay-hero);
+  }
+
+  &__content {
+    @include container;
+  }
+
+  h1 {
+    @include display(var(--display-lg));
+    max-width: 14ch;
+  }
+
+  &__lead {
+    max-width: 44ch;
+    margin: var(--space-6) 0 0;
+    color: rgb(var(--cream-rgb) / 0.88);
+    font-size: var(--text-lg);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    margin-top: var(--space-10);
+  }
+
+  @include until("sm") {
+    min-height: 620px;
+    padding-top: calc(var(--header-h) + var(--space-10));
+  }
 }
 
-.leuk-home-listings .leuk-home-section-heading h2 {
-  max-width: 620px;
+// ---- 2. Browse by type -------------------------------------------------------------
+.home-categories {
+  @include container;
+  padding-block: var(--section-y) var(--space-12);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: repeat(2, minmax(280px, 1fr));
+    gap: var(--space-5);
+    min-height: 660px;
+
+    @include until("md") {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      min-height: 0;
+    }
+  }
+
+  &__note {
+    margin: var(--space-5) 0 0;
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+  }
 }
 
-.leuk-home-listings .leuk-property-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.leuk-home-listings .leuk-home-outline-link {
-  flex: 0 0 auto;
-  margin-bottom: 7px;
-}
-
-.leuk-home-listings .leuk-property-grid > * {
-  min-width: 0;
-}
-
-/* Why Leuk */
-
-.leuk-home-approach {
-  width: min(1240px, calc(100% - 80px));
-  margin: 0 auto;
-  padding-top: 130px;
-  padding-bottom: 130px;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(55px, 9vw, 130px);
-}
-
-.leuk-home-approach__intro h2 {
-  max-width: 490px;
-}
-
-.leuk-home-approach__intro > p:not(.leuk-home-eyebrow) {
-  max-width: 430px;
-  margin: 25px 0 25px;
-  color: var(--home-muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.leuk-home-approach__points {
-  border-top: 1px solid var(--home-border);
-}
-
-.leuk-home-approach__points article {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 20px;
-  padding: 25px 0;
-  border-bottom: 1px solid var(--home-border);
-}
-
-.leuk-home-approach__points article > span {
-  padding-top: 3px;
-  color: var(--home-rust);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.leuk-home-approach__points h3 {
-  margin: 0 0 7px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-  font-weight: 600;
-}
-
-.leuk-home-approach__points p {
-  max-width: 470px;
-  margin: 0;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* How it works */
-
-.leuk-home-process {
-  padding: 108px 0 116px;
-  background: var(--home-cream);
-}
-
-.leuk-home-process .leuk-home-section-heading h2 {
-  max-width: 620px;
-}
-
-.leuk-home-process__steps {
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  list-style: none;
-  border-top: 1px solid #cfc5b7;
-}
-
-.leuk-home-process__steps li {
-  min-height: 225px;
-  padding: 25px 25px 15px 0;
-  border-right: 1px solid #cfc5b7;
-}
-
-.leuk-home-process__steps li:not(:first-child) {
-  padding-left: 25px;
-}
-
-.leuk-home-process__steps li:last-child {
-  border-right: 0;
-}
-
-.leuk-home-process__number {
-  color: var(--home-rust);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.leuk-home-process__steps h3 {
-  max-width: 210px;
-  margin: 43px 0 12px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.05;
-}
-
-.leuk-home-process__steps p {
-  max-width: 220px;
-  margin: 0;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* Buyers abroad */
-
-.leuk-home-diaspora {
-  min-height: 570px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--home-green);
-  color: #fff;
-}
-
-.leuk-home-diaspora__image {
-  min-height: 570px;
-  overflow: hidden;
-}
-
-.leuk-home-diaspora__image img {
-  width: 100%;
-  height: 100%;
-  min-height: 570px;
-  display: block;
-  object-fit: cover;
-}
-
-.leuk-home-diaspora__copy {
-  max-width: 660px;
-  align-self: center;
-  padding: 85px clamp(42px, 7vw, 100px);
-}
-
-.leuk-home-diaspora .leuk-home-eyebrow {
-  color: var(--home-stone);
-}
-
-.leuk-home-diaspora h2 {
-  max-width: 520px;
-  color: #fff;
-}
-
-.leuk-home-diaspora__copy > p:not(.leuk-home-eyebrow) {
-  max-width: 490px;
-  margin: 24px 0 0;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.leuk-home-diaspora__copy .leuk-home-button {
-  margin-top: 30px;
-}
-
-/* Remote viewing */
-
-.leuk-home-viewing {
-  padding: 126px 0 110px;
-  background: #fff;
-}
-
-.leuk-home-viewing__inner {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  align-items: center;
-  gap: clamp(50px, 8vw, 100px);
-}
-
-.leuk-home-viewing__intro h2 {
-  max-width: 440px;
-}
-
-.leuk-home-viewing__intro > p:not(.leuk-home-eyebrow) {
-  max-width: 430px;
-  margin: 24px 0;
-  color: var(--home-muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.leuk-home-viewing__options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.leuk-home-viewing-card {
-  min-width: 0;
-  border: 1px solid var(--home-border);
-  background: #fff;
-}
-
-.leuk-home-viewing-card__visual {
-  min-height: 210px;
+.home-category {
   position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #e9e4da;
-  color: var(--home-green);
-}
-
-.leuk-home-viewing-card__visual::before,
-.leuk-home-viewing-card__visual::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(32, 42, 41, 0.23);
-}
-
-.leuk-home-viewing-card__visual--video::before {
-  width: 150px;
-  height: 105px;
-}
-
-.leuk-home-viewing-card__visual--video::after {
-  width: 116px;
-  height: 72px;
-}
-
-.leuk-home-viewing-card__visual--tour::before {
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-}
-
-.leuk-home-viewing-card__visual--tour::after {
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-}
-
-.leuk-home-viewing-card__symbol {
-  position: relative;
-  z-index: 1;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 35px;
-  font-weight: 600;
-}
-
-.leuk-home-viewing-card__label {
-  position: absolute;
-  right: 14px;
-  bottom: 13px;
-  color: #69736e;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
-.leuk-home-viewing-card__copy {
-  padding: 22px 21px 24px;
-}
-
-.leuk-home-viewing-card__copy > span {
-  color: var(--home-rust);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.leuk-home-viewing-card__copy h3 {
-  margin: 12px 0 8px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-  font-weight: 600;
-}
-
-.leuk-home-viewing-card__copy p {
-  margin: 0;
-  color: var(--home-muted);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.leuk-home-viewing__note {
-  width: min(1240px, calc(100% - 80px));
-  margin: 30px auto 0;
-  color: #818983;
-  font-size: 10px;
-  line-height: 1.7;
-  text-align: right;
-}
-
-/* FAQs */
-
-.leuk-home-faq {
-  padding: 116px 0;
-  background: #f7f5f1;
-}
-
-.leuk-home-faq__inner {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(55px, 9vw, 125px);
-}
-
-.leuk-home-faq__intro h2 {
-  max-width: 440px;
-}
-
-.leuk-home-faq__intro > p:not(.leuk-home-eyebrow) {
-  max-width: 390px;
-  margin: 23px 0;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.leuk-home-faq__questions details {
-  border-bottom: 1px solid var(--home-border);
-}
-
-.leuk-home-faq__questions details:first-child {
-  border-top: 1px solid var(--home-border);
-}
-
-.leuk-home-faq__questions summary {
-  position: relative;
-  padding: 23px 36px 23px 0;
-  color: var(--home-green);
-  cursor: pointer;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 23px;
-  font-weight: 600;
-  list-style: none;
-}
-
-.leuk-home-faq__questions summary::-webkit-details-marker {
-  display: none;
-}
-
-.leuk-home-faq__questions summary::after {
-  content: "+";
-  position: absolute;
-  top: 22px;
-  right: 2px;
-  color: var(--home-rust);
-  font-family: "Manrope", Arial, sans-serif;
-  font-size: 19px;
-  font-weight: 400;
-}
-
-.leuk-home-faq__questions details[open] summary::after {
-  content: "−";
-}
-
-.leuk-home-faq__questions details p {
-  max-width: 620px;
-  margin: -3px 0 22px;
-  padding-right: 36px;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.85;
-}
-
-/* Property owner CTA */
-
-.leuk-home-owner {
-  padding: 0 0 110px;
-  background: #f7f5f1;
-}
-
-.leuk-home-owner__inner {
-  width: min(1240px, calc(100% - 80px));
-  min-height: 270px;
-  margin: 0 auto;
-  padding: 50px 58px;
   display: flex;
+  align-items: flex-end;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--slate-deep);
+  color: var(--cream);
+  isolation: isolate;
+
+  &--large {
+    grid-row: span 2;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  // A solid caption bar keeps the label readable on any photograph, with no scrim or gradient.
+  &__caption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    background: var(--slate-deep);
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  &:hover &__caption {
+    background: var(--rust);
+  }
+
+  &__number {
+    color: var(--rust-light);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    transition: color var(--duration) var(--ease);
+  }
+
+  &:hover &__number {
+    color: var(--on-rust);
+  }
+
+  &__details {
+    display: grid;
+    flex: 1;
+    gap: var(--space-1);
+
+    strong {
+      font-family: var(--font-display);
+      font-size: var(--display-sm);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    small {
+      color: var(--on-dark-muted);
+      font-size: var(--text-sm);
+    }
+  }
+
+  &:hover &__details small {
+    color: var(--on-rust);
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(var(--cream-rgb) / 0.55);
+    font-size: var(--text-lg);
+  }
+}
+
+// ---- 3. Recent listings (slate band, paper cards) ------------------------------------------
+.home-listings {
+  .section-heading > p,
+  .section-heading h2 {
+    color: var(--cream);
+  }
+}
+
+// ---- 4. About preview ------------------------------------------------------------------------
+.home-about {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
   align-items: center;
-  justify-content: space-between;
-  gap: 45px;
-  background: var(--home-rust);
-  color: #fff;
-}
+  padding-block: var(--section-y);
 
-.leuk-home-owner .leuk-home-eyebrow {
-  color: #e5d4c6;
-}
-
-.leuk-home-owner h2 {
-  max-width: 650px;
-  color: #fff;
-  font-size: clamp(38px, 4vw, 52px);
-}
-
-.leuk-home-owner__inner > div > p:last-child {
-  max-width: 580px;
-  margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.leuk-home-owner .leuk-home-button {
-  flex: 0 0 auto;
-}
-
-/* Header and homepage responsive layouts */
-
-@media (max-width: 1100px) {
-  .leuk-home-header__inner {
-    width: calc(100% - 56px);
-    gap: 22px;
-  }
-
-  .leuk-home-header__nav {
-    gap: 17px;
-  }
-
-  .leuk-home-header__nav a {
-    font-size: 10px;
-  }
-
-  .leuk-home-header__cta {
-    padding: 0 14px;
-    font-size: 9px;
-  }
-
-  .leuk-home-hero__inner,
-  .leuk-home-section,
-  .leuk-home-approach,
-  .leuk-home-viewing__note,
-  .leuk-home-owner__inner {
-    width: calc(100% - 56px);
-  }
-
-  .leuk-home-search-wrap {
-    width: calc(100% - 56px);
-  }
-
-  .leuk-home-search__form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .leuk-home-search__form label:nth-child(2) {
-    border-right: 0;
-  }
-
-  .leuk-home-search__form label:nth-child(3),
-  .leuk-home-search__form label:nth-child(4) {
-    border-top: 1px solid var(--home-border);
-  }
-
-  .leuk-home-search__submit {
-    min-height: 56px;
-    grid-column: 1 / -1;
-  }
-
-  .leuk-home-categories__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .leuk-home-category,
-  .leuk-home-category--large {
-    min-height: 350px;
-  }
-
-  .leuk-home-approach {
-    gap: 55px;
-  }
-
-  .leuk-home-viewing__inner {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-}
-
-@media (max-width: 900px) {
-  .leuk-home-header__inner {
-    min-height: 78px;
-  }
-
-  .leuk-home-header__nav,
-  .leuk-home-header__cta {
-    display: none;
-  }
-
-  .leuk-home-header__menu {
+  &__media {
     position: relative;
+    isolation: isolate;
+
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    // Offset rust frame behind the photograph.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: var(--space-6) calc(var(--space-6) * -1) calc(var(--space-6) * -1)
+        var(--space-6);
+      z-index: -1;
+      border: 1px solid var(--rust);
+    }
+  }
+
+  &__label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: var(--space-3) var(--space-5);
+    background: var(--slate);
+    color: var(--cream);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__copy {
+    h2 {
+      @include display;
+      margin-bottom: var(--space-6);
+    }
+
+    p:not(.eyebrow) {
+      max-width: 52ch;
+      margin: 0 0 var(--space-5);
+      color: var(--ink-muted);
+    }
+
+    .text-link {
+      margin-top: var(--space-4);
+    }
+  }
+
+  @include until("md") {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+
+    &__media::before {
+      inset: var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1)
+        var(--space-4);
+    }
+  }
+}
+
+// ---- 5. The Leuk approach ---------------------------------------------------------------------
+.home-approach {
+  border-block: 1px solid var(--line);
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  &__intro {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-8));
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-6);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0 0 var(--space-6);
+      color: var(--ink-muted);
+    }
+  }
+
+  &__points {
+    display: grid;
+    border-top: 1px solid var(--line);
+
+    article {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: var(--space-4);
+      padding-block: var(--space-8);
+      border-bottom: 1px solid var(--line);
+    }
+
+    span {
+      color: var(--rust);
+      font-family: var(--font-display);
+      font-size: var(--display-sm);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    h3 {
+      @include display(var(--text-xl));
+      margin-bottom: var(--space-2);
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+  }
+
+  @include until("md") {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    &__intro {
+      position: static;
+    }
+  }
+}
+
+// ---- 6. Buyer education (videos) ----------------------------------------------------------------
+.home-education {
+  &__inner {
+    @include container;
+  }
+
+  &__heading {
+    max-width: 62ch;
+    margin-bottom: var(--space-12);
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-5);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0;
+      color: var(--on-dark-muted);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+
+    @include until("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__footnote {
+    max-width: 70ch;
+    margin: var(--space-10) 0 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-on-dark);
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+// Video tile shared by the education cards and the FAQ feature.
+.video-card {
+  overflow: hidden;
+  border: 1px solid var(--line-on-dark);
+  background: var(--slate-raised);
+
+  &__media {
+    aspect-ratio: 16 / 9;
+    background: var(--slate-deep);
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-5);
+    text-align: center;
+
+    small {
+      color: var(--on-dark-muted);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+  }
+
+  &__play {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--rust-light);
+    border-radius: 50%;
+    color: var(--rust-light);
+    font-size: var(--text-sm);
+    padding-left: 3px; // optical centring of the triangle
+  }
+
+  &__copy {
+    padding: var(--space-6);
+
+    .eyebrow {
+      margin-bottom: var(--space-3);
+      font-size: 0.6875rem;
+    }
+
+    h3 {
+      @include display(var(--text-xl));
+      margin-bottom: var(--space-3);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: var(--text-sm);
+    }
+  }
+}
+
+// ---- 7. Process steps ---------------------------------------------------------------------------------
+.home-process {
+  @include container;
+  padding-block: var(--section-y);
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding-top: var(--space-6);
+      border-top: 2px solid var(--slate);
+    }
+
+    h3 {
+      @include display(var(--text-xl));
+      margin-bottom: var(--space-3);
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+    }
+
+    @include until("md") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include until("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__number {
+    display: block;
+    margin-bottom: var(--space-4);
+    color: var(--rust);
+    font-family: var(--font-display);
+    font-size: var(--display-md);
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+// ---- 8. Vetting checklists ------------------------------------------------------------------------------
+.home-vetting {
+  background: var(--cream-deep);
+
+  &__inner {
+    @include container;
+  }
+
+  &__intro {
+    max-width: 62ch;
+    margin-bottom: var(--space-12);
+
+    .eyebrow {
+      color: var(--rust-hover);
+    }
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-5);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+
+    @include until("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__disclaimer {
+    max-width: 78ch;
+    margin: var(--space-10) 0 0;
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+.vetting-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-10);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--slate);
+  background: var(--paper);
+
+  &--listing {
+    border-top-color: var(--rust);
+  }
+
+  h3 {
+    @include display(var(--display-sm));
+    margin-bottom: var(--space-4);
+  }
+
+  &__intro {
+    margin: 0 0 var(--space-6);
+    color: var(--ink-muted);
+  }
+
+  &__list {
+    display: grid;
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: var(--space-3);
+      padding-block: var(--space-4);
+      border-top: 1px solid var(--line);
+    }
+
+    h4 {
+      margin-bottom: var(--space-1);
+      font-size: var(--text-base);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+    }
+  }
+
+  &__number {
+    color: var(--rust);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  &__action {
+    margin-top: auto;
+  }
+
+  @include until("sm") {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+// ---- 9. Buyers abroad (rust feature band) ----------------------------------------------------------------
+.home-diaspora {
+  padding-block: 0;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  &__image {
+    min-height: 420px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__copy {
+    align-self: center;
+    max-width: 38rem;
+    padding: var(--section-y) var(--gutter);
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-6);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0 0 var(--space-5);
+      color: rgb(var(--white-rgb) / 0.92);
+    }
+
+    .eyebrow {
+      color: var(--on-rust);
+    }
+
+    .button {
+      margin-top: var(--space-4);
+    }
+  }
+
+  @include until("md") {
+    &__inner {
+      grid-template-columns: 1fr;
+    }
+
+    &__image {
+      min-height: 280px;
+    }
+
+    &__copy {
+      padding-block: var(--space-12);
+    }
+  }
+}
+
+// ---- 10. Property management -------------------------------------------------------------------------------
+.home-management {
+  &__inner {
+    @include container;
+  }
+
+  &__heading {
+    max-width: 62ch;
+    margin-bottom: var(--space-12);
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-5);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+
+    @include until("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--line);
+
+    p {
+      max-width: 56ch;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.management-card {
+  padding: var(--space-10);
+  background: var(--slate);
+  color: var(--cream);
+
+  &__tag {
+    @include eyebrow(var(--rust-light));
     display: block;
   }
 
-  .leuk-home-header__menu summary {
-    width: 44px;
-    height: 44px;
+  h3 {
+    @include display(var(--display-sm));
+    margin-bottom: var(--space-4);
+  }
+
+  p {
+    margin: 0 0 var(--space-6);
+    color: var(--on-dark-muted);
+  }
+
+  &__chips {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 1px solid rgba(32, 42, 41, 0.3);
-    cursor: pointer;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
     list-style: none;
+
+    li {
+      padding: var(--space-1) var(--space-4);
+      border: 1px solid var(--line-on-dark);
+      color: var(--cream);
+      font-size: var(--text-sm);
+    }
   }
 
-  .leuk-home-header__menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .leuk-home-header__menu summary span {
-    width: 17px;
-    height: 1px;
-    background: var(--home-green, #202a29);
-  }
-
-  .leuk-home-header__menu nav {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    z-index: 60;
-    width: min(310px, calc(100vw - 40px));
-    display: none;
-    padding: 10px 20px;
-    border: 1px solid #ded8ce;
-    background: #f3efe8;
-    box-shadow: 0 14px 35px rgba(32, 42, 41, 0.14);
-  }
-
-  .leuk-home-header__menu[open] nav {
-    display: grid;
-  }
-
-  .leuk-home-header__menu nav a {
-    padding: 14px 0;
-    border-bottom: 1px solid #ded8ce;
-    color: #202a29;
-    font-size: 12px;
-    text-decoration: none;
-  }
-
-  .leuk-home-header__menu nav a:last-child {
-    border-bottom: 0;
-  }
-
-  .leuk-home-hero {
-    padding-top: 55px;
-    padding-bottom: 105px;
-  }
-
-  .leuk-home-hero__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-  }
-
-  .leuk-home-hero__copy h1 {
-    font-size: clamp(54px, 7vw, 68px);
-  }
-
-  .leuk-home-hero__image-frame {
-    height: 490px;
-  }
-
-  .leuk-home-search__intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .leuk-home-listings .leuk-property-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .leuk-home-approach {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .leuk-home-process__steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .leuk-home-process__steps li {
-    min-height: 205px;
-    border-bottom: 1px solid #cfc5b7;
-  }
-
-  .leuk-home-process__steps li:nth-child(2) {
-    border-right: 0;
-  }
-
-  .leuk-home-process__steps li:nth-child(3),
-  .leuk-home-process__steps li:nth-child(4) {
-    border-bottom: 0;
-  }
-
-  .leuk-home-process__steps li:nth-child(3) {
-    padding-left: 0;
-  }
-
-  .leuk-home-diaspora {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .leuk-home-diaspora__image,
-  .leuk-home-diaspora__image img {
-    min-height: 500px;
-  }
-
-  .leuk-home-diaspora__copy {
-    padding: 55px 35px;
-  }
-
-  .leuk-home-faq__inner {
-    grid-template-columns: 1fr;
-    gap: 42px;
+  @include until("sm") {
+    padding: var(--space-6) var(--space-5);
   }
 }
 
-@media (max-width: 640px) {
-  .leuk-home-header__inner {
-    width: calc(100% - 36px);
-    min-height: 72px;
+// ---- 11. Remote viewing -------------------------------------------------------------------------------------
+.home-viewing {
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-16);
+    align-items: center;
   }
 
-  .leuk-home-header__brand strong {
-    font-size: 27px;
+  &__intro {
+    h2 {
+      @include display;
+      margin-bottom: var(--space-5);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0 0 var(--space-6);
+      color: var(--on-dark-muted);
+    }
   }
 
-  .leuk-home-hero {
-    padding: 38px 0 88px;
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 
-  .leuk-home-hero__inner,
-  .leuk-home-section,
-  .leuk-home-approach,
-  .leuk-home-viewing__note,
-  .leuk-home-owner__inner {
-    width: calc(100% - 36px);
+  &__note {
+    @include container;
+    margin-top: var(--space-10);
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
   }
 
-  .leuk-home-hero__inner {
-    grid-template-columns: 1fr;
-    gap: 38px;
+  @include until("md") {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
   }
 
-  .leuk-home-hero__copy {
-    padding-top: 5px;
+  @include until("sm") {
+    &__options {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.viewing-card {
+  border: 1px solid var(--line-on-dark);
+  background: var(--slate-raised);
+
+  &__visual {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-2);
+    aspect-ratio: 4 / 3;
+    background: var(--slate-deep);
   }
 
-  .leuk-home-hero__copy h1 {
-    max-width: 480px;
-    font-size: clamp(52px, 13vw, 68px);
+  &__symbol {
+    color: var(--rust-light);
+    font-family: var(--font-display);
+    font-size: var(--display-md);
+    font-weight: 600;
+    line-height: 1;
   }
 
-  .leuk-home-hero__description {
-    font-size: 13px;
+  &__label {
+    color: var(--on-dark-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
   }
 
-  .leuk-home-hero__actions {
-    align-items: flex-start;
-    gap: 20px;
+  &__copy {
+    padding: var(--space-6);
+
+    > span {
+      @include eyebrow(var(--rust-light));
+      display: block;
+      margin-bottom: var(--space-3);
+      font-size: 0.6875rem;
+    }
+
+    h3 {
+      @include display(var(--text-xl));
+      margin-bottom: var(--space-2);
+    }
+
+    p {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: var(--text-sm);
+    }
+  }
+}
+
+// ---- 12. FAQ with video --------------------------------------------------------------------------------------
+.home-faq {
+  @include container;
+  padding-block: var(--section-y);
+
+  &__heading {
+    max-width: 62ch;
+    margin-bottom: var(--space-12);
+
+    h2 {
+      @include display;
+      margin-bottom: var(--space-5);
+    }
+
+    p:not(.eyebrow) {
+      margin: 0;
+      color: var(--ink-muted);
+    }
   }
 
-  .leuk-home-hero__note {
-    margin-top: 37px;
+  &__content {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+
+    @include until("md") {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .leuk-home-hero__image-frame {
-    height: 390px;
-    padding: 0 0 10px 10px;
+  &__feature {
+    background: var(--slate);
+    color: var(--cream);
   }
 
-  .leuk-home-hero__image-caption {
-    font-size: 8px;
+  &__questions {
+    border-top: 1px solid var(--line);
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+      position: relative;
+      padding: var(--space-5) var(--space-10) var(--space-5) 0;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        position: absolute;
+        top: 50%;
+        right: var(--space-2);
+        color: var(--rust);
+        font-size: var(--text-xl);
+        font-weight: 400;
+        transform: translateY(-50%);
+        transition: transform var(--duration) var(--ease);
+      }
+    }
+
+    details[open] summary::after {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    details p {
+      margin: 0 0 var(--space-5);
+      color: var(--ink-muted);
+    }
   }
 
-  .leuk-home-search-wrap {
-    width: calc(100% - 36px);
-    margin-top: -35px;
-  }
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--line);
 
-  .leuk-home-search {
-    padding: 24px 20px 20px;
+    p {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--ink-muted);
+    }
   }
+}
 
-  .leuk-home-search__intro h2 {
-    font-size: 25px;
-  }
+// ---- 13. Owner call to action --------------------------------------------------------------------------------
+.home-owner {
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
 
-  .leuk-home-search__form {
-    grid-template-columns: 1fr;
-  }
+    h2 {
+      @include display;
+      max-width: 20ch;
+      margin-bottom: var(--space-4);
+    }
 
-  .leuk-home-search__form label,
-  .leuk-home-search__form label:nth-child(2) {
-    min-height: 72px;
-    border-right: 0;
-    border-bottom: 1px solid var(--home-border);
-    border-top: 0;
-  }
+    p:not(.eyebrow) {
+      max-width: 52ch;
+      margin: 0;
+      color: rgb(var(--white-rgb) / 0.92);
+    }
 
-  .leuk-home-search__submit {
-    min-height: 54px;
-    grid-column: auto;
-    margin: 10px 0 0;
-  }
+    .eyebrow {
+      color: var(--on-rust);
+    }
 
-  .leuk-home-categories {
-    padding-top: 80px;
-    padding-bottom: 78px;
-  }
-
-  .leuk-home-section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 26px;
-  }
-
-  .leuk-home-section-heading h2,
-  .leuk-home-approach h2,
-  .leuk-home-diaspora h2,
-  .leuk-home-viewing h2,
-  .leuk-home-faq h2 {
-    font-size: 44px;
-  }
-
-  .leuk-home-section-heading > p {
-    max-width: 420px;
-  }
-
-  .leuk-home-categories__grid {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .leuk-home-category,
-  .leuk-home-category--large {
-    min-height: 310px;
-  }
-
-  .leuk-home-listings {
-    padding: 78px 0;
-  }
-
-  .leuk-home-listings .leuk-home-section-heading {
-    gap: 20px;
-  }
-
-  .leuk-home-listings .leuk-property-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .leuk-home-approach {
-    padding-top: 82px;
-    padding-bottom: 82px;
-  }
-
-  .leuk-home-approach__points article {
-    grid-template-columns: 32px 1fr;
-    gap: 12px;
-    padding: 21px 0;
-  }
-
-  .leuk-home-approach__points h3 {
-    font-size: 23px;
-  }
-
-  .leuk-home-process {
-    padding: 80px 0;
-  }
-
-  .leuk-home-process__steps {
-    grid-template-columns: 1fr;
-  }
-
-  .leuk-home-process__steps li,
-  .leuk-home-process__steps li:not(:first-child),
-  .leuk-home-process__steps li:nth-child(3) {
-    min-height: 0;
-    padding: 22px 0;
-    border-right: 0;
-    border-bottom: 1px solid #cfc5b7;
-  }
-
-  .leuk-home-process__steps li:last-child {
-    border-bottom: 0;
-  }
-
-  .leuk-home-process__steps h3 {
-    max-width: 280px;
-    margin: 18px 0 8px;
-    font-size: 25px;
-  }
-
-  .leuk-home-process__steps p {
-    max-width: 340px;
-  }
-
-  .leuk-home-diaspora {
-    grid-template-columns: 1fr;
-  }
-
-  .leuk-home-diaspora__image,
-  .leuk-home-diaspora__image img {
-    min-height: 310px;
-    height: 310px;
-  }
-
-  .leuk-home-diaspora__copy {
-    padding: 55px 24px 62px;
-  }
-
-  .leuk-home-viewing {
-    padding: 82px 0;
-  }
-
-  .leuk-home-viewing__inner {
-    gap: 34px;
-  }
-
-  .leuk-home-viewing__options {
-    grid-template-columns: 1fr;
-  }
-
-  .leuk-home-viewing-card__visual {
-    min-height: 185px;
-  }
-
-  .leuk-home-viewing__note {
-    margin-top: 22px;
-    text-align: left;
-  }
-
-  .leuk-home-faq {
-    padding: 82px 0;
-  }
-
-  .leuk-home-faq__inner {
-    gap: 32px;
-  }
-
-  .leuk-home-faq__questions summary {
-    font-size: 21px;
-  }
-
-  .leuk-home-owner {
-    padding-bottom: 70px;
-  }
-
-  .leuk-home-owner__inner {
-    min-height: 0;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 28px;
-    padding: 36px 25px;
-  }
-
-  .leuk-home-owner h2 {
-    font-size: 42px;
+    @include until("md") {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-8);
+    }
   }
 }

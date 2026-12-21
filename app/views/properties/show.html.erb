@@ -40,7 +40,7 @@
         <%= simple_format(@property.description) %>
       <% end %>
       <div class="public-property-detail__agent">
-        <p class="public-section-eyebrow">Listing agent</p>
+        <p class="eyebrow">Listing agent</p>
         <p><strong><%= @property.agent.name %></strong></p>
         <% if @property.agent.phone.present? %>
           <p>For current availability and viewing arrangements, contact the agent directly.</p>
@@ -53,8 +53,8 @@
 
       <% if agent_phone_digits(@property) %>
         <div class="public-property-detail__actions">
-          <%= link_to "WhatsApp", property_whatsapp_url(@property), target: "_blank", rel: "noopener" %>
-          <%= link_to "Call", agent_tel_url(@property) %>
+          <%= link_to "WhatsApp", property_whatsapp_url(@property), class: "button button--outline button--small", target: "_blank", rel: "noopener" %>
+          <%= link_to "Call", agent_tel_url(@property), class: "button button--outline button--small" %>
         </div>
       <% end %>
 
@@ -92,19 +92,19 @@
 
     <p>Your details go to the agent handling this listing and to the Leuk Properties owner.</p>
 
-    <%= form.submit "Send enquiry" %>
+    <%= form.submit "Send enquiry", class: "button button--signal button--block" %>
       <% end %>
     </aside>
   </div>
 
   <% if @similar_properties.any? %>
     <section class="leuk-similar-properties" aria-labelledby="similar-properties-heading">
-      <div class="leuk-section-heading">
+      <div class="section-heading">
         <div>
-          <p>More to consider</p>
+          <p class="eyebrow">More to consider</p>
           <h2 id="similar-properties-heading">Similar <%= @property.kind.humanize.downcase.pluralize %></h2>
         </div>
-        <%= link_to "View all properties", properties_path(kind: @property.kind, purpose: @property.purpose) %>
+        <%= link_to "View all properties", properties_path(kind: @property.kind, purpose: @property.purpose), class: "text-link" %>
       </div>
       <%= render "properties/public_grid", properties: @similar_properties %>
     </section>

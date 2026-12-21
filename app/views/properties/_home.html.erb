@@ -1,0 +1,532 @@
+<%# Homepage. Sections run top to bottom in the same order as app/assets/stylesheets/public/_homepage.scss. %>
+
+<%# 1. Hero %>
+<section class="home-hero" aria-labelledby="home-hero-heading">
+  <%= image_tag "home-hero.jpg", alt: "", role: "presentation", class: "home-hero__image", fetchpriority: "high" %>
+
+  <div class="home-hero__content">
+    <p class="eyebrow eyebrow--light">Premium real estate in Kenya</p>
+    <h1 id="home-hero-heading">Find a home that fits how you live.</h1>
+    <p class="home-hero__lead">
+      Houses, apartments and land across Nairobi, listed clearly, with the agent a call or WhatsApp message away.
+    </p>
+    <div class="home-hero__actions">
+      <%= link_to "Browse properties", properties_path, class: "button button--signal" %>
+      <%= link_to "List your property", new_listing_request_path, class: "text-link text-link--light" %>
+    </div>
+  </div>
+</section>
+
+<%# 2. Search %>
+<section class="search-panel" aria-labelledby="home-search-heading">
+  <div class="search-panel__intro">
+    <p class="eyebrow">Start your search</p>
+    <h2 id="home-search-heading">What are you looking for?</h2>
+  </div>
+
+  <%= form_with url: properties_path, method: :get, local: true, class: "search-form" do |form| %>
+    <label>
+      <span>I'm looking to</span>
+      <%= form.select :purpose,
+        [["Buy", "sale"], ["Rent", "rent"]],
+        selected: params[:purpose].presence || "sale" %>
+    </label>
+
+    <label>
+      <span>Property type</span>
+      <%= form.select :kind,
+        [["Any type", ""], ["House", "house"], ["Apartment", "apartment"], ["Land", "land"]],
+        selected: params[:kind] %>
+    </label>
+
+    <label>
+      <span>Preferred location</span>
+      <%= form.search_field :location,
+        value: params[:location],
+        placeholder: "Area or neighbourhood" %>
+    </label>
+
+    <label>
+      <span>Maximum budget</span>
+      <%= form.select :max_price,
+        [["Any budget", ""], ["Up to KES 10M", "10000000"], ["Up to KES 25M", "25000000"], ["Up to KES 50M", "50000000"], ["Up to KES 100M", "100000000"]],
+        selected: params[:max_price] %>
+    </label>
+
+    <%= form.submit "Search", class: "button button--signal" %>
+  <% end %>
+</section>
+
+<%# 3. Browse by type %>
+<section class="home-categories" aria-labelledby="home-categories-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Explore the possibilities</p>
+      <h2 id="home-categories-heading">A place for every kind of next chapter.</h2>
+    </div>
+    <p>Start with the type of property that fits your plans.</p>
+  </div>
+
+  <div class="home-categories__grid">
+    <%= link_to properties_path(purpose: "sale", kind: "house"), class: "home-category home-category--large" do %>
+      <%= image_tag "ridgecrest-villa.jpg", alt: "", role: "presentation", loading: "lazy" %>
+      <span class="home-category__caption">
+        <span class="home-category__number">01</span>
+        <span class="home-category__details">
+          <strong>Homes</strong>
+          <small>Houses for sale</small>
+        </span>
+        <span class="home-category__arrow" aria-hidden="true">↗</span>
+      </span>
+    <% end %>
+
+    <%= link_to properties_path(purpose: "sale", kind: "apartment"), class: "home-category" do %>
+      <%= image_tag "lavington-court.jpg", alt: "", role: "presentation", loading: "lazy" %>
+      <span class="home-category__caption">
+        <span class="home-category__number">02</span>
+        <span class="home-category__details">
+          <strong>Apartments</strong>
+          <small>Apartments for sale</small>
+        </span>
+        <span class="home-category__arrow" aria-hidden="true">↗</span>
+      </span>
+    <% end %>
+
+    <%= link_to properties_path(purpose: "sale", kind: "land"), class: "home-category" do %>
+      <%= image_tag "property-portfolio.jpg", alt: "", role: "presentation", loading: "lazy" %>
+      <span class="home-category__caption">
+        <span class="home-category__number">03</span>
+        <span class="home-category__details">
+          <strong>Land</strong>
+          <small>Land for sale</small>
+        </span>
+        <span class="home-category__arrow" aria-hidden="true">↗</span>
+      </span>
+    <% end %>
+  </div>
+
+  <p class="home-categories__note">Category images are illustrative and may not represent a currently available listing.</p>
+</section>
+
+<%# 4. Published properties %>
+<section class="band band--slate home-listings" aria-labelledby="home-listings-heading">
+  <div class="band__inner">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow--light">On the market</p>
+        <h2 id="home-listings-heading">Recently updated properties.</h2>
+      </div>
+      <%= link_to "View all properties", properties_path, class: "text-link text-link--light" %>
+    </div>
+
+    <%= render "properties/public_grid", properties: @featured_properties %>
+  </div>
+</section>
+
+<%# 5. About preview %>
+<section class="home-about" aria-labelledby="home-about-heading">
+  <div class="home-about__media">
+    <%= image_tag "office.jpg", alt: "A contemporary workspace", loading: "lazy" %>
+    <span class="home-about__label">Leuk Properties / Our approach</span>
+  </div>
+
+  <div class="home-about__copy">
+    <p class="eyebrow">About Leuk Properties</p>
+    <h2 id="home-about-heading">Useful options. Straightforward communication.</h2>
+    <p>
+      Leuk Properties helps buyers and property owners navigate the Nairobi property market
+      with a practical, requirement-led approach. We begin by understanding what matters to you,
+      then discuss suitable options and the next steps clearly.
+    </p>
+    <p>
+      Your property journey should feel organised and informed. We keep communication clear,
+      the options relevant and the decisions ahead easy to understand.
+    </p>
+    <%= link_to "Read about our approach", about_path, class: "text-link" %>
+  </div>
+</section>
+
+<%# 6. The Leuk approach %>
+<section class="band band--paper home-approach" aria-labelledby="home-approach-heading">
+  <div class="home-approach__inner">
+    <div class="home-approach__intro">
+      <p class="eyebrow">The Leuk approach</p>
+      <h2 id="home-approach-heading">Property decisions deserve clarity, not pressure.</h2>
+      <p>
+        Every search starts with what matters to you. We focus on relevant options, practical
+        information and clear communication, so you can decide how to move forward.
+      </p>
+      <%= link_to "Get in touch", contact_path, class: "text-link" %>
+    </div>
+
+    <div class="home-approach__points">
+      <% [
+        ["01", "Understand your priorities", "We start with your preferred location, budget, property type and timing."],
+        ["02", "Explore relevant options", "You see properties that match your requirements, not a long and unfocused shortlist."],
+        ["03", "Get straightforward information", "Ask about the listing, viewing arrangements and the details that matter to you."],
+        ["04", "Decide on your next step", "Take the time to compare options and talk through how you would like to proceed."]
+      ].each do |number, title, text| %>
+        <article>
+          <span><%= number %></span>
+          <div>
+            <h3><%= title %></h3>
+            <p><%= text %></p>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# 7. Buyer education %>
+<section class="band band--deep home-education" aria-labelledby="home-education-heading">
+  <div class="home-education__inner">
+    <div class="home-education__heading">
+      <p class="eyebrow eyebrow--light">Buyer education</p>
+      <h2 id="home-education-heading">Learn the process before you commit.</h2>
+      <p>
+        Property ownership involves decisions beyond choosing a home or a location. These guides
+        cover the questions buyers should ask, the documents they should review and the steps
+        involved in buying property in Kenya.
+      </p>
+    </div>
+
+    <div class="home-education__grid">
+      <% [
+        ["title-deeds", "01", "Property documentation", "Understanding title deeds",
+          "What a title deed is, what it contains, and what buyers should understand before proceeding."],
+        ["property-verification", "02", "Property verification", "Verifying a property before purchase",
+          "Why ownership searches, documentation reviews and independent professional due diligence matter."],
+        ["buying-property", "03", "Buying in Kenya", "Understanding the buying process",
+          "The key questions and considerations involved in moving from a property search towards ownership."]
+      ].each do |file, number, topic, title, text| %>
+        <article class="video-card">
+          <div class="video-card__media">
+            <% if File.file?(Rails.root.join("public/videos/#{file}.mp4")) %>
+              <%= video_tag "/videos/#{file}.mp4", controls: true, preload: "metadata", playsinline: true %>
+            <% else %>
+              <div class="video-card__placeholder">
+                <span class="video-card__play" aria-hidden="true">▶</span>
+                <small>Guide <%= number %></small>
+                <strong>Video coming soon</strong>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="video-card__copy">
+            <p class="eyebrow eyebrow--light"><%= number %> / <%= topic %></p>
+            <h3><%= title %></h3>
+            <p><%= text %></p>
+          </div>
+        </article>
+      <% end %>
+    </div>
+
+    <p class="home-education__footnote">
+      These guides provide general educational information, not legal advice. Buyers should obtain
+      independent professional advice before committing to a property transaction.
+    </p>
+  </div>
+</section>
+
+<%# 8. Process %>
+<section class="home-process" aria-labelledby="home-process-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">A straightforward process</p>
+      <h2 id="home-process-heading">From first conversation to viewing.</h2>
+    </div>
+    <p>A few clear steps to help you move forward with confidence.</p>
+  </div>
+
+  <ol class="home-process__steps">
+    <% [
+      ["01", "Tell us what you need", "Share your budget, preferred areas, property type and timeline."],
+      ["02", "Review suitable options", "Explore available listings and ask for the information you need."],
+      ["03", "Arrange a viewing", "Plan an in-person visit or ask about remote viewing where available."],
+      ["04", "Consider your next step", "Compare your options and discuss how you would like to proceed."]
+    ].each do |number, title, text| %>
+      <li>
+        <span class="home-process__number"><%= number %></span>
+        <h3><%= title %></h3>
+        <p><%= text %></p>
+      </li>
+    <% end %>
+  </ol>
+</section>
+
+<%# 9. Vetting checklists %>
+<section class="band home-vetting" aria-labelledby="home-vetting-heading">
+  <div class="home-vetting__inner">
+    <div class="home-vetting__intro">
+      <p class="eyebrow">Confidence through information</p>
+      <h2 id="home-vetting-heading">Good property decisions begin with good information.</h2>
+      <p>
+        Whether you are listing a property or considering a development that is still under
+        construction, understanding the information behind it is part of the journey.
+      </p>
+    </div>
+
+    <div class="home-vetting__grid">
+      <article class="vetting-card vetting-card--listing">
+        <p class="eyebrow">For property owners</p>
+        <h3>Preparing a property for listing.</h3>
+        <p class="vetting-card__intro">
+          Before a property is presented to prospective buyers or tenants, its details and
+          supporting information need to be understood.
+        </p>
+
+        <ol class="vetting-card__list">
+          <% [
+            ["01", "Owner identity and authority", "Establish who is submitting the property and their authority to request that it be marketed."],
+            ["02", "Property and ownership records", "Gather relevant ownership, tenure and supporting property documentation for review."],
+            ["03", "Property details and condition", "Establish the property's location, specifications, condition, price and current availability."],
+            ["04", "Listing readiness", "Identify missing information and clarify the details needed for an accurate property listing."]
+          ].each do |number, title, text| %>
+            <li>
+              <span class="vetting-card__number"><%= number %></span>
+              <div>
+                <h4><%= title %></h4>
+                <p><%= text %></p>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+
+        <div class="vetting-card__action">
+          <%= link_to "Submit a property", new_listing_request_path, class: "button button--outline" %>
+        </div>
+      </article>
+
+      <article class="vetting-card">
+        <p class="eyebrow">For developers and buyers</p>
+        <h3>Looking at a property still under development?</h3>
+        <p class="vetting-card__intro">
+          Some homes and apartments are marketed before construction is complete. Knowing what
+          information to request helps buyers ask better questions.
+        </p>
+
+        <ol class="vetting-card__list">
+          <% [
+            ["01", "Developer background", "Understand the developer's identity, previous projects and relevant development experience."],
+            ["02", "Land and project documentation", "Request information supporting the developer's rights to the site and the project's ownership arrangements."],
+            ["03", "Approvals and construction progress", "Understand the applicable approvals, project plans, construction stage and reported progress."],
+            ["04", "Specifications and delivery expectations", "Clarify unit specifications, agreed pricing, payment arrangements, anticipated milestones and handover expectations."]
+          ].each do |number, title, text| %>
+            <li>
+              <span class="vetting-card__number"><%= number %></span>
+              <div>
+                <h4><%= title %></h4>
+                <p><%= text %></p>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+
+        <div class="vetting-card__action">
+          <%= link_to "Discuss a development", contact_path, class: "button button--outline" %>
+        </div>
+      </article>
+    </div>
+
+    <p class="home-vetting__disclaimer">
+      The information above is a general guide, not a confirmation that a particular property or
+      development has been independently verified. Requirements vary by property and transaction.
+      Buyers should obtain independent legal and professional advice before committing.
+    </p>
+  </div>
+</section>
+
+<%# 10. Buyers abroad %>
+<section class="band band--rust home-diaspora" aria-labelledby="home-diaspora-heading">
+  <div class="home-diaspora__inner">
+    <div class="home-diaspora__image">
+      <%= image_tag "office.jpg", alt: "A contemporary workspace", loading: "lazy" %>
+    </div>
+
+    <div class="home-diaspora__copy">
+      <p class="eyebrow">For buyers abroad</p>
+      <h2 id="home-diaspora-heading">Your property search in Kenya can start wherever you are.</h2>
+      <p>
+        You can discuss your requirements, review available property information and ask about
+        remote viewings where genuine viewing media or arrangements are available.
+      </p>
+      <p>
+        For legal, financial and independent due-diligence matters, arrange advice from the
+        appropriate qualified professionals.
+      </p>
+      <%= link_to "Discuss a property search", contact_path, class: "button button--light" %>
+    </div>
+  </div>
+</section>
+
+<%# 11. Property management %>
+<section class="band band--paper home-management" aria-labelledby="home-management-heading">
+  <div class="home-management__inner">
+    <div class="home-management__heading">
+      <p class="eyebrow">Beyond buying a property</p>
+      <h2 id="home-management-heading">Your property journey doesn't end when you get the keys.</h2>
+      <p>
+        Whether you are investing from abroad or simply not ready to occupy your property,
+        Leuk Properties can help you explore options for letting and managing your investment.
+      </p>
+    </div>
+
+    <div class="home-management__options">
+      <% [
+        ["01 / Long-term letting", "Make your property available for long-term rental.",
+          "Explore letting your property to tenants seeking a place to call home. Discuss rental arrangements and the management support available for your property.",
+          ["Residential letting", "Tenant-related support", "Ongoing management"]],
+        ["02 / Short-term stays", "Explore short-stay rental opportunities.",
+          "Your property could also serve guests looking for temporary accommodation. Discuss short-term rental options, including Airbnb, where suitable for your property and circumstances.",
+          ["Short-stay rentals", "Airbnb opportunities", "Guest accommodation"]]
+      ].each do |tag, title, text, chips| %>
+        <article class="management-card">
+          <span class="management-card__tag"><%= tag %></span>
+          <h3><%= title %></h3>
+          <p><%= text %></p>
+          <ul class="management-card__chips">
+            <% chips.each do |chip| %><li><%= chip %></li><% end %>
+          </ul>
+        </article>
+      <% end %>
+    </div>
+
+    <div class="home-management__closing">
+      <p>
+        Not sure which arrangement suits your property? Talk to Leuk Properties about your plans,
+        the management support available and the associated costs.
+      </p>
+      <%= link_to "Discuss property management", contact_path, class: "button button--outline" %>
+    </div>
+  </div>
+</section>
+
+<%# 12. Remote viewing %>
+<section class="band band--slate home-viewing" aria-labelledby="home-viewing-heading">
+  <div class="home-viewing__inner">
+    <div class="home-viewing__intro">
+      <p class="eyebrow eyebrow--light">See more before you visit</p>
+      <h2 id="home-viewing-heading">A closer look, even from a distance.</h2>
+      <p>
+        Some properties may have additional viewing media. Where it is available, it can help you
+        get a better sense of the spaces before arranging a visit.
+      </p>
+      <%= link_to "Ask about remote viewings", contact_path, class: "text-link text-link--light" %>
+    </div>
+
+    <div class="home-viewing__options">
+      <article class="viewing-card">
+        <div class="viewing-card__visual" aria-hidden="true">
+          <span class="viewing-card__symbol">▶</span>
+          <span class="viewing-card__label">VIDEO</span>
+        </div>
+        <div class="viewing-card__copy">
+          <span>01 / Walkthrough</span>
+          <h3>Video walkthroughs</h3>
+          <p>Watch a recorded walkthrough when a property has genuine video available.</p>
+        </div>
+      </article>
+
+      <article class="viewing-card">
+        <div class="viewing-card__visual" aria-hidden="true">
+          <span class="viewing-card__symbol">360°</span>
+          <span class="viewing-card__label">INTERACTIVE</span>
+        </div>
+        <div class="viewing-card__copy">
+          <span>02 / Immersive view</span>
+          <h3>360° property tours</h3>
+          <p>Explore a space interactively when a genuine 360° tour has been provided.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p class="home-viewing__note">Video and 360° viewing are available only on listings that have the relevant media.</p>
+</section>
+
+<%# 13. FAQ with video %>
+<section class="home-faq" aria-labelledby="home-faq-heading">
+  <div class="home-faq__heading">
+    <p class="eyebrow">Questions worth understanding</p>
+    <h2 id="home-faq-heading">A little more clarity before you decide.</h2>
+    <p>
+      Buying, renting or managing property can raise important questions. Watch our video guide
+      and find answers to some common ones.
+    </p>
+  </div>
+
+  <div class="home-faq__content">
+    <article class="video-card home-faq__feature">
+      <div class="video-card__media">
+        <% if File.file?(Rails.root.join("public/videos/property-faq.mp4")) %>
+          <%= video_tag "/videos/property-faq.mp4", controls: true, preload: "metadata", playsinline: true %>
+        <% else %>
+          <div class="video-card__placeholder">
+            <span class="video-card__play" aria-hidden="true">▶</span>
+            <small>Leuk Properties / Video guide</small>
+            <strong>Helpful answers, explained.</strong>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="video-card__copy">
+        <p class="eyebrow eyebrow--light">Featured video / Buyer guidance</p>
+        <h3>Things to know before your property journey.</h3>
+        <p>
+          Get familiar with some of the important questions that arise when exploring property
+          opportunities in Kenya.
+        </p>
+      </div>
+    </article>
+
+    <div class="home-faq__questions">
+      <details>
+        <summary>How do I start a property search?</summary>
+        <p>
+          Use the search panel to choose your listing type, property type, location and budget.
+          On the properties page, you can also narrow the results by bedrooms.
+        </p>
+      </details>
+      <details>
+        <summary>Can I arrange a viewing?</summary>
+        <p>Send an enquiry about the property you are interested in so that viewing arrangements can be discussed.</p>
+      </details>
+      <details>
+        <summary>Can I view a property remotely?</summary>
+        <p>
+          Some listings may have video walkthroughs or 360-degree viewing media. Ask about the
+          specific property to find out what is available.
+        </p>
+      </details>
+      <details>
+        <summary>Can I submit a property for sale or rent?</summary>
+        <p>Yes. Use the listing request form to share the property details and your requirements for the team to review.</p>
+      </details>
+      <details>
+        <summary>Can Leuk Properties help manage my property?</summary>
+        <p>
+          You can contact the team to discuss long-term letting, short-term rental opportunities
+          and property-management arrangements.
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <div class="home-faq__footer">
+    <p>Have a question that isn't covered here? Our team can help you understand the next steps.</p>
+    <%= link_to "Ask us a question", contact_path, class: "button button--outline" %>
+  </div>
+</section>
+
+<%# 14. Owner call to action %>
+<section class="band band--rust home-owner" aria-labelledby="home-owner-heading">
+  <div class="home-owner__inner">
+    <div>
+      <p class="eyebrow">For property owners</p>
+      <h2 id="home-owner-heading">Thinking of selling or letting your property?</h2>
+      <p>Tell us a little about your property and what you have in mind. Start with a listing request.</p>
+    </div>
+    <%= link_to "Submit a property", new_listing_request_path, class: "button button--light" %>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+@use "sass:map";
+
+$breakpoints: (
+  "sm": 640px,
+  "md": 900px,
+  "lg": 1100px,
+);
+
+// Styles that apply at or below a breakpoint.
+@mixin until($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Styles that apply above a breakpoint.
+@mixin over($name) {
+  @media (min-width: #{map.get($breakpoints, $name) + 1px}) {
+    @content;
+  }
+}
+
+// Centred content column that respects the page gutter.
+@mixin container($max: var(--container)) {
+  width: min($max, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+// Small uppercase label that sits above a heading.
+@mixin eyebrow($color: var(--rust)) {
+  margin: 0 0 var(--space-4);
+  color: $color;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+// Display headline in the serif face.
+@mixin display($size: var(--display-md)) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: $size;
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+// Keyboard focus that stays visible on light and dark grounds.
+@mixin focus-ring($color: var(--focus-on-light)) {
+  outline: 2px solid $color;
+  outline-offset: 3px;
+}
+
+// Vertical rhythm for full-width sections.
+@mixin section-padding {
+  padding-block: var(--section-y);
+}
+
+// Hover lift used on cards and tiles.
+@mixin lift {
+  transition: transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+// Text input, select and textarea on a light ground.
+@mixin field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  &::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--ink-muted);
+  }
+
+  &:focus {
+    border-color: var(--slate);
+    box-shadow: 0 0 0 3px var(--rust-wash);
+    outline: none;
+  }
+}
+
+// Small caps label that sits above a form control.
+@mixin field-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
