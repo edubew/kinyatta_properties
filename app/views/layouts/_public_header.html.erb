@@ -1,0 +1,42 @@
+<%# overlay: true floats the header over the homepage hero instead of sitting above the page. %>
+<% overlay = local_assigns.fetch(:overlay, false) %>
+<% nav_items = [
+  ["Home", root_path],
+  ["Properties", properties_path],
+  ["About", about_path],
+  ["FAQs", faqs_path],
+  ["Contact", contact_path]
+] %>
+
+<header class="public-site-header<%= " public-site-header--overlay" if overlay %>">
+  <div class="public-site-header__inner">
+    <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Leuk Properties home" } do %>
+      <strong>LEUK</strong>
+      <small>PROPERTIES</small>
+    <% end %>
+
+    <nav class="public-site-header__nav" aria-label="Main navigation">
+      <% nav_items.each do |label, path| %>
+        <%= link_to label, path,
+          class: ("is-active" if current_page?(path)),
+          aria: { current: (current_page?(path) ? "page" : nil) } %>
+      <% end %>
+    </nav>
+
+    <div class="public-site-header__actions">
+      <%= link_to "Enquire", contact_path, class: "public-site-header__enquire" %>
+      <%= link_to "List your property", new_listing_request_path, class: "button button--small" %>
+    </div>
+
+    <%# A <details> element, so the mobile menu works without JavaScript. %>
+    <details class="public-site-header__menu">
+      <summary aria-label="Toggle navigation"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <% nav_items.each do |label, path| %>
+          <%= link_to label, path %>
+        <% end %>
+        <%= link_to "List your property", new_listing_request_path %>
+      </nav>
+    </details>
+  </div>
+</header>

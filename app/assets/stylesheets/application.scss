@@ -1,17 +1,17 @@
-/* Main stylesheet entry point */
+/* Main stylesheet entry point.
+   Raw colours, sizes and shadows live in _tokens.scss only. */
 
 @use "tokens";
 
-@use "shared/property-media";
-
 @use "auth/forms";
 
-@use "public/layout" as public-layout;
-@use "public/listing_request";
-@use "public/home";
+@use "public/base";
+@use "public/components" as public-components;
+@use "public/chrome";
 @use "public/homepage";
-@use "public/home_about_preview";
+@use "public/pages" as public-pages;
 @use "public/properties" as public-properties;
+@use "public/listing_request";
 @use "public/assistant";
 
 @use "admin/layout";

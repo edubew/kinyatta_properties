@@ -1,0 +1,37 @@
+<footer class="public-site-footer">
+  <div class="public-site-footer__inner">
+    <div>
+      <%= link_to root_path, class: "public-site-footer__brand", aria: { label: "Leuk Properties home" } do %>
+        <strong>LEUK</strong>
+        <small>PROPERTIES</small>
+      <% end %>
+      <p class="public-site-footer__tagline">Homes and apartments in Nairobi, with clear guidance for buyers and property owners.</p>
+    </div>
+
+    <div>
+      <h2 class="public-site-footer__heading">Explore</h2>
+      <%= link_to "Home", root_path %>
+      <%= link_to "Properties", properties_path %>
+      <%= link_to "About", about_path %>
+      <%= link_to "FAQs", faqs_path %>
+      <%= link_to "Contact", contact_path %>
+    </div>
+
+    <div>
+      <h2 class="public-site-footer__heading">Services</h2>
+      <span>Buy a home</span>
+      <span>Sell a property</span>
+      <span>Property valuation</span>
+    </div>
+
+    <div>
+      <h2 class="public-site-footer__heading">Get in touch</h2>
+      <%= link_to "Enquire", contact_path %>
+      <%= link_to "List your property", new_listing_request_path %>
+    </div>
+  </div>
+
+  <div class="public-site-footer__bottom">
+    <span>&copy; <%= Time.current.year %> Leuk Properties</span>
+  </div>
+</footer>

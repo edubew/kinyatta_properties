@@ -174,3 +174,16 @@
     transition: none;
   }
 }
+
+// Spacing for the admin listing-request screens
+.listing-requests-page,
+.listing-request-detail,
+.listing-request-property-page {
+  .admin-page__heading {
+    margin-bottom: 28px;
+  }
+}
+
+.listing-request-stats {
+  margin-bottom: 28px;
+}

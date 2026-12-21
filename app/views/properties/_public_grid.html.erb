@@ -38,9 +38,9 @@
     <% end %>
   </div>
 <% else %>
-  <div class="leuk-empty">
+  <div class="empty-state">
     <h3>No published properties match this search.</h3>
     <p>Try another location or remove a filter. New listings will appear here when they are published.</p>
-    <%= link_to "Clear filters", (current_page?(root_path) ? root_path : properties_path), class: "leuk-button leuk-button--primary" %>
+    <%= link_to "Clear filters", (current_page?(root_path) ? root_path : properties_path), class: "button" %>
   </div>
 <% end %>

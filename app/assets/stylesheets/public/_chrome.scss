@@ -1,0 +1,305 @@
+@use "../abstracts/mixins" as *;
+
+// Site header and footer.
+
+// ---- Header ---------------------------------------------------------------
+.public-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line-on-dark);
+  background: var(--slate-deep);
+  color: var(--on-dark);
+
+  // Floats over the homepage hero instead of sitting above it.
+  &--overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    border-bottom-color: rgb(var(--white-rgb) / 0.18);
+    background: rgb(var(--slate-deep-rgb) / 0.3);
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--header-h);
+  }
+
+  &__brand {
+    display: grid;
+    line-height: 1;
+
+    strong {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+    }
+
+    small {
+      margin-top: 0.35rem;
+      color: var(--on-dark-muted);
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.44em;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: var(--space-8);
+    margin-inline: auto;
+
+    a {
+      position: relative;
+      padding-block: var(--space-2);
+      color: rgb(var(--cream-rgb) / 0.82);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: color var(--duration) var(--ease);
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--rust-light);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--duration) var(--ease);
+      }
+
+      &:hover,
+      &.is-active {
+        color: var(--cream);
+      }
+
+      &:hover::after,
+      &.is-active::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  &__enquire {
+    color: var(--on-dark);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color var(--duration) var(--ease);
+
+    &:hover {
+      color: var(--rust-light);
+    }
+  }
+
+  // Mobile menu: a <details> element, so it works without JavaScript.
+  &__menu {
+    position: relative;
+    display: none;
+    margin-left: auto;
+
+    summary {
+      display: grid;
+      place-content: center;
+      gap: 5px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgb(var(--cream-rgb) / 0.4);
+      border-radius: var(--radius-none);
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--cream);
+        transition: transform var(--duration) var(--ease),
+          opacity var(--duration) var(--ease);
+      }
+    }
+
+    &[open] summary span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &[open] summary span:nth-child(2) {
+      opacity: 0;
+    }
+
+    &[open] summary span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    nav {
+      position: absolute;
+      top: calc(100% + var(--space-3));
+      right: 0;
+      display: grid;
+      width: min(320px, 100vw - var(--gutter) * 2);
+      border: 1px solid var(--line-on-dark);
+      background: var(--slate-deep);
+      box-shadow: var(--shadow-float);
+
+      a {
+        padding: var(--space-4) var(--space-5);
+        border-bottom: 1px solid var(--line-on-dark);
+        color: var(--cream);
+        font-weight: 600;
+
+        &:last-child {
+          border-bottom: 0;
+          background: var(--rust);
+          font-size: var(--text-xs);
+          font-weight: 800;
+          letter-spacing: 0.14em;
+          text-align: center;
+          text-transform: uppercase;
+        }
+
+        &:hover {
+          background: var(--slate-raised);
+        }
+
+        &:last-child:hover {
+          background: var(--rust-hover);
+        }
+      }
+    }
+  }
+
+  @include until("lg") {
+    &__nav {
+      gap: var(--space-5);
+    }
+
+    &__enquire {
+      display: none;
+    }
+  }
+
+  @include until("md") {
+    &__nav,
+    &__actions {
+      display: none;
+    }
+
+    &__menu {
+      display: block;
+    }
+  }
+}
+
+// ---- Footer ---------------------------------------------------------------
+.public-site-footer {
+  background: var(--slate-deep);
+  color: var(--on-dark);
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: var(--space-12);
+    padding-block: var(--space-16) var(--space-12);
+
+    > div {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+    }
+
+    :where(p, a, span) {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: var(--text-sm);
+    }
+
+    a {
+      width: fit-content;
+      transition: color var(--duration) var(--ease);
+
+      &:hover {
+        color: var(--cream);
+      }
+    }
+  }
+
+  &__brand {
+    display: grid;
+    width: fit-content;
+    line-height: 1;
+
+    strong {
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+    }
+
+    small {
+      margin-top: 0.4rem;
+      color: var(--on-dark-muted);
+      font-size: 0.625rem;
+      letter-spacing: 0.44em;
+    }
+  }
+
+  &__tagline {
+    max-width: 34ch;
+    margin-top: var(--space-4);
+  }
+
+  &__heading {
+    margin-bottom: var(--space-2);
+    color: var(--rust-light);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  &__bottom {
+    @include container;
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--line-on-dark);
+    color: var(--on-dark-muted);
+    font-size: var(--text-xs);
+  }
+
+  @include until("md") {
+    &__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-10);
+      padding-block: var(--space-12) var(--space-8);
+    }
+
+    &__inner > div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include until("sm") {
+    &__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+}

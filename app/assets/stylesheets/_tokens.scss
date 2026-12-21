@@ -1,34 +1,80 @@
 :root {
-  /* Brand colours */
-  --color-primary: #2d3536;
+  /* ---- Palette ------------------------------------------------------- */
+  --slate: #2d3536;
+  --slate-deep: #232a2b;
+  --slate-raised: #374244;
+  --slate-line: #4b5859;
+
+  --rust: #a6533c;
+  --rust-hover: #8f4431;
+  --rust-light: #e0a08a; /* rust tint: the only rust that reads on slate */
+  --rust-wash: #efdfd7; /* quiet rust fill on cream */
+
+  --cream: #f3efe8;
+  --cream-deep: #eae5dc;
+  --cream-line: #ddd6ca;
+  --paper: #fbf9f5; /* cards and inputs sitting on cream */
+
+  --signal: #c1f80a; /* the unexpected colour: primary conversion points only */
+  --signal-hover: #aee000;
+
+  /* Channel triplets, for translucent fills: rgb(var(--slate-deep-rgb) / 0.6) */
+  --slate-deep-rgb: 35 42 43;
+  --cream-rgb: 243 239 232;
+  --white-rgb: 255 255 255;
+
+  /* ---- Semantic roles (public site) ---------------------------------- */
+  --ink: var(--slate);
+  --ink-muted: #5f6968; /* 4.9:1 on cream */
+  --on-dark: var(--cream);
+  --on-dark-muted: #bcc2bd; /* 6.9:1 on slate */
+  --on-rust: #ffffff; /* 5.4:1 on rust */
+  --line: var(--cream-line);
+  --line-on-dark: var(--slate-line);
+  --focus-on-light: var(--slate);
+  --focus-on-dark: var(--signal);
+
+  /* ---- Legacy names, still read by admin and auth styles ------------- */
+  --color-primary: var(--slate);
   --color-primary-hover: #222a2b;
 
-  --color-accent: #a6533c;
-  --color-accent-hover: #8f4431;
+  --color-accent: var(--rust);
+  --color-accent-hover: var(--rust-hover);
 
-  /* Backgrounds */
-  --color-background: #f3efe8;
+  --color-background: var(--cream);
   --color-surface: #ffffff;
-  --color-surface-muted: #eae5dc;
+  --color-surface-muted: var(--cream-deep);
 
-  /* Text */
   --color-text: #292f30;
   --color-text-muted: #747b78;
-  --color-text-light: #f3efe8;
+  --color-text-light: var(--cream);
 
-  /* Borders */
   --color-border: #e4dfd6;
 
-  /* Feedback */
   --color-success: #426b53;
   --color-warning: #a97832;
   --color-danger: #b42318;
 
-  /* Typography */
+  /* ---- Typography ---------------------------------------------------- */
   --font-body: "Manrope", Arial, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 
-  /* Spacing */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --display-sm: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --display-md: clamp(2.125rem, 1.4rem + 2.9vw, 3.5rem);
+  --display-lg: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.7;
+  --tracking-caps: 0.16em;
+
+  /* ---- Spacing ------------------------------------------------------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -37,13 +83,34 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 
-  /* Borders */
+  /* ---- Layout -------------------------------------------------------- */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --header-h: 76px;
+
+  /* ---- Shape and depth ----------------------------------------------- */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-none: 2px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(45, 53, 54, 0.05);
-  --shadow-md: 0 5px 16px rgba(45, 53, 54, 0.07);
+  --shadow-sm: 0 1px 3px rgb(45 53 54 / 0.05);
+  --shadow-md: 0 5px 16px rgb(45 53 54 / 0.07);
+  --shadow-card: 0 1px 2px rgb(var(--slate-deep-rgb) / 0.06),
+    0 18px 36px -18px rgb(var(--slate-deep-rgb) / 0.28);
+  --shadow-float: 0 24px 60px -24px rgb(var(--slate-deep-rgb) / 0.45);
+
+  /* ---- Flat overlays (no gradients anywhere) ------------------------- */
+  --overlay-hero: rgb(var(--slate-deep-rgb) / 0.58);
+  --overlay-banner: rgb(var(--slate-deep-rgb) / 0.7);
+  --overlay-media: rgb(var(--slate-deep-rgb) / 0.32);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
 }
