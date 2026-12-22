@@ -8,10 +8,11 @@
     <p class="eyebrow eyebrow--light">Premium real estate in Kenya</p>
     <h1 id="home-hero-heading">Find a home that fits how you live.</h1>
     <p class="home-hero__lead">
-      Houses, apartments and land across Nairobi, listed clearly, with the agent a call or WhatsApp message away.
+      Explore houses, apartments and land with clear property information
+      and guidance from people who understand the local market.
     </p>
     <div class="home-hero__actions">
-      <%= link_to "Browse properties", properties_path, class: "button button--signal" %>
+      <%= link_to "Explore properties", properties_path, class: "button button--signal" %>
       <%= link_to "List your property", new_listing_request_path, class: "text-link text-link--light" %>
     </div>
   </div>
@@ -57,63 +58,11 @@
   <% end %>
 </section>
 
-<%# 3. Browse by type %>
-<section class="home-categories" aria-labelledby="home-categories-heading">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">Explore the possibilities</p>
-      <h2 id="home-categories-heading">A place for every kind of next chapter.</h2>
-    </div>
-    <p>Start with the type of property that fits your plans.</p>
-  </div>
-
-  <div class="home-categories__grid">
-    <%= link_to properties_path(purpose: "sale", kind: "house"), class: "home-category home-category--large" do %>
-      <%= image_tag "ridgecrest-villa.jpg", alt: "", role: "presentation", loading: "lazy" %>
-      <span class="home-category__caption">
-        <span class="home-category__number">01</span>
-        <span class="home-category__details">
-          <strong>Homes</strong>
-          <small>Houses for sale</small>
-        </span>
-        <span class="home-category__arrow" aria-hidden="true">↗</span>
-      </span>
-    <% end %>
-
-    <%= link_to properties_path(purpose: "sale", kind: "apartment"), class: "home-category" do %>
-      <%= image_tag "lavington-court.jpg", alt: "", role: "presentation", loading: "lazy" %>
-      <span class="home-category__caption">
-        <span class="home-category__number">02</span>
-        <span class="home-category__details">
-          <strong>Apartments</strong>
-          <small>Apartments for sale</small>
-        </span>
-        <span class="home-category__arrow" aria-hidden="true">↗</span>
-      </span>
-    <% end %>
-
-    <%= link_to properties_path(purpose: "sale", kind: "land"), class: "home-category" do %>
-      <%= image_tag "property-portfolio.jpg", alt: "", role: "presentation", loading: "lazy" %>
-      <span class="home-category__caption">
-        <span class="home-category__number">03</span>
-        <span class="home-category__details">
-          <strong>Land</strong>
-          <small>Land for sale</small>
-        </span>
-        <span class="home-category__arrow" aria-hidden="true">↗</span>
-      </span>
-    <% end %>
-  </div>
-
-  <p class="home-categories__note">Category images are illustrative and may not represent a currently available listing.</p>
-</section>
-
-<%# 4. Published properties %>
+<%# 3. Published properties %>
 <section class="band band--slate home-listings" aria-labelledby="home-listings-heading">
   <div class="band__inner">
     <div class="section-heading">
       <div>
-        <p class="eyebrow eyebrow--light">On the market</p>
         <h2 id="home-listings-heading">Recently updated properties.</h2>
       </div>
       <%= link_to "View all properties", properties_path, class: "text-link text-link--light" %>
@@ -123,16 +72,15 @@
   </div>
 </section>
 
-<%# 5. About preview %>
+<%# 4. About preview %>
 <section class="home-about" aria-labelledby="home-about-heading">
   <div class="home-about__media">
     <%= image_tag "office.jpg", alt: "A contemporary workspace", loading: "lazy" %>
-    <span class="home-about__label">Leuk Properties / Our approach</span>
   </div>
 
   <div class="home-about__copy">
     <p class="eyebrow">About Leuk Properties</p>
-    <h2 id="home-about-heading">Useful options. Straightforward communication.</h2>
+    <h2 id="home-about-heading">Property decisions deserve clarity, not pressure.</h2>
     <p>
       Leuk Properties helps buyers and property owners navigate the Nairobi property market
       with a practical, requirement-led approach. We begin by understanding what matters to you,
@@ -146,39 +94,7 @@
   </div>
 </section>
 
-<%# 6. The Leuk approach %>
-<section class="band band--paper home-approach" aria-labelledby="home-approach-heading">
-  <div class="home-approach__inner">
-    <div class="home-approach__intro">
-      <p class="eyebrow">The Leuk approach</p>
-      <h2 id="home-approach-heading">Property decisions deserve clarity, not pressure.</h2>
-      <p>
-        Every search starts with what matters to you. We focus on relevant options, practical
-        information and clear communication, so you can decide how to move forward.
-      </p>
-      <%= link_to "Get in touch", contact_path, class: "text-link" %>
-    </div>
-
-    <div class="home-approach__points">
-      <% [
-        ["01", "Understand your priorities", "We start with your preferred location, budget, property type and timing."],
-        ["02", "Explore relevant options", "You see properties that match your requirements, not a long and unfocused shortlist."],
-        ["03", "Get straightforward information", "Ask about the listing, viewing arrangements and the details that matter to you."],
-        ["04", "Decide on your next step", "Take the time to compare options and talk through how you would like to proceed."]
-      ].each do |number, title, text| %>
-        <article>
-          <span><%= number %></span>
-          <div>
-            <h3><%= title %></h3>
-            <p><%= text %></p>
-          </div>
-        </article>
-      <% end %>
-    </div>
-  </div>
-</section>
-
-<%# 7. Buyer education %>
+<%# 5. Buyer education %>
 <section class="band band--deep home-education" aria-labelledby="home-education-heading">
   <div class="home-education__inner">
     <div class="home-education__heading">
@@ -229,37 +145,10 @@
   </div>
 </section>
 
-<%# 8. Process %>
-<section class="home-process" aria-labelledby="home-process-heading">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">A straightforward process</p>
-      <h2 id="home-process-heading">From first conversation to viewing.</h2>
-    </div>
-    <p>A few clear steps to help you move forward with confidence.</p>
-  </div>
-
-  <ol class="home-process__steps">
-    <% [
-      ["01", "Tell us what you need", "Share your budget, preferred areas, property type and timeline."],
-      ["02", "Review suitable options", "Explore available listings and ask for the information you need."],
-      ["03", "Arrange a viewing", "Plan an in-person visit or ask about remote viewing where available."],
-      ["04", "Consider your next step", "Compare your options and discuss how you would like to proceed."]
-    ].each do |number, title, text| %>
-      <li>
-        <span class="home-process__number"><%= number %></span>
-        <h3><%= title %></h3>
-        <p><%= text %></p>
-      </li>
-    <% end %>
-  </ol>
-</section>
-
 <%# 9. Vetting checklists %>
 <section class="band home-vetting" aria-labelledby="home-vetting-heading">
   <div class="home-vetting__inner">
     <div class="home-vetting__intro">
-      <p class="eyebrow">Confidence through information</p>
       <h2 id="home-vetting-heading">Good property decisions begin with good information.</h2>
       <p>
         Whether you are listing a property or considering a development that is still under
@@ -330,8 +219,7 @@
     </div>
 
     <p class="home-vetting__disclaimer">
-      The information above is a general guide, not a confirmation that a particular property or
-      development has been independently verified. Requirements vary by property and transaction.
+      The information above is a general guide, requirements vary by property and transaction.
       Buyers should obtain independent legal and professional advice before committing.
     </p>
   </div>
