@@ -35,7 +35,7 @@ class PropertyAssistantController < ApplicationController
 
     render json: {
       agents: agents.map { |agent|
-        phone = PropertiesHelper.new.kenyan_international(agent.phone)
+        phone = helpers.kenyan_international(agent.phone)
         {
           name: agent.name,
           phone: "+#{phone}",
