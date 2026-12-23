@@ -23,8 +23,8 @@
 
   <% if @property.photos.attached? %>
     <div class="public-property-detail__photos">
-      <% @property.photos_cover_first.each_with_index do |photo, index| %>
-        <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}" %>
+      <% @property.photos_cover_first.drop(1).each_with_index do |photo, index| %>
+        <%= image_tag photo, alt: "#{@property.title}, photo #{index + 2}" %>
       <% end %>
     </div>
   <% else %>

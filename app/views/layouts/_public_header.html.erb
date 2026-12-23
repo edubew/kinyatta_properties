@@ -12,7 +12,11 @@
 <header class="public-site-header<%= " public-site-header--overlay" if overlay %>">
   <div class="public-site-header__inner">
     <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Leuk Properties home" } do %>
-      <%= image_tag "brand/leuk-logo-compact.svg", alt: "", width: 1189, height: 410 %>
+      <% if current_page?(about_path) %>
+        <span>Leuk Properties</span>
+      <% else %>
+        <%= image_tag "brand/leuk-logo-compact.svg", alt: "", width: 1189, height: 410 %>
+      <% end %>
     <% end %>
 
     <nav class="public-site-header__nav" aria-label="Main navigation">

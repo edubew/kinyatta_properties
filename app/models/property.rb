@@ -32,7 +32,8 @@ class Property < ApplicationRecord
 
   def photos_cover_first
     cover = cover_photo
-    cover ? [ cover ] + (photos_attachments.sort_by(&:id) - [ cover ]) : []
+    attachments = photos_attachments.sort_by(&:id).uniq(&:id)
+    cover ? [ cover ] + attachments.reject { |attachment| attachment.id == cover.id } : attachments
   end
 
   before_validation :clear_fields_for_other_kind
