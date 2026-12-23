@@ -104,20 +104,20 @@ Properties, contacts and assigned listing requests restrict user deletion while 
 
 ## Technology
 
-| Layer | Technology |
-|---|---|
-| Language | Ruby 3.4.13 |
-| Web framework | Ruby on Rails 8.1.4.1 |
-| Database | PostgreSQL |
-| Web server | Puma |
-| Asset pipeline | Propshaft |
-| CSS | Dart Sass via `dartsass-rails` |
-| JavaScript | Import Maps, Turbo and Stimulus |
-| Authentication | Rails password/session implementation with `bcrypt` |
-| File uploads | Active Storage |
-| Production image storage | Cloudinary |
-| Tests | Rails Minitest; Capybara/Selenium dependencies are included for system tests |
-| Code style | RuboCop Rails Omakase |
+| Layer                    | Technology                                                                   |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Language                 | Ruby 3.4.13                                                                  |
+| Web framework            | Ruby on Rails 8.1.4.1                                                        |
+| Database                 | PostgreSQL                                                                   |
+| Web server               | Puma                                                                         |
+| Asset pipeline           | Propshaft                                                                    |
+| CSS                      | Dart Sass via `dartsass-rails`                                               |
+| JavaScript               | Import Maps, Turbo and Stimulus                                              |
+| Authentication           | Rails password/session implementation with `bcrypt`                          |
+| File uploads             | Active Storage                                                               |
+| Production image storage | Cloudinary                                                                   |
+| Tests                    | Rails Minitest; Capybara/Selenium dependencies are included for system tests |
+| Code style               | RuboCop Rails Omakase                                                        |
 
 Versions are pinned by `.ruby-version`, `Gemfile` and `Gemfile.lock`.
 
@@ -283,21 +283,22 @@ The current admin palette uses charcoal green (`#2d3536`), rust (`#a6533c`) and 
 
 ## Environment variables
 
-| Variable | Purpose | Required where |
-|---|---|---|
-| `PGUSER` | Local PostgreSQL role | Local development when using the dedicated role |
-| `PGPASSWORD` | Password for the local PostgreSQL role | Local development when using password authentication |
-| `PGHOST` | Local PostgreSQL host, usually `localhost` on Windows | Local development |
-| `PGPORT` | PostgreSQL port, usually `5432` | Local development if not using the default |
-| `DATABASE_URL` | Production database connection string | Render supplies this from the Render PostgreSQL database |
-| `RAILS_MASTER_KEY` | Decrypts Rails credentials | Production |
-| `CLOUDINARY_URL` | Cloudinary connection for production Active Storage | Production |
-| `OWNER_EMAIL` | Initial owner email used by seeds | Initial production setup / local seeding |
-| `OWNER_NAME` | Initial owner name used by seeds | Initial production setup / local seeding |
-| `OWNER_PHONE` | Initial owner phone used by seeds | Initial production setup / local seeding |
-| `OWNER_PASSWORD` | Initial owner password used by seeds | Initial production setup / local seeding |
-| `PORT` | Web server port | Render sets this to `10000` in `render.yaml` |
-| `WEB_CONCURRENCY` | Puma worker count | Render sets this to `2` in `render.yaml` |
+| Variable           | Purpose                                                                                                                                | Required where                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `PGUSER`           | Local PostgreSQL role                                                                                                                  | Local development when using the dedicated role          |
+| `PGPASSWORD`       | Password for the local PostgreSQL role                                                                                                 | Local development when using password authentication     |
+| `PGHOST`           | Local PostgreSQL host, usually `localhost` on Windows                                                                                  | Local development                                        |
+| `PGPORT`           | PostgreSQL port, usually `5432`                                                                                                        | Local development if not using the default               |
+| `DATABASE_URL`     | Production database connection string                                                                                                  | Render supplies this from the Render PostgreSQL database |
+| `RAILS_MASTER_KEY` | Decrypts Rails credentials                                                                                                             | Production                                               |
+| `CLOUDINARY_URL`   | Cloudinary connection for production Active Storage                                                                                    | Production                                               |
+| `OWNER_EMAIL`      | Initial owner email used by seeds                                                                                                      | Initial production setup / local seeding                 |
+| `OWNER_NAME`       | Initial owner name used by seeds                                                                                                       | Initial production setup / local seeding                 |
+| `OWNER_PHONE`      | Initial owner phone used by seeds                                                                                                      | Initial production setup / local seeding                 |
+| `PUBLIC_PHONE`     | Agency phone number shown in the site header and footer, for example `+254 712 345 678`. Leave blank to show an Enquire button instead | Production                                               |
+| `OWNER_PASSWORD`   | Initial owner password used by seeds                                                                                                   | Initial production setup / local seeding                 |
+| `PORT`             | Web server port                                                                                                                        | Render sets this to `10000` in `render.yaml`             |
+| `WEB_CONCURRENCY`  | Puma worker count                                                                                                                      | Render sets this to `2` in `render.yaml`                 |
 
 Do not commit `.env` files, passwords, API credentials, `config/master.key` or other secrets. `config/credentials.yml.enc` may be committed; its decryption key must be stored separately and securely.
 

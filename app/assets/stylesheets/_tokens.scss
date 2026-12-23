@@ -15,8 +15,8 @@
   --cream-line: #ddd6ca;
   --paper: #fbf9f5; /* cards and inputs sitting on cream */
 
-  --signal: #c1f80a; /* the unexpected colour: primary conversion points only */
-  --signal-hover: #aee000;
+  --copper: #d9784d; /* from the logo bevel: primary conversion points only */
+  --copper-light: #e58a5e; /* copper text over dark photography (3.4:1 worst case); button hover */
 
   /* Channel triplets, for translucent fills: rgb(var(--slate-deep-rgb) / 0.6) */
   --slate-deep-rgb: 35 42 43;
@@ -32,7 +32,7 @@
   --line: var(--cream-line);
   --line-on-dark: var(--slate-line);
   --focus-on-light: var(--slate);
-  --focus-on-dark: var(--signal);
+  --focus-on-dark: var(--copper);
 
   /* ---- Legacy names, still read by admin and auth styles ------------- */
   --color-primary: var(--slate);

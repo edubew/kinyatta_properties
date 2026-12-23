@@ -1,9 +1,9 @@
+<% phone = site_phone %>
 <footer class="public-site-footer">
   <div class="public-site-footer__inner">
     <div>
       <%= link_to root_path, class: "public-site-footer__brand", aria: { label: "Leuk Properties home" } do %>
-        <strong>LEUK</strong>
-        <small>PROPERTIES</small>
+        <%= image_tag "brand/leuk-logo.svg", alt: "", width: 1216, height: 410 %>
       <% end %>
       <p class="public-site-footer__tagline">Homes and apartments in Nairobi, with clear guidance for buyers and property owners.</p>
     </div>
@@ -26,6 +26,9 @@
 
     <div>
       <h2 class="public-site-footer__heading">Get in touch</h2>
+      <% if phone %>
+        <%= link_to "Call #{phone[:display]}", phone[:href] %>
+      <% end %>
       <%= link_to "Enquire", contact_path %>
       <%= link_to "List your property", new_listing_request_path %>
     </div>

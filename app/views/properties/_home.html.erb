@@ -4,14 +4,14 @@
 
   <div class="home-hero__content">
     <p class="eyebrow eyebrow--light">Premium real estate in Kenya</p>
-    <h1 id="home-hero-heading">Find a home that fits how you live.</h1>
+    <h1 id="home-hero-heading">Find a home that fits <span class="home-hero__accent">how you live.</span></h1>
     <p class="home-hero__lead">
       Explore houses, apartments and land with clear property information
       and guidance from people who understand the local market.
     </p>
     <div class="home-hero__actions">
       <%= link_to "Explore properties", properties_path, class: "button button--signal" %>
-      <%= link_to "List your property", new_listing_request_path, class: "text-link text-link--light" %>
+      <%= link_to "Talk to an advisor", contact_path, class: "text-link text-link--light" %>
     </div>
   </div>
 </section>
@@ -105,18 +105,20 @@
     </div>
 
     <div class="home-education__grid">
+      <%# Each card plays its own file from public/videos. Swap the file name to change the mapping. %>
       <% [
-        ["title-deeds", "01", "Property documentation", "Understanding title deeds",
+        ["video1.mp4", "01", "Property documentation", "Understanding title deeds",
           "What a title deed is, what it contains, and what buyers should understand before proceeding."],
-        ["property-verification", "02", "Property verification", "Verifying a property before purchase",
+        ["video2.mp4", "02", "Property verification", "Verifying a property before purchase",
           "Why ownership searches, documentation reviews and independent professional due diligence matter."],
-        ["buying-property", "03", "Buying in Kenya", "Understanding the buying process",
+        ["video3.mp4", "03", "Buying in Kenya", "Understanding the buying process",
           "The key questions and considerations involved in moving from a property search towards ownership."]
-      ].each do |file, number, topic, title, text| %>
+      ].each do |video, number, topic, title, text| %>
         <article class="video-card">
           <div class="video-card__media">
-            <% if File.file?(Rails.root.join("public/videos/video2.mp4")) %>
-              <%= video_tag "/videos/video2.mp4", controls: true, preload: "metadata", playsinline: true %>
+            <% if File.file?(Rails.root.join("public", "videos", video)) %>
+              <%# #t=0.1 makes iOS Safari paint the first frame instead of a black box. %>
+              <%= video_tag "/videos/#{video}#t=0.1", controls: true, preload: "metadata", playsinline: true %>
             <% else %>
               <div class="video-card__placeholder">
                 <span class="video-card__play" aria-hidden="true">▶</span>
@@ -133,6 +135,11 @@
           </div>
         </article>
       <% end %>
+    </div>
+
+    <div class="home-education__more">
+      <%# Placeholder target: point this at the guides or blog page once the client decides what it is. %>
+      <%= link_to "View more educational content", faqs_path, class: "button button--ghost" %>
     </div>
 
     <p class="home-education__footnote">
@@ -328,7 +335,7 @@
     <article class="video-card home-faq__feature">
       <div class="video-card__media">
         <% if File.file?(Rails.root.join("public/videos/video4.mp4")) %>
-          <%= video_tag "/videosvideo4.mp4", controls: true, preload: "metadata", playsinline: true %>
+          <%= video_tag "/videos/video4.mp4#t=0.1", controls: true, preload: "metadata", playsinline: true %>
         <% else %>
           <div class="video-card__placeholder">
             <span class="video-card__play" aria-hidden="true">▶</span>
@@ -387,24 +394,29 @@
   </div>
 </section>
 
-<%# 10. Owner call to action %>
-<section class="band band--rust home-owner" aria-labelledby="home-owner-heading">
-  <div class="home-owner__inner">
-    <h2 id="home-owner-heading">Selling or letting? Let's talk.</h2>
+<%# 10. Closing call to action: buyers first, owners second %>
+<section class="band band--rust home-cta" aria-labelledby="home-cta-heading">
+  <div class="home-cta__inner">
+    <h2 id="home-cta-heading">Let's find the right property for you.</h2>
     <p>
-      Tell us what you have and what you want from it. We review the details, get back to you and
-      explain the next steps, with no pressure to proceed.
+      Tell us your budget, preferred areas and the kind of property you want. We review suitable
+      options, get back to you and arrange viewings, with no pressure to proceed.
     </p>
 
-    <div class="home-owner__actions">
-      <%= link_to "List your property", new_listing_request_path, class: "button button--signal" %>
-      <%= link_to "Talk to us first", contact_path, class: "button button--ghost" %>
+    <div class="home-cta__actions">
+      <%# Cream, not copper: copper on a rust band would barely show. %>
+      <%= link_to "Talk to an advisor", contact_path, class: "button button--light" %>
+      <%= link_to "Browse properties", properties_path, class: "button button--ghost" %>
     </div>
 
-    <ol class="home-owner__steps">
-      <li><span>01</span> Share your property details</li>
-      <li><span>02</span> We review them</li>
-      <li><span>03</span> We follow up with next steps</li>
+    <ol class="home-cta__steps">
+      <li><span>01</span> Tell us what you are looking for</li>
+      <li><span>02</span> We shortlist suitable options</li>
+      <li><span>03</span> We arrange your viewings</li>
     </ol>
+
+    <p class="home-cta__owner">
+      Selling or letting? <%= link_to "List your property", new_listing_request_path, class: "text-link text-link--light" %>
+    </p>
   </div>
 </section>
