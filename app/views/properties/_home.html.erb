@@ -1,8 +1,6 @@
-<%# Homepage. Sections run top to bottom in the same order as app/assets/stylesheets/public/_homepage.scss. %>
-
 <%# 1. Hero %>
 <section class="home-hero" aria-labelledby="home-hero-heading">
-  <%= image_tag "home-hero.jpg", alt: "", role: "presentation", class: "home-hero__image", fetchpriority: "high" %>
+  <%= image_tag "image0.jpg", alt: "", role: "presentation", class: "home-hero__image", fetchpriority: "high" %>
 
   <div class="home-hero__content">
     <p class="eyebrow eyebrow--light">Premium real estate in Kenya</p>
@@ -21,11 +19,10 @@
 <%# 2. Search %>
 <section class="search-panel" aria-labelledby="home-search-heading">
   <div class="search-panel__intro">
-    <p class="eyebrow">Start your search</p>
     <h2 id="home-search-heading">What are you looking for?</h2>
   </div>
 
-  <%= form_with url: properties_path, method: :get, local: true, class: "search-form" do |form| %>
+  <%= form_with url: properties_path, method: :get, local: true, class: "search-form search-form--inline" do |form| %>
     <label>
       <span>I'm looking to</span>
       <%= form.select :purpose,
@@ -61,14 +58,15 @@
 <%# 3. Published properties %>
 <section class="band band--slate home-listings" aria-labelledby="home-listings-heading">
   <div class="band__inner">
-    <div class="section-heading">
-      <div>
-        <h2 id="home-listings-heading">Recently updated properties.</h2>
-      </div>
-      <%= link_to "View all properties", properties_path, class: "text-link text-link--light" %>
+    <div class="section-heading section-heading--center">
+      <h2 id="home-listings-heading">Recently updated properties.</h2>
     </div>
 
     <%= render "properties/public_grid", properties: @featured_properties %>
+
+    <div class="home-listings__footer">
+      <%= link_to "View all properties", properties_path, class: "button button--ghost" %>
+    </div>
   </div>
 </section>
 
@@ -98,7 +96,6 @@
 <section class="band band--deep home-education" aria-labelledby="home-education-heading">
   <div class="home-education__inner">
     <div class="home-education__heading">
-      <p class="eyebrow eyebrow--light">Buyer education</p>
       <h2 id="home-education-heading">Learn the process before you commit.</h2>
       <p>
         Property ownership involves decisions beyond choosing a home or a location. These guides
@@ -118,8 +115,8 @@
       ].each do |file, number, topic, title, text| %>
         <article class="video-card">
           <div class="video-card__media">
-            <% if File.file?(Rails.root.join("public/videos/#{file}.mp4")) %>
-              <%= video_tag "/videos/#{file}.mp4", controls: true, preload: "metadata", playsinline: true %>
+            <% if File.file?(Rails.root.join("public/videos/video2.mp4")) %>
+              <%= video_tag "/videos/video2.mp4", controls: true, preload: "metadata", playsinline: true %>
             <% else %>
               <div class="video-card__placeholder">
                 <span class="video-card__play" aria-hidden="true">▶</span>
@@ -145,10 +142,10 @@
   </div>
 </section>
 
-<%# 9. Vetting checklists %>
+<%# 6. Vetting checklists %>
 <section class="band home-vetting" aria-labelledby="home-vetting-heading">
   <div class="home-vetting__inner">
-    <div class="home-vetting__intro">
+    <div class="home-vetting__intro section-heading section-heading--center">
       <h2 id="home-vetting-heading">Good property decisions begin with good information.</h2>
       <p>
         Whether you are listing a property or considering a development that is still under
@@ -219,21 +216,49 @@
     </div>
 
     <p class="home-vetting__disclaimer">
-      The information above is a general guide, requirements vary by property and transaction.
-      Buyers should obtain independent legal and professional advice before committing.
+      The information above is a general guide, and requirements vary by property and
+      transaction. Buyers should obtain independent legal and professional advice before
+      committing.
     </p>
   </div>
 </section>
 
-<%# 10. Buyers abroad %>
+<%# 7. Buyers abroad, with remote viewing %>
 <section class="band band--rust home-diaspora" aria-labelledby="home-diaspora-heading">
   <div class="home-diaspora__inner">
-    <div class="home-diaspora__image">
-      <%= image_tag "office.jpg", alt: "A contemporary workspace", loading: "lazy" %>
+    <div class="home-diaspora__media">
+      <div class="home-diaspora__media-inner">
+        <article class="viewing-card">
+          <div class="viewing-card__visual" aria-hidden="true">
+            <span class="viewing-card__symbol">▶</span>
+            <span class="viewing-card__label">VIDEO</span>
+          </div>
+          <div class="viewing-card__copy">
+            <span>01 / Walkthrough</span>
+            <h3>Remote walkthrough videos</h3>
+            <p>Watch a recorded walkthrough when a property has genuine video available.</p>
+          </div>
+        </article>
+
+        <article class="viewing-card">
+          <div class="viewing-card__visual" aria-hidden="true">
+            <span class="viewing-card__symbol">360°</span>
+            <span class="viewing-card__label">INTERACTIVE</span>
+          </div>
+          <div class="viewing-card__copy">
+            <span>02 / Immersive view</span>
+            <h3>360° property tours</h3>
+            <p>Explore a space interactively when a genuine 360° tour has been provided.</p>
+          </div>
+        </article>
+
+        <p class="home-diaspora__note">
+          Video and 360° viewing are available only on listings that have the relevant media.
+        </p>
+      </div>
     </div>
 
     <div class="home-diaspora__copy">
-      <p class="eyebrow">For buyers abroad</p>
       <h2 id="home-diaspora-heading">Your property search in Kenya can start wherever you are.</h2>
       <p>
         You can discuss your requirements, review available property information and ask about
@@ -248,11 +273,10 @@
   </div>
 </section>
 
-<%# 11. Property management %>
+<%# 8. Property management %>
 <section class="band band--paper home-management" aria-labelledby="home-management-heading">
   <div class="home-management__inner">
-    <div class="home-management__heading">
-      <p class="eyebrow">Beyond buying a property</p>
+    <div class="home-management__heading section-heading section-heading--center">
       <h2 id="home-management-heading">Your property journey doesn't end when you get the keys.</h2>
       <p>
         Whether you are investing from abroad or simply not ready to occupy your property,
@@ -290,53 +314,9 @@
   </div>
 </section>
 
-<%# 12. Remote viewing %>
-<section class="band band--slate home-viewing" aria-labelledby="home-viewing-heading">
-  <div class="home-viewing__inner">
-    <div class="home-viewing__intro">
-      <p class="eyebrow eyebrow--light">See more before you visit</p>
-      <h2 id="home-viewing-heading">A closer look, even from a distance.</h2>
-      <p>
-        Some properties may have additional viewing media. Where it is available, it can help you
-        get a better sense of the spaces before arranging a visit.
-      </p>
-      <%= link_to "Ask about remote viewings", contact_path, class: "text-link text-link--light" %>
-    </div>
-
-    <div class="home-viewing__options">
-      <article class="viewing-card">
-        <div class="viewing-card__visual" aria-hidden="true">
-          <span class="viewing-card__symbol">▶</span>
-          <span class="viewing-card__label">VIDEO</span>
-        </div>
-        <div class="viewing-card__copy">
-          <span>01 / Walkthrough</span>
-          <h3>Video walkthroughs</h3>
-          <p>Watch a recorded walkthrough when a property has genuine video available.</p>
-        </div>
-      </article>
-
-      <article class="viewing-card">
-        <div class="viewing-card__visual" aria-hidden="true">
-          <span class="viewing-card__symbol">360°</span>
-          <span class="viewing-card__label">INTERACTIVE</span>
-        </div>
-        <div class="viewing-card__copy">
-          <span>02 / Immersive view</span>
-          <h3>360° property tours</h3>
-          <p>Explore a space interactively when a genuine 360° tour has been provided.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <p class="home-viewing__note">Video and 360° viewing are available only on listings that have the relevant media.</p>
-</section>
-
-<%# 13. FAQ with video %>
+<%# 9. FAQ with video %>
 <section class="home-faq" aria-labelledby="home-faq-heading">
-  <div class="home-faq__heading">
-    <p class="eyebrow">Questions worth understanding</p>
+  <div class="home-faq__heading section-heading section-heading--center">
     <h2 id="home-faq-heading">A little more clarity before you decide.</h2>
     <p>
       Buying, renting or managing property can raise important questions. Watch our video guide
@@ -347,8 +327,8 @@
   <div class="home-faq__content">
     <article class="video-card home-faq__feature">
       <div class="video-card__media">
-        <% if File.file?(Rails.root.join("public/videos/property-faq.mp4")) %>
-          <%= video_tag "/videos/property-faq.mp4", controls: true, preload: "metadata", playsinline: true %>
+        <% if File.file?(Rails.root.join("public/videos/video4.mp4")) %>
+          <%= video_tag "/videosvideo4.mp4", controls: true, preload: "metadata", playsinline: true %>
         <% else %>
           <div class="video-card__placeholder">
             <span class="video-card__play" aria-hidden="true">▶</span>
@@ -407,14 +387,24 @@
   </div>
 </section>
 
-<%# 14. Owner call to action %>
+<%# 10. Owner call to action %>
 <section class="band band--rust home-owner" aria-labelledby="home-owner-heading">
   <div class="home-owner__inner">
-    <div>
-      <p class="eyebrow">For property owners</p>
-      <h2 id="home-owner-heading">Thinking of selling or letting your property?</h2>
-      <p>Tell us a little about your property and what you have in mind. Start with a listing request.</p>
+    <h2 id="home-owner-heading">Selling or letting? Let's talk.</h2>
+    <p>
+      Tell us what you have and what you want from it. We review the details, get back to you and
+      explain the next steps, with no pressure to proceed.
+    </p>
+
+    <div class="home-owner__actions">
+      <%= link_to "List your property", new_listing_request_path, class: "button button--signal" %>
+      <%= link_to "Talk to us first", contact_path, class: "button button--ghost" %>
     </div>
-    <%= link_to "Submit a property", new_listing_request_path, class: "button button--light" %>
+
+    <ol class="home-owner__steps">
+      <li><span>01</span> Share your property details</li>
+      <li><span>02</span> We review them</li>
+      <li><span>03</span> We follow up with next steps</li>
+    </ol>
   </div>
 </section>

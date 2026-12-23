@@ -58,16 +58,6 @@ $breakpoints: (
   padding-block: var(--section-y);
 }
 
-// Hover lift used on cards and tiles.
-@mixin lift {
-  transition: transform var(--duration) var(--ease),
-    box-shadow var(--duration) var(--ease);
-
-  &:hover {
-    transform: translateY(-3px);
-  }
-}
-
 // Text input, select and textarea on a light ground.
 @mixin field {
   width: 100%;
