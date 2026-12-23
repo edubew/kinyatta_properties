@@ -3,7 +3,8 @@
 // Shared building blocks: buttons, links, eyebrows, section headings.
 
 // ---- Buttons ------------------------------------------------------------
-// .button--signal is reserved for the one action a screen most needs taken.
+// .button--signal (logo copper) is reserved for the one action a screen most
+// needs taken. On a rust band use .button--light instead: copper on rust is 1.7:1.
 
 .button {
   display: inline-flex;
@@ -35,11 +36,11 @@
   }
 
   &--signal {
-    background: var(--signal);
+    background: var(--copper);
     color: var(--slate-deep);
 
     &:hover {
-      background: var(--signal-hover);
+      background: var(--copper-light);
     }
   }
 

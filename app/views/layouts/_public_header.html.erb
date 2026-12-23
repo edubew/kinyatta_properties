@@ -1,5 +1,6 @@
 <%# overlay: true floats the header over the homepage hero instead of sitting above the page. %>
 <% overlay = local_assigns.fetch(:overlay, false) %>
+<% phone = site_phone %>
 <% nav_items = [
   ["Home", root_path],
   ["Properties", properties_path],
@@ -11,8 +12,7 @@
 <header class="public-site-header<%= " public-site-header--overlay" if overlay %>">
   <div class="public-site-header__inner">
     <%= link_to root_path, class: "public-site-header__brand", aria: { label: "Leuk Properties home" } do %>
-      <strong>LEUK</strong>
-      <small>PROPERTIES</small>
+      <%= image_tag "brand/leuk-logo-compact.svg", alt: "", width: 1189, height: 410 %>
     <% end %>
 
     <nav class="public-site-header__nav" aria-label="Main navigation">
@@ -24,9 +24,21 @@
     </nav>
 
     <div class="public-site-header__actions">
-      <%= link_to "Enquire", contact_path, class: "public-site-header__enquire" %>
-      <%= link_to "List your property", new_listing_request_path, class: "button button--small" %>
+      <%= link_to "List your property", new_listing_request_path, class: "public-site-header__list" %>
+      <%# Until PUBLIC_PHONE is set there is no number to show, so the main action is the contact form. %>
+      <% unless phone %>
+        <%= link_to "Enquire", contact_path, class: "button button--signal button--small" %>
+      <% end %>
     </div>
+
+    <% if phone %>
+      <%= link_to phone[:href],
+        class: "button button--signal button--small public-site-header__call",
+        aria: { label: "Call Leuk Properties on #{phone[:display]}" } do %>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="public-site-header__call-label"><%= phone[:display] %></span>
+      <% end %>
+    <% end %>
 
     <%# A <details> element, so the mobile menu works without JavaScript. %>
     <details class="public-site-header__menu">
@@ -36,6 +48,12 @@
           <%= link_to label, path %>
         <% end %>
         <%= link_to "List your property", new_listing_request_path %>
+        <%# The last link is styled as the menu's main action. %>
+        <% if phone %>
+          <%= link_to "Call #{phone[:display]}", phone[:href] %>
+        <% else %>
+          <%= link_to "Enquire", contact_path %>
+        <% end %>
       </nav>
     </details>
   </div>

@@ -48,6 +48,13 @@
     max-width: 12ch;
   }
 
+  // The second colour in the headline: one phrase only, so it reads as emphasis.
+  // nowrap keeps the phrase together on its own line.
+  &__accent {
+    color: var(--copper-light);
+    white-space: nowrap;
+  }
+
   &__lead {
     max-width: 44ch;
     margin: var(--space-6) 0 0;
@@ -180,9 +187,18 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
 
+    // Stacked, portrait tiles would fill the screen: keep them phone-sized.
     @include until("md") {
       grid-template-columns: 1fr;
+      max-width: 30rem;
+      margin-inline: auto;
     }
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-10);
   }
 
   &__footnote {
@@ -206,8 +222,10 @@
   border: 1px solid var(--line-on-dark);
   background: var(--slate-raised);
 
+  // The site videos are portrait phone footage, so the tile is portrait too.
+  // A 16:9 box with object-fit: cover would show a thin strip of the middle.
   &__media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 5;
     background: var(--slate-deep);
 
     video {
@@ -636,6 +654,11 @@
   &__feature {
     background: var(--slate);
     color: var(--cream);
+
+    // One wide tile beside the questions, so square rather than 4:5.
+    .video-card__media {
+      aspect-ratio: 1;
+    }
   }
 
   &__questions {
@@ -697,8 +720,8 @@
   }
 }
 
-// ---- 10. Owner call to action -------------------------------------------
-.home-owner {
+// ---- 10. Closing call to action -----------------------------------------
+.home-cta {
   &__inner {
     @include container(56rem);
     display: grid;
@@ -711,7 +734,7 @@
       margin-bottom: var(--space-5);
     }
 
-    p {
+    p:not(.home-cta__owner) {
       max-width: 52ch;
       margin: 0;
       color: rgb(var(--white-rgb) / 0.92);
@@ -726,6 +749,17 @@
     margin-top: var(--space-8);
   }
 
+  // For owners who landed here: present, but quieter than the buyer actions.
+  &__owner {
+    margin: var(--space-8) 0 0;
+    color: rgb(var(--white-rgb) / 0.92);
+    font-size: var(--text-sm);
+
+    .text-link:hover {
+      color: var(--on-rust);
+    }
+  }
+
   // What happens after the click, so the next step feels small.
   &__steps {
     display: flex;
@@ -733,7 +767,7 @@
     justify-content: center;
     gap: var(--space-3) var(--space-10);
     width: 100%;
-    max-width: 44rem;
+    max-width: 52rem;
     margin: var(--space-12) 0 0;
     padding: var(--space-6) 0 0;
     border-top: 1px solid rgb(var(--white-rgb) / 0.35);

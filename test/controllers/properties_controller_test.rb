@@ -42,7 +42,7 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
 
     %w[
       home-hero search-panel home-listings home-about home-education
-      home-vetting home-diaspora home-management home-faq home-owner
+      home-vetting home-diaspora home-management home-faq home-cta
     ].each do |section|
       assert_select "section.#{section}", count: 1
     end
@@ -55,11 +55,43 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "section.home-viewing", count: 0
   end
 
-  test "homepage closes with a listing request call to action" do
+  test "homepage headline emphasises a single phrase" do
     get root_url
 
-    assert_select "section.home-owner a[href=?]", new_listing_request_path, text: "List your property"
-    assert_select "section.home-owner a[href=?]", contact_path
+    assert_select "h1 .home-hero__accent", count: 1, text: "how you live."
+  end
+
+  test "homepage closes with a buyer call to action and a quieter owner link" do
+    get root_url
+
+    assert_select "section.home-cta h2", "Let's find the right property for you."
+    assert_select "section.home-cta a[href=?]", contact_path, text: "Talk to an advisor"
+    assert_select "section.home-cta a[href=?]", properties_path, text: "Browse properties"
+    assert_select "section.home-cta .home-cta__owner a[href=?]", new_listing_request_path, text: "List your property"
+  end
+
+  test "education section links on to more educational content" do
+    get root_url
+
+    assert_select "section.home-education a[href=?]", faqs_path, text: "View more educational content"
+  end
+
+  test "each education card plays its own video" do
+    get root_url
+
+    sources = css_select("section.home-education video").map { |video| video["src"] }
+
+    assert_equal 3, sources.size
+    assert_equal 3, sources.uniq.size
+  end
+
+  test "the FAQ feature video points at a real file" do
+    get root_url
+
+    source = css_select("section.home-faq video").first["src"]
+
+    assert_equal "/videos/video4.mp4", source.delete_suffix("#t=0.1")
+    assert File.file?(Rails.root.join("public#{source.delete_suffix("#t=0.1")}"))
   end
 
   test "public pages load the compiled stylesheet instead of a committed copy" do

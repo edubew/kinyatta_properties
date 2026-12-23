@@ -27,23 +27,16 @@
     min-height: var(--header-h);
   }
 
+  // The client's logo, compact lockup (mark + LEUK). The full lockup with the
+  // PROPERTIES line lives in the footer, where it is large enough to read.
   &__brand {
-    display: grid;
-    line-height: 1;
+    flex: none;
+    line-height: 0;
 
-    strong {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-    }
-
-    small {
-      margin-top: 0.35rem;
-      color: var(--on-dark-muted);
-      font-size: 0.625rem;
-      font-weight: 600;
-      letter-spacing: 0.44em;
+    img {
+      display: block;
+      width: auto;
+      height: 56px;
     }
   }
 
@@ -92,7 +85,7 @@
     gap: var(--space-6);
   }
 
-  &__enquire {
+  &__list {
     color: var(--on-dark);
     font-size: var(--text-xs);
     font-weight: 700;
@@ -102,6 +95,19 @@
 
     &:hover {
       color: var(--rust-light);
+    }
+  }
+
+  // The agency number. Copper, because a phone call is the quickest way to start.
+  &__call {
+    flex: none;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    svg {
+      flex: none;
     }
   }
 
@@ -166,7 +172,8 @@
 
         &:last-child {
           border-bottom: 0;
-          background: var(--rust);
+          background: var(--copper);
+          color: var(--slate-deep);
           font-size: var(--text-xs);
           font-weight: 800;
           letter-spacing: 0.14em;
@@ -179,7 +186,7 @@
         }
 
         &:last-child:hover {
-          background: var(--rust-hover);
+          background: var(--copper-light);
         }
       }
     }
@@ -190,7 +197,17 @@
       gap: var(--space-5);
     }
 
-    &__enquire {
+    &__list {
+      display: none;
+    }
+
+    // The number gives way to a phone icon so the navigation still fits.
+    &__call {
+      width: 40px;
+      padding: 0;
+    }
+
+    &__call-label {
       display: none;
     }
   }
@@ -201,8 +218,21 @@
       display: none;
     }
 
+    &__brand img {
+      height: 44px;
+    }
+
     &__menu {
       display: block;
+    }
+
+    // With a call button beside it, the pair sits at the right edge.
+    &__call {
+      margin-left: auto;
+    }
+
+    &__call + &__menu {
+      margin-left: var(--space-3);
     }
   }
 }
@@ -242,23 +272,14 @@
   }
 
   &__brand {
-    display: grid;
+    display: block;
     width: fit-content;
-    line-height: 1;
+    line-height: 0;
 
-    strong {
-      color: var(--cream);
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-    }
-
-    small {
-      margin-top: 0.4rem;
-      color: var(--on-dark-muted);
-      font-size: 0.625rem;
-      letter-spacing: 0.44em;
+    img {
+      display: block;
+      width: auto;
+      height: 104px;
     }
   }
 
