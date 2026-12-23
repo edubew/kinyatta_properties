@@ -139,6 +139,24 @@
     color: var(--ink-muted);
   }
 
+  &--center {
+    @include over("md") {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      h2 {
+        max-width: 30ch;
+      }
+
+      h2,
+      > p {
+        margin-inline: auto;
+      }
+    }
+  }
+
   @include until("md") {
     display: block;
     margin-bottom: var(--space-8);
@@ -195,31 +213,20 @@
   box-shadow: var(--shadow-float);
 
   &__intro {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-5);
     margin-bottom: var(--space-6);
-
-    .eyebrow {
-      margin: 0;
-    }
 
     h2 {
       @include display(var(--display-sm));
+    }
+
+    @include over("md") {
+      text-align: center;
     }
   }
 
   @include until("sm") {
     margin-top: -3rem;
     padding: var(--space-6) var(--space-5);
-
-    &__intro {
-      display: block;
-
-      h2 {
-        margin-top: var(--space-2);
-      }
-    }
   }
 }
 
@@ -232,6 +239,26 @@
   // Five or more fields: the button takes its own row.
   &--stacked > [type="submit"] {
     grid-column: 1 / -1;
+  }
+
+  // Four fields and a button in one row, two by two with a full-width
+  // button below that once the panel gets narrow.
+  &--inline {
+    @include over("lg") {
+      grid-template-columns: 1fr 1fr 1.4fr 1fr 0.9fr;
+    }
+
+    @include until("lg") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      > [type="submit"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include until("sm") {
+      grid-template-columns: 1fr;
+    }
   }
 
   label {
@@ -249,7 +276,8 @@
   }
 
   // Native arrow replaced by a drawn chevron, only where :has() is supported.
-  @supports selector(: has(*)) {
+  // prettier-ignore
+  @supports selector(:has(*)) {
     select {
       padding-right: var(--space-10);
       appearance: none;

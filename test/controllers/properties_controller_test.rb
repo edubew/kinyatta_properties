@@ -28,11 +28,45 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_response :success
-    assert_select "h1", "Your next property move deserves a clearer plan."
+    assert_select "h1", "Find a home that fits how you live."
     assert_select ".leuk-property-card"
     assert_select ".leuk-property-card__view", text: "View Details"
     assert_select ".leuk-property-card__compact", text: "Call"
     assert_select ".leuk-property-card__compact", text: "WhatsApp"
+  end
+
+  test "homepage keeps its sections" do
+    get root_url
+
+    assert_response :success
+
+    %w[
+      home-hero search-panel home-listings home-about home-education
+      home-vetting home-diaspora home-management home-faq home-owner
+    ].each do |section|
+      assert_select "section.#{section}", count: 1
+    end
+  end
+
+  test "homepage offers remote viewing inside the buyers abroad section" do
+    get root_url
+
+    assert_select "section.home-diaspora .viewing-card", count: 2
+    assert_select "section.home-viewing", count: 0
+  end
+
+  test "homepage closes with a listing request call to action" do
+    get root_url
+
+    assert_select "section.home-owner a[href=?]", new_listing_request_path, text: "List your property"
+    assert_select "section.home-owner a[href=?]", contact_path
+  end
+
+  test "public pages load the compiled stylesheet instead of a committed copy" do
+    get root_url
+
+    assert_select "link[rel=stylesheet][href*='application']"
+    assert_select "link[href='/public.css']", count: 0
   end
 
   test "archived and draft listings stay out of the public catalogue" do
