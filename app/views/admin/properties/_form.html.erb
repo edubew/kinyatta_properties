@@ -194,6 +194,37 @@
     </div>
   </fieldset>
 
+  <fieldset class="property-form__section">
+    <legend>Checks completed</legend>
+
+    <div class="property-form__fields">
+
+      <div class="property-form__field">
+        <%= form.label :title_searched_on, "Title search done on" %>
+        <%= form.date_field :title_searched_on, max: Date.current %>
+      </div>
+
+      <div class="property-form__field">
+        <%= form.label :site_visited_on, "Site visited on" %>
+        <%= form.date_field :site_visited_on, max: Date.current %>
+      </div>
+
+      <div class="property-form__field">
+        <%= form.label :seller_verified_on, "Seller verified on" %>
+        <%= form.date_field :seller_verified_on, max: Date.current %>
+      </div>
+
+      <div class="property-form__field property-form__field--wide">
+        <small>
+          Only enter a date once the check has really been done. These dates appear on the
+          public listing page under "What we have checked", and a blank field shows as
+          "Not yet checked".
+        </small>
+      </div>
+
+    </div>
+  </fieldset>
+
   <div class="property-form__actions">
     <%= link_to "Cancel",
         cancel_path,

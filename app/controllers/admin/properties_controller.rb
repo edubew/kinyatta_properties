@@ -69,6 +69,7 @@ class Admin::PropertiesController < Admin::BaseController
   def property_params
     fields = [
       :title, :kind, :status, :price, :location, :description, :confirmed_available_on,
+      :title_searched_on, :site_visited_on, :seller_verified_on,
       :bedrooms, :bathrooms, :parking_spaces, :floor_area_sqm,
       :land_size, :land_size_unit, :title_type, :road_access, :has_water, :has_electricity
     ]

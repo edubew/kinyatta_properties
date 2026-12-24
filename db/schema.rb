@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -64,6 +64,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "contact_id"
+    t.string "interest"
+    t.string "property_kind"
+    t.string "areas"
+    t.string "budget"
+    t.integer "min_bedrooms"
+    t.string "timeline"
     t.index ["contact_id"], name: "index_enquiries_on_contact_id"
     t.index ["property_id"], name: "index_enquiries_on_property_id"
     t.index ["status"], name: "index_enquiries_on_status"
@@ -128,6 +134,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_000000) do
     t.datetime "updated_at", null: false
     t.bigint "agent_id", null: false
     t.bigint "cover_photo_id"
+    t.date "title_searched_on"
+    t.date "site_visited_on"
+    t.date "seller_verified_on"
     t.index ["agent_id"], name: "index_properties_on_agent_id"
     t.index ["kind"], name: "index_properties_on_kind"
     t.index ["status"], name: "index_properties_on_status"

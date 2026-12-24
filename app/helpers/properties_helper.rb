@@ -1,6 +1,16 @@
 module PropertiesHelper
   LAND_UNIT_WORDS = { "acres" => "acre", "hectares" => "hectare", "plots_50*100" => "plot" }.freeze
 
+  # True once the visitor has used the search form, so an empty result can say so.
+  def searching?
+    Enquiry::SEARCH_FILTERS.any? { |filter| params[filter].present? }
+  end
+
+  # The contact form, carrying the visitor's current search filters with it.
+  def brief_path_for_search
+    contact_path(request.query_parameters.slice(*Enquiry::SEARCH_FILTERS).compact_blank.to_h.symbolize_keys)
+  end
+
   def property_price(property)
     return "Price on request" if property.price.blank?
 

@@ -122,4 +122,46 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".leuk-detail-banner"
     assert_select "form.public-enquiry-form"
   end
+
+  test "a listing page says plainly what has not been checked" do
+    get property_url(properties(:sample_house))
+
+    assert_response :success
+    assert_select "section.checks h2", "What we have checked"
+    assert_select ".checks__item", count: 4
+    assert_select ".checks__item--done", count: 0
+    assert_select ".checks__status", text: /Not yet checked/, count: 4
+  end
+
+  test "a listing page shows the date of each completed check" do
+    property = properties(:sample_house)
+    property.update!(title_searched_on: Date.new(2026, 11, 20))
+
+    get property_url(property)
+
+    assert_select ".checks__item--done", count: 1
+    assert_select ".checks__item--done time[datetime=?]", "2026-11-20", text: "20 November 2026"
+    assert_select ".checks__status", text: /Not yet checked/, count: 3
+  end
+
+  test "an empty search points the visitor at the brief form with their filters" do
+    get properties_url, params: { purpose: "sale", kind: "land", location: "Karen", beds: "" }
+
+    assert_response :success
+    assert_select ".empty-state h3", "No published properties match this search."
+    assert_select ".empty-state a[href=?]", contact_path(purpose: "sale", kind: "land", location: "Karen"),
+      text: "Send us your brief"
+    assert_select ".empty-state a[href=?]", properties_path, text: "Clear filters"
+  end
+
+  test "an empty catalogue still offers the brief form" do
+    Property.update_all(status: "draft")
+
+    get properties_url
+
+    assert_response :success
+    assert_select ".empty-state h3", "No properties are published right now."
+    assert_select ".empty-state a[href=?]", contact_path, text: "Send us your brief"
+    assert_select ".empty-state a", text: "Clear filters", count: 0
+  end
 end

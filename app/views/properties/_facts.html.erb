@@ -39,7 +39,4 @@
     <dt>Floor area</dt>
     <dd><%= property.floor_area_sqm ? "#{property.floor_area_sqm} m²" : "Not stated" %></dd>
   <% end %>
-
-  <dt>Confirmed available</dt>
-  <dd><%= property.confirmed_available_on ? property.confirmed_available_on.strftime("%-d %B %Y") : "Not yet confirmed" %></dd>
 </dl>

@@ -42,4 +42,26 @@ class PropertyTest < ActiveSupport::TestCase
 
     refute_predicate properties(:sample_land), :home?
   end
+
+  test "lists the verification checks in order, with a date only where one was entered" do
+    property = properties(:sample_house)
+    property.title_searched_on = Date.new(2026, 11, 20)
+
+    checks = property.verification_checks
+
+    assert_equal Property::VERIFICATION_CHECKS.values, checks.map(&:label)
+    assert_equal [ false, true, false, false ], checks.map(&:done?)
+    assert_equal Date.new(2026, 11, 20), checks.second.date
+  end
+
+  test "a check cannot be dated in the future" do
+    property = properties(:sample_house)
+    property.site_visited_on = Date.current + 1
+
+    assert_not property.valid?
+    assert_includes property.errors.attribute_names, :site_visited_on
+
+    property.site_visited_on = Date.current
+    assert_predicate property, :valid?
+  end
 end

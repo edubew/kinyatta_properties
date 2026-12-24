@@ -39,8 +39,19 @@
   </div>
 <% else %>
   <div class="empty-state">
-    <h3>No published properties match this search.</h3>
-    <p>Try another location or remove a filter. New listings will appear here when they are published.</p>
-    <%= link_to "Clear filters", (current_page?(root_path) ? root_path : properties_path), class: "button" %>
+    <% if searching? %>
+      <h3>No published properties match this search.</h3>
+      <p>Send us your brief instead and an advisor will respond within one business day. Your filters come with you.</p>
+      <div class="empty-state__actions">
+        <%= link_to "Send us your brief", brief_path_for_search, class: "button button--signal" %>
+        <%= link_to "Clear filters", properties_path, class: "button button--outline" %>
+      </div>
+    <% else %>
+      <h3>No properties are published right now.</h3>
+      <p>New listings will appear here when they are published. Tell us what you are looking for and an advisor will respond within one business day.</p>
+      <div class="empty-state__actions">
+        <%= link_to "Send us your brief", contact_path, class: "button button--signal" %>
+      </div>
+    <% end %>
   </div>
 <% end %>
