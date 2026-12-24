@@ -235,10 +235,19 @@
   <div class="home-diaspora__inner">
     <div class="home-diaspora__media">
       <div class="home-diaspora__media-inner">
-        <article class="viewing-card">
-          <div class="viewing-card__visual" aria-hidden="true">
-            <span class="viewing-card__symbol">▶</span>
-            <span class="viewing-card__label">VIDEO</span>
+        <%# Sample footage for now. Point this at a real property walkthrough when one is available. %>
+        <% walkthrough = "video5.mp4" %>
+        <article class="viewing-card viewing-card--video">
+          <div class="viewing-card__media">
+            <% if File.file?(Rails.root.join("public", "videos", walkthrough)) %>
+              <%= video_tag "/videos/#{walkthrough}#t=0.1", controls: true, preload: "metadata", playsinline: true,
+                aria: { label: "Remote walkthrough video" } %>
+            <% else %>
+              <div class="viewing-card__placeholder" aria-hidden="true">
+                <span class="viewing-card__symbol">▶</span>
+                <span class="viewing-card__label">VIDEO</span>
+              </div>
+            <% end %>
           </div>
           <div class="viewing-card__copy">
             <span>01 / Walkthrough</span>
@@ -420,3 +429,5 @@
     </p>
   </div>
 </section>
+
+feat(home): play a real video in the remote walkthrough tile

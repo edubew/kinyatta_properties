@@ -85,6 +85,13 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 3, sources.uniq.size
   end
 
+  test "the remote walkthrough tile is a real video player and the 360 tile is not" do
+    get root_url
+
+    assert_select "section.home-diaspora video", count: 1
+    assert_select "section.home-diaspora .viewing-card--video video[controls]", count: 1
+  end
+
   test "the FAQ feature video points at a real file" do
     get root_url
 
