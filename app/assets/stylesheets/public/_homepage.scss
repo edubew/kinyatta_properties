@@ -48,8 +48,6 @@
     max-width: 12ch;
   }
 
-  // The second colour in the headline: one phrase only, so it reads as emphasis.
-  // nowrap keeps the phrase together on its own line.
   &__accent {
     color: var(--copper-light);
     white-space: nowrap;
@@ -501,6 +499,32 @@
     letter-spacing: 0.2em;
   }
 
+  &__media {
+    align-self: stretch;
+    aspect-ratio: 9 / 16;
+    background: var(--slate-deep);
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-2);
+    height: 100%;
+  }
+
+  &--video {
+    grid-template-columns: 13rem 1fr;
+    align-items: center;
+  }
+
   &__copy {
     padding: var(--space-8) var(--space-6);
 
@@ -528,6 +552,17 @@
 
     &__visual {
       aspect-ratio: 16 / 9;
+    }
+
+    // Stacked, a full-width portrait player would fill the screen: keep it phone-sized.
+    &--video {
+      grid-template-columns: 1fr;
+    }
+
+    &__media {
+      justify-self: center;
+      width: min(100%, 15rem);
+      margin-top: var(--space-6);
     }
   }
 }
@@ -749,7 +784,6 @@
     margin-top: var(--space-8);
   }
 
-  // For owners who landed here: present, but quieter than the buyer actions.
   &__owner {
     margin: var(--space-8) 0 0;
     color: rgb(var(--white-rgb) / 0.92);
