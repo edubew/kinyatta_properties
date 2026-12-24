@@ -1,0 +1,25 @@
+<%# What the team has actually checked. A row only reads as done once a date has been entered. %>
+<section class="checks" aria-labelledby="checks-heading">
+  <h2 id="checks-heading">What we have checked</h2>
+  <p class="checks__intro">Dates show when our team completed each check. Nothing is marked as done until it has been.</p>
+
+  <ul class="checks__list">
+    <% property.verification_checks.each do |check| %>
+      <li class="checks__item<%= " checks__item--done" if check.done? %>">
+        <span class="checks__mark" aria-hidden="true">
+          <% if check.done? %>
+            <svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <% end %>
+        </span>
+        <span class="checks__label"><%= check.label %></span>
+        <span class="checks__status">
+          <% if check.done? %>
+            <span class="checks__sr">Completed on </span><time datetime="<%= check.date.iso8601 %>"><%= check.date.strftime("%-d %B %Y") %></time>
+          <% else %>
+            Not yet checked
+          <% end %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+</section>

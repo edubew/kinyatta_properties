@@ -118,4 +118,31 @@ class Admin::PropertiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.property-form"
     assert_select ".property-form__errors"
   end
+
+  test "the listing form has a date field for each check" do
+    get edit_admin_property_url(properties(:sample_house))
+
+    assert_response :success
+    %w[title_searched_on site_visited_on seller_verified_on].each do |field|
+      assert_select "input[type='date'][name='property[#{field}]']"
+    end
+  end
+
+  test "records the date a check was completed" do
+    property = properties(:sample_house)
+
+    patch admin_property_url(property), params: { property: { title_searched_on: "2026-11-20" } }
+
+    assert_redirected_to admin_property_url(property)
+    assert_equal Date.new(2026, 11, 20), property.reload.title_searched_on
+  end
+
+  test "refuses a check dated in the future" do
+    property = properties(:sample_house)
+
+    patch admin_property_url(property), params: { property: { site_visited_on: (Date.current + 2).iso8601 } }
+
+    assert_response :unprocessable_content
+    assert_nil property.reload.site_visited_on
+  end
 end

@@ -20,7 +20,7 @@ class EnquiriesController < ApplicationController
     if @enquiry.save
       redirect_to contact_path, notice: "Thanks, your question has been sent."
     else
-      redirect_to contact_path, alert: @enquiry.errors.full_messages.to_sentence
+      render "public_pages/contact", status: :unprocessable_content
     end
   end
 
@@ -31,6 +31,9 @@ class EnquiriesController < ApplicationController
   end
 
   def general_enquiry_params
-    params.expect(enquiry: [ :name, :phone, :email, :message ])
+    params.expect(enquiry: [
+      :name, :phone, :email, :message,
+      :interest, :property_kind, :areas, :budget, :min_bedrooms, :timeline
+    ])
   end
 end

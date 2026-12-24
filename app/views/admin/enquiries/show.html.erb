@@ -103,6 +103,29 @@
 
       </section>
 
+      <% if @enquiry.brief_details.any? %>
+        <section class="admin-panel enquiry-brief">
+
+          <div class="admin-panel__header">
+            <div>
+              <p class="admin-eyebrow">WHAT THEY ARE LOOKING FOR</p>
+              <h2 class="admin-panel__title">Customer brief</h2>
+              <p class="admin-panel__description">
+                Filled in by the customer on the contact form.
+              </p>
+            </div>
+          </div>
+
+          <dl class="crm-facts enquiry-facts">
+            <% @enquiry.brief_details.each do |label, value| %>
+              <dt><%= label %></dt>
+              <dd><%= value %></dd>
+            <% end %>
+          </dl>
+
+        </section>
+      <% end %>
+
       <section class="admin-panel enquiry-message-panel">
 
         <div class="admin-panel__header">

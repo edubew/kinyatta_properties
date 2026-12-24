@@ -23,10 +23,21 @@
     <p class="eyebrow">Start a conversation</p>
     <h2>Tell us what you are looking for.</h2>
     <p>An advisor will respond within one business day.</p>
-    <%= form_with model: Enquiry.new,
+    <%= form_with model: @enquiry,
       url: general_enquiries_path,
       class: "public-contact-form",
       html: { data: { turbo: false } } do |form| %>
+      <% if @enquiry.errors.any? %>
+        <div class="listing-request-errors" role="alert">
+          <p>Please check the form:</p>
+          <ul>
+            <% @enquiry.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
       <div class="public-contact-form__grid">
         <div>
           <%= form.label :name, "Name" %>
@@ -41,13 +52,42 @@
           <%= form.telephone_field :phone, required: true, autocomplete: "tel", placeholder: "+254" %>
         </div>
         <div>
-          <%= label_tag :interest, "I am interested in" %>
-          <%= select_tag :interest,
-            options_for_select(["Buying a property", "Selling a property", "Property valuation", "General enquiry"]) %>
+          <%= form.label :interest, "I am interested in" %>
+          <%= form.select :interest, Enquiry::INTERESTS.invert, selected: @enquiry.interest.presence || "buy" %>
         </div>
       </div>
-      <%= form.label :message, "Message" %>
-      <%= form.text_area :message, required: true, rows: 5, placeholder: "Tell us a little about what you need..." %>
+
+      <div class="public-contact-form__brief" role="group" aria-labelledby="brief-heading">
+        <p id="brief-heading" class="eyebrow">Your brief</p>
+        <p class="public-contact-form__hint">Optional. The more you tell us, the fewer questions we ask when we call.</p>
+        <div class="public-contact-form__grid">
+          <div>
+            <%= form.label :property_kind, "Property type" %>
+            <%= form.select :property_kind, Enquiry::PROPERTY_KINDS.invert, include_blank: "Any type" %>
+          </div>
+          <div>
+            <%= form.label :areas, "Areas" %>
+            <%= form.text_field :areas, maxlength: 200, placeholder: "e.g. Kilimani, Lavington" %>
+          </div>
+          <div class="public-contact-form__buyer-only">
+            <%= form.label :budget, "Budget" %>
+            <%= form.select :budget, Enquiry::BUDGETS.invert, include_blank: "Not sure yet" %>
+          </div>
+          <div class="public-contact-form__buyer-only">
+            <%= form.label :min_bedrooms, "Bedrooms" %>
+            <%= form.select :min_bedrooms, (1..5).map { |count| [ "#{count}+", count ] }, include_blank: "Any" %>
+          </div>
+          <div>
+            <%= form.label :timeline, "Timeline" %>
+            <%= form.select :timeline, Enquiry::TIMELINES.invert, include_blank: "Not sure yet" %>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :message, "Anything else we should know?" %>
+        <%= form.text_area :message, rows: 4, placeholder: "Optional" %>
+      </div>
       <%= form.submit "Send enquiry", class: "button button--signal" %>
     <% end %>
   </div>
