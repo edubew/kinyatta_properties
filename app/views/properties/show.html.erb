@@ -21,14 +21,18 @@
     <strong><%= property_price(@property) %></strong>
   </div>
 
-  <% if @property.photos.attached? %>
+  <% gallery_photos = @property.photos_cover_first.drop(1) %>
+
+  <% if gallery_photos.any? %>
     <div class="public-property-detail__photos">
-      <% @property.photos_cover_first.each_with_index do |photo, index| %>
-        <%= image_tag photo, alt: "#{@property.title}, photo #{index + 1}" %>
+      <% gallery_photos.each_with_index do |photo, index| %>
+        <%= image_tag photo, alt: "#{@property.title}, additional photo #{index + 1}" %>
       <% end %>
     </div>
-  <% else %>
-    <div class="public-property-detail__placeholder">Property photo not available</div>
+  <% elsif !@property.photos.attached? %>
+    <div class="public-property-detail__placeholder">
+      Property photo not available
+    </div>
   <% end %>
 
   <div class="public-property-detail__grid">
