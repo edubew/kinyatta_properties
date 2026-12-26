@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_072100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,7 +51,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stage", default: "new_lead", null: false
+    t.string "source", default: "other", null: false
+    t.string "lost_reason"
+    t.datetime "stage_changed_at"
+    t.datetime "converted_at"
     t.index ["agent_id", "phone"], name: "index_contacts_on_agent_id_and_phone", unique: true
+    t.index ["stage"], name: "index_contacts_on_stage"
   end
 
   create_table "enquiries", force: :cascade do |t|
@@ -89,6 +95,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
     t.index ["contact_id"], name: "index_follow_ups_on_contact_id"
     t.index ["due_on", "status"], name: "index_follow_ups_on_due_on_and_status"
     t.index ["enquiry_id"], name: "index_follow_ups_on_enquiry_id"
+  end
+
+  create_table "interactions", force: :cascade do |t|
+    t.bigint "contact_id", null: false
+    t.bigint "user_id"
+    t.bigint "enquiry_id"
+    t.string "kind", null: false
+    t.text "body"
+    t.string "from_stage"
+    t.string "to_stage"
+    t.datetime "occurred_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id", "occurred_at"], name: "index_interactions_on_contact_id_and_occurred_at"
+    t.index ["contact_id"], name: "index_interactions_on_contact_id"
+    t.index ["enquiry_id"], name: "index_interactions_on_enquiry_id"
+    t.index ["user_id"], name: "index_interactions_on_user_id"
   end
 
   create_table "listing_requests", force: :cascade do |t|
@@ -170,6 +193,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
   add_foreign_key "enquiries", "properties"
   add_foreign_key "follow_ups", "contacts"
   add_foreign_key "follow_ups", "enquiries"
+  add_foreign_key "interactions", "contacts"
+  add_foreign_key "interactions", "enquiries"
+  add_foreign_key "interactions", "users"
   add_foreign_key "listing_requests", "properties"
   add_foreign_key "listing_requests", "users", column: "assigned_agent_id"
   add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
