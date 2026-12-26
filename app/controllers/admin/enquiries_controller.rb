@@ -75,20 +75,22 @@ class Admin::EnquiriesController < Admin::BaseController
       name: @enquiry.name,
       phone: @enquiry.phone,
       email: @enquiry.email,
-      contact_type: "buyer",
+      contact_type: @enquiry.suggested_contact_type,
+      source: "website",
       notes: @enquiry.message
     )
 
     existing_contact = Contact.visible_to(Current.user)
       .find_by(phone: candidate.phone)
 
+    contact = existing_contact || candidate
+
     Contact.transaction do
       candidate.save! unless existing_contact
 
-      @enquiry.update!(contact: existing_contact || candidate)
+      @enquiry.update!(contact: contact)
+      contact.log_enquiry!(@enquiry)
     end
-
-    contact = existing_contact || candidate
 
     redirect_to admin_contact_path(contact),
       notice: existing_contact.present? ?
@@ -105,7 +107,10 @@ class Admin::EnquiriesController < Admin::BaseController
       Contact.visible_to(Current.user).find(params[:contact_id])
     end
 
-    @enquiry.update!(contact: contact)
+    Enquiry.transaction do
+      @enquiry.update!(contact: contact)
+      contact&.log_enquiry!(@enquiry)
+    end
 
     redirect_to admin_enquiry_path(@enquiry),
       notice: contact.present? ? "Contact linked." : "Contact unlinked."

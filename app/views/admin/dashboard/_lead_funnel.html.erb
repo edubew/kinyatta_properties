@@ -1,0 +1,71 @@
+<%# Where every contact stands, as one bar and a tile per stage. Counts only what the signed-in person may see. %>
+<section class="admin-panel lead-funnel" aria-labelledby="lead-funnel-title">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">SALES PIPELINE</p>
+      <h2 class="admin-panel__title" id="lead-funnel-title">Lead pipeline</h2>
+      <p class="admin-panel__description">
+        Where every contact stands right now.
+      </p>
+    </div>
+
+    <%= link_to "Open pipeline",
+        admin_pipeline_path,
+        class: "admin-panel__action" %>
+  </div>
+
+  <% funnel_total = stage_counts.values.sum %>
+
+  <% if funnel_total.positive? %>
+
+    <div class="lead-funnel__bar" role="img"
+         aria-label="<%= Contact::STAGES.map { |stage, label| "#{stage_counts.fetch(stage, 0)} #{label.downcase}" }.to_sentence %>">
+      <% Contact::STAGES.each_key do |stage| %>
+        <% if stage_counts.fetch(stage, 0).positive? %>
+          <span class="lead-funnel__segment lead-funnel__segment--<%= stage %>"
+                style="--share: <%= stage_counts.fetch(stage) %>"></span>
+        <% end %>
+      <% end %>
+    </div>
+
+    <ul class="lead-funnel__stages">
+      <% Contact::STAGES.each do |stage, label| %>
+        <li>
+          <%= link_to admin_pipeline_path(anchor: "stage-#{stage}"),
+              class: "lead-funnel__stage" do %>
+            <span class="lead-funnel__key lead-funnel__key--<%= stage %>" aria-hidden="true"></span>
+            <span class="lead-funnel__count"><%= stage_counts.fetch(stage, 0) %></span>
+            <span class="lead-funnel__label"><%= label %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+
+    <% if stale_count.positive? %>
+      <p class="lead-funnel__attention">
+        <% attention_text = "#{pluralize(stale_count, "lead")} #{stale_count == 1 ? "needs" : "need"} attention" %>
+        <%= link_to attention_text,
+            admin_pipeline_path(attention: 1),
+            class: "lead-funnel__attention-link" %>
+        <span>No activity for <%= pluralize(Contact::STALE_AFTER.in_days.to_i, "day") %> and no follow-up booked.</span>
+      </p>
+    <% else %>
+      <p class="lead-funnel__attention lead-funnel__attention--clear">
+        Every open lead has been touched recently or has a follow-up booked.
+      </p>
+    <% end %>
+
+  <% else %>
+
+    <div class="admin-empty-state">
+      <h3>No contacts yet</h3>
+      <p>
+        Add a contact, or save an enquiry as a contact,
+        and it will start here as a new lead.
+      </p>
+    </div>
+
+  <% end %>
+
+</section>

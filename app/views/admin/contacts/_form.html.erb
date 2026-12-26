@@ -40,6 +40,12 @@
       </div>
 
       <div class="crm-form__field">
+        <%= form.label :source, "Where did they come from?" %>
+        <%= form.select :source,
+            Contact::SOURCES.map { |value, label| [label, value] } %>
+      </div>
+
+      <div class="crm-form__field">
         <%= form.label :phone, "Phone number" %>
         <%= form.telephone_field :phone,
             required: true,

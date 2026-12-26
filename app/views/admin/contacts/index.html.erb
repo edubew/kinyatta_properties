@@ -80,11 +80,18 @@
             { selected: @selected_type } %>
       </div>
 
+      <div class="crm-toolbar__field">
+        <%= form.label :stage, "Stage" %>
+        <%= form.select :stage,
+            [["All stages", ""]] + Contact::STAGES.map { |value, label| [label, value] },
+            { selected: @selected_stage } %>
+      </div>
+
       <div class="crm-toolbar__actions">
         <%= form.submit "Search",
             class: "admin-button admin-button--primary" %>
 
-        <% if @search_query.present? || @selected_type.present? %>
+        <% if @search_query.present? || @selected_type.present? || @selected_stage.present? %>
           <%= link_to "Clear",
               admin_contacts_path,
               class: "crm-clear-link" %>
@@ -102,6 +109,7 @@
             <tr>
               <th scope="col">Contact</th>
               <th scope="col">Type</th>
+              <th scope="col">Stage</th>
               <th scope="col">Phone</th>
               <th scope="col">Email</th>
               <% if Current.user.owner? %>
@@ -126,6 +134,8 @@
                     <%= contact.contact_type.humanize %>
                   </span>
                 </td>
+
+                <td><%= stage_badge(contact.stage) %></td>
 
                 <td><%= contact.phone %></td>
 
@@ -160,7 +170,7 @@
             <% if @total_count.zero? %>
               Add your first contact to start building your customer database.
             <% else %>
-              Try a different search term or contact type.
+              Try a different search term, contact type or stage.
             <% end %>
           </p>
 

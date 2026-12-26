@@ -13,6 +13,9 @@ class Enquiry < ApplicationRecord
   # Budget and bedrooms only mean something to someone buying or renting.
   SEEKING = %w[buy rent].freeze
 
+  # People selling or asking for a valuation are sellers when saved as a contact.
+  SELLING = %w[sell valuation].freeze
+
   PROPERTY_KINDS = { "house" => "House", "apartment" => "Apartment", "land" => "Land" }.freeze
 
   # Same "up to" steps as the search form on the properties page.
@@ -79,6 +82,10 @@ class Enquiry < ApplicationRecord
 
   def status_label
     STATUS_LABELS.fetch(status, status.to_s.humanize)
+  end
+
+  def suggested_contact_type
+    SELLING.include?(interest) ? "seller" : "buyer"
   end
 
   # What the person told us they want, as label and value pairs. Empty when they skipped the brief.

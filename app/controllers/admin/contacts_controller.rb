@@ -6,6 +6,7 @@ class Admin::ContactsController < Admin::BaseController
 
     @search_query = params[:q].to_s.strip
     @selected_type = params[:contact_type].to_s
+    @selected_stage = params[:stage].to_s
 
     if @search_query.present?
       query = "%#{ActiveRecord::Base.sanitize_sql_like(@search_query)}%"
@@ -22,6 +23,12 @@ class Admin::ContactsController < Admin::BaseController
       @selected_type = ""
     end
 
+    if Contact::STAGES.key?(@selected_stage)
+      contacts = contacts.where(stage: @selected_stage)
+    else
+      @selected_stage = ""
+    end
+
     @contacts = contacts.includes(:agent, :follow_ups).order(:name)
 
     visible_contacts = Contact.visible_to(Current.user)
@@ -34,10 +41,13 @@ class Admin::ContactsController < Admin::BaseController
       .where(contact: @contact)
       .includes(:property)
       .order(created_at: :desc)
+
+    @interactions = @contact.interactions.includes(:user).newest_first
+    @team = User.active.order(:name) if Current.user.owner?
   end
 
   def new
-    @contact = Current.user.contacts.build
+    @contact = Current.user.contacts.build(source: "phone_call")
   end
 
   def create
@@ -75,6 +85,7 @@ class Admin::ContactsController < Admin::BaseController
       :phone,
       :email,
       :contact_type,
+      :source,
       :notes
     ])
   end

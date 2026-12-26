@@ -66,4 +66,80 @@ class Admin::EnquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".enquiry-brief", count: 0
   end
+
+  test "saving an enquiry as a contact notes the source and puts the enquiry in its history" do
+    enquiry = enquiries(:sample_enquiry)
+
+    assert_difference [ "Contact.count", "Interaction.count" ], 1 do
+      post save_contact_admin_enquiry_url(enquiry)
+    end
+
+    contact = enquiry.reload.contact
+    assert_equal "website", contact.source
+    assert_equal "buyer", contact.contact_type
+    assert_equal "new_lead", contact.stage
+
+    entry = contact.interactions.sole
+    assert_equal "enquiry", entry.kind
+    assert_equal enquiry, entry.enquiry
+    assert_nil entry.user
+    assert_equal enquiry.created_at.to_i, entry.occurred_at.to_i
+    assert_includes entry.body, "SAMPLE: Is this still available?"
+  end
+
+  test "an enquiry about selling is saved as a seller" do
+    enquiry = enquiries(:sample_enquiry)
+    enquiry.update!(interest: "sell")
+
+    post save_contact_admin_enquiry_url(enquiry)
+
+    assert_equal "seller", enquiry.reload.contact.contact_type
+  end
+
+  test "an existing contact with the same phone number is linked and gets the enquiry in its history" do
+    enquiry = enquiries(:sample_enquiry)
+    existing = Contact.create!(agent: users(:owner), name: "SAMPLE Existing", phone: enquiry.phone, contact_type: "buyer")
+
+    assert_no_difference "Contact.count" do
+      assert_difference "Interaction.count", 1 do
+        post save_contact_admin_enquiry_url(enquiry)
+      end
+    end
+
+    assert_equal existing, enquiry.reload.contact
+    assert_equal [ "enquiry" ], existing.interactions.map(&:kind)
+  end
+
+  test "linking an enquiry to a contact puts it in that contact's history once" do
+    enquiry = enquiries(:sample_enquiry)
+    contact = Contact.create!(agent: users(:owner), name: "SAMPLE Existing", phone: "0733000009", contact_type: "buyer")
+
+    2.times { patch link_contact_admin_enquiry_url(enquiry), params: { contact_id: contact.id } }
+
+    assert_equal contact, enquiry.reload.contact
+    assert_equal [ "enquiry" ], contact.interactions.map(&:kind)
+  end
+
+  test "unlinking an enquiry leaves the history alone" do
+    enquiry = enquiries(:sample_enquiry)
+    contact = Contact.create!(agent: users(:owner), name: "SAMPLE Existing", phone: "0733000009", contact_type: "buyer")
+    patch link_contact_admin_enquiry_url(enquiry), params: { contact_id: contact.id }
+
+    patch link_contact_admin_enquiry_url(enquiry), params: { contact_id: "" }
+
+    assert_nil enquiry.reload.contact
+    assert_equal 1, contact.interactions.count
+  end
+
+  test "an enquiry with a very long message can still be saved as a contact" do
+    enquiry = enquiries(:sample_enquiry)
+    enquiry.update_columns(message: "a" * 2000)
+
+    assert_difference "Contact.count", 1 do
+      post save_contact_admin_enquiry_url(enquiry)
+    end
+
+    entry = enquiry.reload.contact.interactions.sole
+    assert_operator entry.body.length, :<=, Interaction::BODY_LIMIT
+  end
 end

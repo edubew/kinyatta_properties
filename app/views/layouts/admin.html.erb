@@ -82,6 +82,22 @@
               <% end %>
             <% end %>
 
+            <%= link_to admin_pipeline_path,
+                class: ["admin-nav__link",
+                  ("is-active" if request.path.start_with?(admin_pipeline_path))],
+                aria: { current: (request.path.start_with?(admin_pipeline_path) ? "page" : nil) } do %>
+              <%= render "admin/shared/icon", name: "pipeline" %>
+              <span>Pipeline</span>
+
+              <% stale_leads = Contact.visible_to(Current.user).stale.count %>
+
+              <% if stale_leads.positive? %>
+                <span class="admin-nav__badge badge--attention">
+                  <%= stale_leads %>
+                </span>
+              <% end %>
+            <% end %>
+
             <%= link_to admin_contacts_path,
                 class: ["admin-nav__link",
                   ("is-active" if request.path.start_with?(admin_contacts_path))],
