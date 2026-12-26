@@ -1,4 +1,3 @@
-
 class Admin::DashboardController < Admin::BaseController
   def show
     listings = Property.visible_to(Current.user)
@@ -25,6 +24,11 @@ class Admin::DashboardController < Admin::BaseController
       .with_attached_photos
       .order(updated_at: :desc)
       .limit(4)
+
+    # Lead pipeline
+    contacts = Contact.visible_to(Current.user)
+    @stage_counts = contacts.group(:stage).count
+    @stale_contact_count = contacts.stale.count
 
     listing_requests = ListingRequest.visible_to(Current.user)
 

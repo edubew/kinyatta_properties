@@ -1,0 +1,85 @@
+<%# Calls, messages, viewings and notes, newest first. Entries are never edited or deleted. %>
+<% entries = interactions.to_a %>
+
+<section class="admin-panel activity-panel" id="activity" aria-labelledby="activity-title">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">CONVERSATION HISTORY</p>
+      <h2 class="admin-panel__title" id="activity-title">Activity</h2>
+      <p class="admin-panel__description">
+        Entries cannot be edited or deleted, so correct a mistake with a new note.
+      </p>
+    </div>
+
+    <strong><%= entries.size %></strong>
+  </div>
+
+  <%= form_with scope: :interaction,
+      url: admin_contact_interactions_path(contact),
+      class: "activity-form" do |form| %>
+
+    <div class="crm-form__field">
+      <%= form.label :kind, "What happened" %>
+      <%= form.select :kind,
+          Interaction::LOGGABLE_KINDS.map { |kind| [ Interaction::KINDS.fetch(kind), kind ] } %>
+    </div>
+
+    <div class="crm-form__field">
+      <%= form.label :body, "Details" %>
+      <%= form.text_area :body,
+          rows: 3,
+          required: true,
+          maxlength: 2000,
+          placeholder: "What was said or agreed?" %>
+    </div>
+
+    <div class="activity-form__actions">
+      <%= form.submit "Log activity", class: "admin-button admin-button--primary" %>
+    </div>
+
+  <% end %>
+
+  <% if entries.any? %>
+
+    <ol class="activity-timeline">
+      <% entries.each do |entry| %>
+        <li class="activity-entry activity-entry--<%= entry.kind %>">
+
+          <div class="activity-entry__head">
+            <span class="activity-entry__kind"><%= entry.kind_label %></span>
+
+            <time class="activity-entry__time" datetime="<%= entry.occurred_at.iso8601 %>">
+              <%= entry.occurred_at.strftime("%-d %b %Y, %H:%M") %>
+            </time>
+          </div>
+
+          <% headline = interaction_headline(entry) %>
+          <% if headline %>
+            <p class="activity-entry__headline"><%= headline %></p>
+          <% end %>
+
+          <% if entry.body.present? %>
+            <div class="activity-entry__body">
+              <%= simple_format(entry.body) %>
+            </div>
+          <% end %>
+
+          <p class="activity-entry__by">
+            <%= entry.user ? "by #{entry.user.name}" : "Recorded automatically" %>
+          </p>
+
+        </li>
+      <% end %>
+    </ol>
+
+  <% else %>
+
+    <div class="admin-empty-state">
+      <h3>No activity yet</h3>
+      <p>Log the first call, message or note above and it will appear here.</p>
+    </div>
+
+  <% end %>
+
+</section>
