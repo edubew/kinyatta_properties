@@ -40,6 +40,7 @@ class Enquiry < ApplicationRecord
   belongs_to :property, optional: true
   belongs_to :contact, optional: true, inverse_of: :enquiries
   has_many :follow_ups, dependent: :nullify
+  has_many :notifications, as: :subject, dependent: :destroy
 
   scope :visible_to, ->(user) { user.owner? ? all : where(property: Property.visible_to(user)) }
 
@@ -51,6 +52,7 @@ class Enquiry < ApplicationRecord
   normalizes :areas, with: ->(areas) { areas.squish.presence }
 
   before_validation :drop_buyer_fields_for_other_interests
+  after_create_commit :alert_the_team
 
   validates :name, presence: true, length: { maximum: 100 }
   validates :phone, format: { with: /\A\+?\d{9,15}\z/, message: "should be a valid phone number" }
@@ -101,6 +103,14 @@ class Enquiry < ApplicationRecord
   end
 
   private
+
+  # Runs in the background, so the visitor never waits on it. If even queueing it fails, the
+  # enquiry is still saved and the problem is reported rather than shown to the visitor.
+  def alert_the_team
+    NotifyOfEnquiryJob.perform_later(self)
+  rescue StandardError => error
+    Rails.error.report(error, handled: true, context: { enquiry_id: id })
+  end
 
   def drop_buyer_fields_for_other_interests
     return if interest.blank? || SEEKING.include?(interest)

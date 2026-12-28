@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_072100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_064023) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -134,6 +134,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_072100) do
     t.index ["status", "created_at"], name: "index_listing_requests_on_status_and_created_at"
   end
 
+  create_table "notification_deliveries", force: :cascade do |t|
+    t.bigint "notification_id", null: false
+    t.string "channel", null: false
+    t.string "status", default: "pending", null: false
+    t.integer "attempts", default: 0, null: false
+    t.string "destination"
+    t.string "provider_reference"
+    t.text "detail"
+    t.datetime "sent_at"
+    t.datetime "claimed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["notification_id", "channel"], name: "index_notification_deliveries_on_notification_id_and_channel", unique: true
+    t.index ["status", "created_at"], name: "index_notification_deliveries_on_status_and_created_at"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.bigint "recipient_id", null: false
+    t.string "kind", null: false
+    t.string "subject_type", null: false
+    t.bigint "subject_id", null: false
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipient_id", "kind", "subject_type", "subject_id"], name: "index_notifications_on_recipient_and_subject", unique: true
+    t.index ["subject_type", "subject_id"], name: "index_notifications_on_subject_type_and_subject_id"
+  end
+
   create_table "properties", force: :cascade do |t|
     t.string "title", null: false
     t.string "kind", null: false
@@ -198,6 +226,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_072100) do
   add_foreign_key "interactions", "users"
   add_foreign_key "listing_requests", "properties"
   add_foreign_key "listing_requests", "users", column: "assigned_agent_id"
+  add_foreign_key "notification_deliveries", "notifications"
+  add_foreign_key "notifications", "users", column: "recipient_id"
   add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
   add_foreign_key "properties", "users", column: "agent_id"
   add_foreign_key "sessions", "users"

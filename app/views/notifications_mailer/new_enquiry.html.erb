@@ -1,0 +1,38 @@
+<h1 style="font-size: 18px;"><%= @text.headline %></h1>
+
+<p>
+  <%= @text.context %>
+</p>
+
+<table cellpadding="4" cellspacing="0" role="presentation">
+  <tr>
+    <th align="left" scope="row">Phone</th>
+    <td><%= link_to @enquiry.phone, "tel:#{@enquiry.phone}" %></td>
+  </tr>
+  <% if @enquiry.email.present? %>
+    <tr>
+      <th align="left" scope="row">Email</th>
+      <td><%= mail_to @enquiry.email %></td>
+    </tr>
+  <% end %>
+  <% @enquiry.brief_details.each do |label, value| %>
+    <tr>
+      <th align="left" scope="row"><%= label %></th>
+      <td><%= value %></td>
+    </tr>
+  <% end %>
+</table>
+
+<% if @enquiry.message.present? %>
+  <p><strong>Their message</strong></p>
+  <%# Escaped, not sanitized: a stranger's message must not bring images or links into this email. %>
+  <%= simple_format(h(@enquiry.message.truncate(600)), {}, sanitize: false) %>
+<% end %>
+
+<p>
+  <%= link_to "Open this enquiry in the CRM", admin_enquiry_url(@enquiry) %>
+</p>
+
+<p style="font-size: 12px;">
+  You are receiving this because you look after new enquiries at LEUK Properties.
+</p>
