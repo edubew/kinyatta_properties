@@ -1,0 +1,82 @@
+<% content_for :title, "Notifications" %>
+
+<div class="crm-page notifications-page">
+
+  <header class="admin-page__heading">
+
+    <div>
+      <p class="admin-eyebrow">ALERTS</p>
+      <h1 class="admin-page__title">Notifications</h1>
+      <p class="admin-page__intro">
+        <% if @unread_count.positive? %>
+          <%= pluralize(@unread_count, "alert") %> you have not opened yet.
+        <% else %>
+          You are all caught up.
+        <% end %>
+      </p>
+    </div>
+
+    <% if @unread_count.positive? %>
+      <%= button_to "Mark all as read",
+          mark_all_read_admin_notifications_path,
+          method: :patch,
+          class: "admin-button admin-button--secondary" %>
+    <% end %>
+
+  </header>
+
+  <% if @channels %>
+    <section class="admin-panel notification-channels" aria-labelledby="notification-channels-title">
+
+      <div class="admin-panel__header">
+        <div>
+          <p class="admin-eyebrow">HOW THE TEAM IS TOLD</p>
+          <h2 class="admin-panel__title" id="notification-channels-title">Alert channels</h2>
+          <p class="admin-panel__description">
+            Every new enquiry shows up here. Email and text messages go on top once they are set up.
+          </p>
+        </div>
+      </div>
+
+      <ul class="channel-list">
+        <li class="channel-list__item">
+          <span class="channel-list__name">In the app</span>
+          <span class="channel-list__state is-on">Always on</span>
+        </li>
+
+        <% @channels.each do |channel, label| %>
+          <% ready = Notifications::Settings.configured?(channel) %>
+          <li class="channel-list__item">
+            <span class="channel-list__name"><%= label %></span>
+            <span class="channel-list__state <%= "is-on" if ready %>">
+              <%= ready ? "Ready" : "Not set up yet" %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+
+    </section>
+  <% end %>
+
+  <% if @notifications.any? %>
+
+    <ol class="notification-list">
+      <% @notifications.each do |notification| %>
+        <%= render "notification", notification: notification %>
+      <% end %>
+    </ol>
+
+  <% else %>
+
+    <section class="admin-panel">
+      <div class="admin-empty-state">
+        <h3>No notifications yet</h3>
+        <p>
+          When someone sends an enquiry through the website, you will see it here straight away.
+        </p>
+      </div>
+    </section>
+
+  <% end %>
+
+</div>

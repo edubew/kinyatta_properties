@@ -36,6 +36,10 @@ Rails.application.routes.draw do
       end
     end
 
+    resources :notifications, only: :index do
+      collection { patch :mark_all_read }
+    end
+
     resources :listing_requests, only: %i[index show update] do
       member do
         get :new_property

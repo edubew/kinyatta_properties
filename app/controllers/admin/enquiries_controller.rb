@@ -47,6 +47,12 @@ class Admin::EnquiriesController < Admin::BaseController
   end
 
   def show
+    Notification.mark_read_for(Current.user, @enquiry)
+
+    if Current.user.owner?
+      @alerts = Notification.where(subject: @enquiry).includes(:recipient, :deliveries).order(:id)
+    end
+
     @contacts = Contact.visible_to(Current.user).order(:name)
 
     @linked_contact = if @enquiry.contact_id.present?

@@ -1,0 +1,11 @@
+<ul class="delivery-list">
+  <% deliveries.each do |delivery| %>
+    <li class="delivery delivery--<%= delivery.status %>">
+      <span class="delivery__label"><%= delivery_label(delivery) %></span>
+
+      <% if delivery_note(delivery) %>
+        <span class="delivery__note"><%= delivery_note(delivery) %></span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
