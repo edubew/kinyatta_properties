@@ -65,6 +65,7 @@
 **Options Considered:** Shared access for all agents or restrict access to their own records. Delete accounts when no longer needed or deactivate them. Allow self-registration or let the owner manage agent accounts.
 
 **Decision:**
+
 - Agents see only their own listings and enquiries on them and the owner sees everything
 - Every admin lookup starts from visible_to. Records belonging to another agent return 404, not 403, so their IDs cannot be used to probe for other agents' records.
 - Deactivation destroys open sessions, and account status is checked on every request so access is revoked immediately.
@@ -74,3 +75,28 @@
 - No dedicated "My account" password-change page; the owner sets starting passwords for agents. A password-reset-by-email flow was subsequently implemented through `PasswordsController` and `PasswordsMailer`; production email delivery and reset-link host configuration still need verification.
 
 **Trade-offs:** Deactivated agents' listings remain assigned to them until the owner reassigns them. This requires manual intervention but preserves historical records. Password management also remains the owner's responsibility. The missing password features are intentional omissions, not bugs.
+
+## 7. Alerts for new enquiries
+
+**Context:** The client wants to be told as soon as an enquiry arrives, by SMS and email and perhaps WhatsApp, because a slow reply loses leads. The app runs on Render's free tier, which blocks outbound SMTP, and no mail or SMS provider had been chosen. Payments and documents will need the same kind of alert later.
+
+**Options considered:**
+
+- Email and SMS only: quickest, but nothing is visible until a provider is set up, and there is no record of whether a message went out.
+- A notification centre only: works with no setup, but does not reach someone who is not logged in.
+- Both: an in-app alert for every recipient, plus email and SMS deliveries on top, each recorded.
+
+**Decision:**
+
+- Every alert is a `Notification` row for one person, shown in the app with a read state. Each email or SMS is a `NotificationDelivery` row that moves from pending to sent, failed (with the reason) or skipped (channel not set up, no phone number, hourly cap), so "did he get it?" always has an answer.
+- The owner is alerted by email and SMS. The listing's agent is alerted by email only, because SMS costs money. Both are one line each in `Notifications::Settings`.
+- Alerts are created by an `after_create_commit` callback on `Enquiry`, because enquiries are created in four places. The callback only queues a job, and a failure to queue is reported rather than shown to the visitor.
+- Providers are Resend (email) and Africa's Talking (SMS), both called with `Net::HTTP` so no gem or `Gemfile.lock` change was needed. Each is one small class, so changing provider means replacing one file.
+- Because the enquiry form is public, the text message never includes what the visitor wrote, the name in it is cut down to plain letters, digits, spaces, apostrophes and hyphens so no web address or short link can get through, and each person is capped at 60 emails and 20 texts an hour.
+- A delivery is claimed by one worker at a time (a `claimed_at` hold that runs out after two minutes), so a duplicate job or a second process cannot send the same alert together. An unexpected error closes the delivery as failed and is reported, rather than leaving it pending. Trouble reaching the database is the exception: it says nothing about the alert, so the delivery stays pending to be picked up again.
+- A delivery left pending for ten minutes shows as "delayed". The next new enquiry queues it again, and one older than a day is closed as failed instead of being sent late.
+- Only the owner sees what a provider said when something fails. Agents see that it did not go through.
+- Email counts as ready only when a way of sending is chosen and, for Resend, `MAIL_FROM` is set, because Resend refuses mail from an address it does not know.
+- Visibility follows the rest of the app: a person sees only their own alerts, and only while they can still see the enquiry.
+
+**Trade-offs:** Production uses Rails' in-process queue, so a retry waiting when the app restarts is lost. The delivery log shows it as delayed and the next enquiry picks it up (`notifications:retry_pending` does the same, but Render's free tier has no shell to run it), so recovery can be slow on a quiet day. Solid Queue would remove the problem. Jobs hold a database connection while the provider answers, so the HTTP timeouts are short (3 seconds to connect, 6 to read). A timeout leaves it unknown whether the provider acted, so a retry can very rarely send twice; losing an alert was judged worse than a duplicate. The hourly cap counts every alert, so a burst of junk enquiries can use up the owner's allowance and a real enquiry in the same hour then reaches the app and email only; skipped texts are not sent later. Resend only sends from a verified address or domain, which needs DNS access. WhatsApp needs a Meta-approved business account and message templates, so it is not built. Channel and status values are checked in the models, not by database constraints.
