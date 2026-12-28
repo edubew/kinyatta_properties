@@ -216,6 +216,10 @@
   </div>
 
 
+  <!-- Lead pipeline -->
+  <%= render "lead_funnel", stage_counts: @stage_counts, stale_count: @stale_contact_count %>
+
+
   <!-- Property listings and inventory -->
   <div class="dashboard-grid dashboard-grid--secondary">
 

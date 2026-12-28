@@ -105,4 +105,17 @@ class EnquiryTest < ActiveSupport::TestCase
       Enquiry.brief_from_search("kind" => "castle", "max_price" => "7", "beds" => "99", "other" => "x")
     )
   end
+
+  test "people selling or asking for a valuation are suggested as sellers" do
+    assert_equal "seller", Enquiry.new(interest: "sell").suggested_contact_type
+    assert_equal "seller", Enquiry.new(interest: "valuation").suggested_contact_type
+  end
+
+  test "everyone else is suggested as a buyer" do
+    %w[buy rent other].each do |interest|
+      assert_equal "buyer", Enquiry.new(interest: interest).suggested_contact_type
+    end
+
+    assert_equal "buyer", Enquiry.new.suggested_contact_type
+  end
 end

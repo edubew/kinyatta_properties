@@ -1,0 +1,18 @@
+<%= @text.headline %>
+<%= @text.context %>
+
+Phone: <%= @enquiry.phone %>
+<% if @enquiry.email.present? %>
+Email: <%= @enquiry.email %>
+<% end %>
+<% @enquiry.brief_details.each do |label, value| %>
+<%= label %>: <%= value %>
+<% end %>
+<% if @enquiry.message.present? %>
+
+Their message:
+<%= @enquiry.message.truncate(600) %>
+<% end %>
+
+Open this enquiry in the CRM:
+<%= admin_enquiry_url(@enquiry) %>

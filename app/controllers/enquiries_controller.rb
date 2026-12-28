@@ -1,7 +1,7 @@
 class EnquiriesController < ApplicationController
   allow_unauthenticated_access
 
-  rate_limit to: 5, within: 10.minutes, only: :create
+  rate_limit to: 5, within: 10.minutes, only: %i[create general]
 
   def create
     @property = Property.published.find(params.expect(:property_id))

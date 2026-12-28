@@ -267,6 +267,10 @@
 
       </section>
 
+      <% if Current.user.owner? %>
+        <%= render "admin/enquiries/alerts", alerts: @alerts %>
+      <% end %>
+
     </div>
 
   </div>

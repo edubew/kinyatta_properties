@@ -1,0 +1,152 @@
+<%# Where this contact is in the sales conversation, and what can be done about it. %>
+<% steps = Contact::OPEN_STAGES + [ "client" ] %>
+<% current_index = steps.index(contact.stage) %>
+
+<%# The move form opens on the next stage along, so the common move is one click. %>
+<% open_position = Contact::OPEN_STAGES.index(contact.stage) %>
+<% suggested_stage = open_position && Contact::OPEN_STAGES[open_position + 1] %>
+
+<section class="admin-panel pipeline-panel" id="pipeline" aria-labelledby="pipeline-title">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">SALES PIPELINE</p>
+      <h2 class="admin-panel__title" id="pipeline-title">Pipeline</h2>
+      <p class="admin-panel__description">
+        Every move is written into the activity below, with who made it and when.
+      </p>
+    </div>
+  </div>
+
+  <ol class="pipeline-steps" aria-label="Pipeline stages">
+    <% steps.each_with_index do |stage, index| %>
+      <%= tag.li class: [
+            "pipeline-steps__item",
+            ("is-done" if current_index && index < current_index),
+            ("is-current" if stage == contact.stage)
+          ],
+          aria: { current: (stage == contact.stage ? "step" : nil) } do %>
+        <span class="pipeline-steps__mark" aria-hidden="true"><%= index + 1 %></span>
+        <span class="pipeline-steps__label"><%= Contact::STAGES.fetch(stage) %></span>
+      <% end %>
+    <% end %>
+  </ol>
+
+  <% if contact.stage_client? %>
+
+    <p class="pipeline-note">
+      <% if contact.converted_at %>
+        Client since <%= l(contact.converted_at.to_date, format: :long) %>.
+      <% else %>
+        This contact is a client.
+      <% end %>
+      Everything that happened before is kept in the activity below.
+    </p>
+
+  <% elsif contact.stage_lost? %>
+
+    <p class="pipeline-note">
+      Marked as lost<% if contact.lost_reason_label %>: <%= contact.lost_reason_label.downcase %><% end %>.
+      Move them back to an open stage if they come back.
+    </p>
+
+  <% end %>
+
+  <div class="pipeline-controls">
+
+    <% unless contact.stage_client? %>
+
+      <%= form_with url: admin_contact_stage_path(contact), method: :patch, class: "pipeline-form" do %>
+        <h3 class="pipeline-form__title">
+          <%= contact.stage_lost? ? "Reopen this lead" : "Move to another stage" %>
+        </h3>
+
+        <div class="crm-form__field">
+          <%= label_tag :move_stage, "Stage" %>
+          <%= select_tag :stage,
+              options_for_select(
+                (Contact::OPEN_STAGES - [ contact.stage ]).map { |stage| [ Contact::STAGES.fetch(stage), stage ] },
+                suggested_stage
+              ),
+              id: "move_stage",
+              prompt: (suggested_stage ? nil : "Choose a stage"),
+              required: suggested_stage.nil? %>
+        </div>
+
+        <div class="crm-form__field">
+          <%= label_tag :move_note, "Note (optional)" %>
+          <%= text_field_tag :note, nil, id: "move_note", maxlength: 2000, placeholder: "What changed?" %>
+        </div>
+
+        <%= submit_tag(contact.stage_lost? ? "Reopen" : "Move",
+            class: "admin-button admin-button--primary") %>
+      <% end %>
+
+    <% end %>
+
+    <% if contact.open? %>
+
+      <div class="pipeline-form">
+        <h3 class="pipeline-form__title">Convert to client</h3>
+
+        <p class="pipeline-form__hint">
+          They keep every call, note and enquiry on this page.
+          A client cannot be moved back to a lead.
+        </p>
+
+        <%= button_to "Convert to client",
+            admin_contact_stage_path(contact),
+            method: :patch,
+            params: { stage: "client" },
+            form: { data: { turbo_confirm: "Convert #{contact.name} to a client? This cannot be undone." } },
+            class: "admin-button admin-button--primary" %>
+      </div>
+
+      <%= form_with url: admin_contact_stage_path(contact), method: :patch, class: "pipeline-form" do %>
+        <h3 class="pipeline-form__title">Mark as lost</h3>
+
+        <%= hidden_field_tag :stage, "lost", id: nil %>
+
+        <div class="crm-form__field">
+          <%= label_tag :lost_reason, "Reason" %>
+          <%= select_tag :lost_reason,
+              options_for_select(Contact::LOST_REASONS.map { |key, label| [ label, key ] }),
+              prompt: "Choose a reason",
+              required: true %>
+        </div>
+
+        <div class="crm-form__field">
+          <%= label_tag :lost_note, "Note (optional)" %>
+          <%= text_field_tag :note, nil, id: "lost_note", maxlength: 2000, placeholder: "Anything worth remembering?" %>
+        </div>
+
+        <%= submit_tag "Mark as lost", class: "admin-button admin-button--secondary" %>
+      <% end %>
+
+    <% end %>
+
+    <% if team %>
+
+      <%= form_with url: admin_contact_assignment_path(contact), method: :patch, class: "pipeline-form" do %>
+        <h3 class="pipeline-form__title">Assigned to</h3>
+
+        <div class="crm-form__field">
+          <%= label_tag :assign_agent, "Team member" %>
+          <%= select_tag :agent_id,
+              options_for_select(
+                team.map { |member| [ (member.owner? ? "#{member.name} (owner)" : member.name), member.id ] },
+                contact.agent_id
+              ),
+              id: "assign_agent",
+              prompt: "Choose a team member",
+              required: true %>
+        </div>
+
+        <%= submit_tag "Reassign", class: "admin-button admin-button--secondary" %>
+      <% end %>
+
+    <% end %>
+
+  </div>
+
+</section>

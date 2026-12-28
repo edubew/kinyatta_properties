@@ -10,6 +10,7 @@
         <%= @contact.contact_type.humanize %>
         · Added <%= l(@contact.created_at.to_date, format: :long) %>
       </p>
+      <p class="pipeline-heading__stage"><%= stage_badge(@contact.stage) %></p>
     </div>
 
     <div class="crm-heading__actions">
@@ -42,6 +43,9 @@
 
         <dt>Phone</dt>
         <dd><%= @contact.phone %></dd>
+
+        <dt>Source</dt>
+        <dd><%= @contact.source_label %></dd>
 
         <% if @contact.email.present? %>
           <dt>Email</dt>
@@ -135,6 +139,10 @@
     </section>
 
   </div>
+
+  <%= render "pipeline", contact: @contact, team: @team %>
+
+  <%= render "activity", contact: @contact, interactions: @interactions %>
 
   <section class="admin-panel">
 

@@ -52,12 +52,21 @@ Rails.application.configure do
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque
 
-  # Ignore bad email addresses and do not raise email delivery errors.
-  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
+  # Raise when an email cannot be sent. Alerts depend on this: the delivery record says "failed"
+  # and retries on the error, and with this off Action Mailer would swallow it and the record
+  # would say "sent". Leave it on.
+  config.action_mailer.raise_delivery_errors = true
 
-  # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # The address the app is served from. Links in emails and text messages are built from it, so
+  # set APP_HOST on the host (for example leuk-properties.onrender.com, or the custom domain).
+  config.action_mailer.default_url_options = {
+    host: ENV["APP_HOST"].presence || ENV["RENDER_EXTERNAL_HOSTNAME"].presence || "example.com",
+    protocol: "https"
+  }
+
+  # Render's free tier blocks SMTP, so mail goes out over Resend's HTTP API when a key is set.
+  # Without a key mail is not sent, and alerts say so in the app instead of failing silently.
+  config.action_mailer.delivery_method = :resend if ENV["RESEND_API_KEY"].present?
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

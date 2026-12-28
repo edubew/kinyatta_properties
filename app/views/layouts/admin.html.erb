@@ -41,6 +41,22 @@
               <span>Overview</span>
             <% end %>
 
+            <%= link_to admin_notifications_path,
+                class: ["admin-nav__link",
+                  ("is-active" if request.path.start_with?(admin_notifications_path))],
+                aria: { current: (request.path.start_with?(admin_notifications_path) ? "page" : nil) } do %>
+              <%= render "admin/shared/icon", name: "notifications" %>
+              <span>Notifications</span>
+
+              <% unread_notifications = Notification.visible_to(Current.user).unread.count %>
+
+              <% if unread_notifications.positive? %>
+                <span class="admin-nav__badge badge--unread">
+                  <%= unread_notifications %>
+                </span>
+              <% end %>
+            <% end %>
+
             <%= link_to admin_properties_path,
                 class: ["admin-nav__link",
                   ("is-active" if request.path.start_with?(admin_properties_path))],
@@ -78,6 +94,22 @@
               <% if pending_listing_requests.positive? %>
                 <span class="admin-nav__badge badge--pending">
                   <%= pending_listing_requests %>
+                </span>
+              <% end %>
+            <% end %>
+
+            <%= link_to admin_pipeline_path,
+                class: ["admin-nav__link",
+                  ("is-active" if request.path.start_with?(admin_pipeline_path))],
+                aria: { current: (request.path.start_with?(admin_pipeline_path) ? "page" : nil) } do %>
+              <%= render "admin/shared/icon", name: "pipeline" %>
+              <span>Pipeline</span>
+
+              <% stale_leads = Contact.visible_to(Current.user).stale.count %>
+
+              <% if stale_leads.positive? %>
+                <span class="admin-nav__badge badge--attention">
+                  <%= stale_leads %>
                 </span>
               <% end %>
             <% end %>

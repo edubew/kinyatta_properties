@@ -73,6 +73,20 @@ Visitors can enquire about a published property. The form collects a name and ph
 
 Public enquiry submissions are rate-limited. The controller accepts only the customer-provided fields; the property association comes from the property route.
 
+### Notifications
+
+When an enquiry arrives (from either enquiry form or the assistant), the owner and, for an enquiry on a listing, that listing's agent are alerted.
+
+- **In the app (always on):** a Notifications page with an unread count in the sidebar. Opening the enquiry marks the alert as read. A person sees only their own alerts, and an agent stops seeing an alert if the listing is reassigned.
+- **Email:** the owner and the agent. Needs `RESEND_API_KEY` and `MAIL_FROM` (Render's free tier blocks SMTP, so mail goes over Resend's HTTP API).
+- **Text message:** the owner only, through Africa's Talking. Needs `AT_USERNAME` and `AT_API_KEY`. The text carries the name (reduced to plain letters, digits, spaces, apostrophes and hyphens), the phone number and what they asked about, never their message.
+
+Every email and text has a delivery record (sent, failed with the reason, or skipped because the channel is not set up). The owner sees the state of each channel on the Notifications page and who was told about an enquiry on the enquiry page. Each person is capped at 60 emails and 20 texts an hour so a flood of form submissions cannot run up the bill. WhatsApp is not built.
+
+Alerts are sent by background jobs. Production currently uses Rails' in-process queue, so a job waiting to retry is lost if the app restarts. A delivery left pending for more than ten minutes shows as delayed, and it is queued again the next time an enquiry arrives (one pending for more than a day is closed as failed instead of being sent late). Where there is a shell, `bin/rails notifications:retry_pending` does the same on demand; Render's free tier has none. A delivery is held by one worker at a time, so a retry and a restart cannot send the same text twice together. A durable queue (Solid Queue) is the longer-term fix.
+
+To check a new setup end to end, send an enquiry through the public contact form and watch the Notifications page.
+
 ### Listing requests
 
 Property owners can submit their contact details and property information, including type, purpose, location, expected price and additional details. Submissions begin as `pending` (labelled **New**).
@@ -89,7 +103,7 @@ The application uses Rails authentication with password-based sessions. Sessions
 
 The owner creates agent accounts. Roles are assigned by the application rather than accepted from the agent form. The owner account cannot be deactivated.
 
-Password reset controller, views and mailer are present. Production email delivery and the production URL used in reset links must be configured and verified before relying on password-reset email in production.
+Password reset controller, views and mailer are present. Reset emails use the same mail setup as notifications (`RESEND_API_KEY`, `MAIL_FROM`, `APP_HOST`), so verify one real reset email in production before relying on it.
 
 ## Roles and access rules
 
@@ -283,22 +297,29 @@ The current admin palette uses charcoal green (`#2d3536`), rust (`#a6533c`) and 
 
 ## Environment variables
 
-| Variable           | Purpose                                                                                                                                | Required where                                           |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `PGUSER`           | Local PostgreSQL role                                                                                                                  | Local development when using the dedicated role          |
-| `PGPASSWORD`       | Password for the local PostgreSQL role                                                                                                 | Local development when using password authentication     |
-| `PGHOST`           | Local PostgreSQL host, usually `localhost` on Windows                                                                                  | Local development                                        |
-| `PGPORT`           | PostgreSQL port, usually `5432`                                                                                                        | Local development if not using the default               |
-| `DATABASE_URL`     | Production database connection string                                                                                                  | Render supplies this from the Render PostgreSQL database |
-| `RAILS_MASTER_KEY` | Decrypts Rails credentials                                                                                                             | Production                                               |
-| `CLOUDINARY_URL`   | Cloudinary connection for production Active Storage                                                                                    | Production                                               |
-| `OWNER_EMAIL`      | Initial owner email used by seeds                                                                                                      | Initial production setup / local seeding                 |
-| `OWNER_NAME`       | Initial owner name used by seeds                                                                                                       | Initial production setup / local seeding                 |
-| `OWNER_PHONE`      | Initial owner phone used by seeds                                                                                                      | Initial production setup / local seeding                 |
-| `PUBLIC_PHONE`     | Agency phone number shown in the site header and footer, for example `+254 712 345 678`. Leave blank to show an Enquire button instead | Production                                               |
-| `OWNER_PASSWORD`   | Initial owner password used by seeds                                                                                                   | Initial production setup / local seeding                 |
-| `PORT`             | Web server port                                                                                                                        | Render sets this to `10000` in `render.yaml`             |
-| `WEB_CONCURRENCY`  | Puma worker count                                                                                                                      | Render sets this to `2` in `render.yaml`                 |
+| Variable           | Purpose                                                                                                                                                                        | Required where                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `PGUSER`           | Local PostgreSQL role                                                                                                                                                          | Local development when using the dedicated role          |
+| `PGPASSWORD`       | Password for the local PostgreSQL role                                                                                                                                         | Local development when using password authentication     |
+| `PGHOST`           | Local PostgreSQL host, usually `localhost` on Windows                                                                                                                          | Local development                                        |
+| `PGPORT`           | PostgreSQL port, usually `5432`                                                                                                                                                | Local development if not using the default               |
+| `DATABASE_URL`     | Production database connection string                                                                                                                                          | Render supplies this from the Render PostgreSQL database |
+| `RAILS_MASTER_KEY` | Decrypts Rails credentials                                                                                                                                                     | Production                                               |
+| `CLOUDINARY_URL`   | Cloudinary connection for production Active Storage                                                                                                                            | Production                                               |
+| `OWNER_EMAIL`      | Initial owner email used by seeds                                                                                                                                              | Initial production setup / local seeding                 |
+| `OWNER_NAME`       | Initial owner name used by seeds                                                                                                                                               | Initial production setup / local seeding                 |
+| `OWNER_PHONE`      | Initial owner phone used by seeds                                                                                                                                              | Initial production setup / local seeding                 |
+| `PUBLIC_PHONE`     | Agency phone number shown in the site header and footer, for example `+254 712 345 678`. Leave blank to show an Enquire button instead                                         | Production                                               |
+| `OWNER_PASSWORD`   | Initial owner password used by seeds                                                                                                                                           | Initial production setup / local seeding                 |
+| `APP_HOST`         | The address the site is served from, for example `leuk-properties.onrender.com`. Used for links in emails and text messages. Falls back to Render's `RENDER_EXTERNAL_HOSTNAME` | Production                                               |
+| `RESEND_API_KEY`   | Turns on sending email through Resend. Without it no email is sent and alerts say "Email is not set up yet"                                                                    | Production                                               |
+| `MAIL_FROM`        | Sender shown on emails, for example `LEUK Properties <alerts@your-domain>`. Must be an address Resend has verified                                                             | Production, with `RESEND_API_KEY`                        |
+| `AT_USERNAME`      | Africa's Talking username (`sandbox` for their test environment)                                                                                                               | Production, to send text messages                        |
+| `AT_API_KEY`       | Africa's Talking API key                                                                                                                                                       | Production, to send text messages                        |
+| `AT_SENDER_ID`     | Optional registered sender name for texts. Leave blank to use their default                                                                                                    | Optional                                                 |
+| `AT_SANDBOX`       | Set to `true` to use Africa's Talking's sandbox, where nothing reaches a real phone. Not in `render.yaml`; add it by hand in Render while testing                              | Optional, while testing                                  |
+| `PORT`             | Web server port                                                                                                                                                                | Render sets this to `10000` in `render.yaml`             |
+| `WEB_CONCURRENCY`  | Puma worker count                                                                                                                                                              | Render sets this to `2` in `render.yaml`                 |
 
 Do not commit `.env` files, passwords, API credentials, `config/master.key` or other secrets. `config/credentials.yml.enc` may be committed; its decryption key must be stored separately and securely.
 
@@ -373,7 +394,7 @@ The following work is intentionally not part of the current admin freeze:
 2. **Conversion-focused homepage:** make the agency's service, trust signals and contact routes clear, with obvious paths for buyers and property owners.
 3. **Catalogue usability:** improve property cards and, as needed, add useful discovery filters and responsive layouts.
 4. **Listing detail presentation:** improve photo presentation, property facts, location/context and enquiry calls to action.
-5. **Production email:** configure and verify password-reset email delivery and real URL host settings.
+5. **Production email and texts:** create the Resend and Africa's Talking accounts, verify the sending address or domain, set the variables above, and send one real enquiry and one password reset to check them.
 6. **Brand finalisation:** confirm the final public brand name, logo and client-approved visual assets/copy. The current LEUK label is the text currently in the app and should be confirmed before the public launch.
 
 Possible later enhancements include interactive property maps, 360-degree tours and 3D floor plans. They are not required for the first client-facing milestone.

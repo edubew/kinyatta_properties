@@ -1,0 +1,630 @@
+// The lead pipeline: stage badges, the board, the contact page panels, the dashboard funnel.
+
+@use "sass:map";
+
+$stages: (
+  "new_lead": (
+    bg: var(--rust-wash),
+    fg: var(--rust-hover),
+    mark: var(--rust-light),
+  ),
+  "contacted": (
+    bg: var(--cream-deep),
+    fg: var(--ink),
+    mark: var(--slate-line),
+  ),
+  "viewing": (
+    bg: var(--slate),
+    fg: var(--cream),
+    mark: var(--slate),
+  ),
+  "negotiating": (
+    bg: var(--rust),
+    fg: var(--on-rust),
+    mark: var(--rust),
+  ),
+  "client": (
+    bg: var(--color-success),
+    fg: var(--on-rust),
+    mark: var(--color-success),
+  ),
+  "lost": (
+    bg: var(--paper),
+    fg: var(--ink-muted),
+    mark: var(--cream-line),
+  ),
+);
+
+@each $stage, $set in $stages {
+  .badge--stage-#{$stage} {
+    background: map.get($set, bg);
+    color: map.get($set, fg);
+  }
+
+  .pipeline-column--#{$stage} {
+    border-top-color: map.get($set, mark);
+  }
+
+  .lead-funnel__segment--#{$stage},
+  .lead-funnel__key--#{$stage} {
+    background: map.get($set, mark);
+  }
+}
+
+.badge--stage-lost {
+  box-shadow: inset 0 0 0 1px var(--cream-line);
+}
+
+// --------------------------------------------------
+// Sidebar: leads that need attention
+// --------------------------------------------------
+
+.admin-nav__badge.badge--attention {
+  background: var(--cream);
+  color: var(--slate);
+}
+
+// --------------------------------------------------
+// Buttons inside the pipeline and activity forms
+// --------------------------------------------------
+
+.admin {
+  .pipeline-form .admin-button,
+  .activity-form .admin-button {
+    margin-bottom: 0;
+  }
+
+  // `.admin a { color: inherit }` outranks a lone class, so links set their colour here.
+  // Hover and active states further down come later and win by order.
+  .pipeline-toggle__link {
+    color: var(--ink-muted);
+  }
+
+  .pipeline-card__name,
+  .lead-funnel__stage {
+    color: var(--ink);
+  }
+
+  .pipeline-column__more,
+  .lead-funnel__attention-link {
+    color: var(--rust-hover);
+  }
+}
+
+// --------------------------------------------------
+// Contact page: stage tracker and controls
+// --------------------------------------------------
+
+.pipeline-heading__stage {
+  margin: var(--space-3) 0 0;
+}
+
+// The contact page stacks its panels; give them room to breathe.
+.crm-detail-grid,
+.pipeline-panel,
+.activity-panel {
+  margin-bottom: var(--space-5);
+}
+
+.pipeline-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+
+  &.is-done {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  &.is-current {
+    border-color: var(--rust);
+    background: var(--rust-wash);
+    color: var(--rust-hover);
+  }
+}
+
+.pipeline-steps__mark {
+  display: grid;
+  flex: 0 0 1.5rem;
+  place-items: center;
+  height: 1.5rem;
+  border: 1px solid var(--cream-line);
+  border-radius: 50%;
+  font-size: var(--text-xs);
+
+  .is-done & {
+    border-color: var(--slate);
+    background: var(--slate);
+    color: var(--cream);
+  }
+
+  .is-current & {
+    border-color: var(--rust);
+    background: var(--rust);
+    color: var(--on-rust);
+  }
+}
+
+.pipeline-steps__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pipeline-note {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.pipeline-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.pipeline-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+
+  .crm-form__field {
+    margin-bottom: 0;
+  }
+
+  > .admin-button,
+  > .button_to {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}
+
+.pipeline-form .admin-button--secondary {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--rust);
+    color: var(--rust-hover);
+  }
+}
+
+.pipeline-form__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pipeline-form__hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+// --------------------------------------------------
+// Contact page: activity
+// --------------------------------------------------
+
+.activity-form {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+
+  .crm-form__field {
+    margin-bottom: 0;
+  }
+}
+
+.activity-form__actions {
+  grid-column: 1 / -1;
+}
+
+.activity-timeline {
+  margin: 0 0 0 6px;
+  padding: 0;
+  border-left: 2px solid var(--cream-line);
+  list-style: none;
+}
+
+.activity-entry {
+  position: relative;
+  padding: 0 0 var(--space-6) var(--space-6);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  // The dot on the rule. Entries the system wrote are quieter than ones a person logged.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--rust);
+  }
+}
+
+.activity-entry--enquiry::before,
+.activity-entry--stage_change::before,
+.activity-entry--assignment::before {
+  background: var(--slate-line);
+}
+
+.activity-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.activity-entry__kind {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.activity-entry__time {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-entry__headline {
+  margin: var(--space-1) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.activity-entry__body {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: var(--space-1) 0 0;
+  }
+}
+
+.activity-entry__by {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+// --------------------------------------------------
+// Pipeline board
+// --------------------------------------------------
+
+.pipeline-toggle {
+  display: inline-flex;
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.pipeline-toggle__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--rust-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: -2px;
+  }
+
+  &.is-active {
+    background: var(--slate);
+    color: var(--cream);
+  }
+}
+
+.pipeline-hint {
+  margin: 0 0 var(--space-5);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.pipeline-board--closed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--space-6);
+}
+
+.pipeline-column {
+  min-width: 0;
+  padding: var(--space-4);
+  border-top: 3px solid var(--cream-line);
+  border-radius: var(--radius-sm);
+  background: var(--cream-deep);
+}
+
+.pipeline-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.pipeline-column__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pipeline-column__count {
+  min-width: 1.75rem;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-column__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-card {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.pipeline-card--stale {
+  border-left-color: var(--rust);
+}
+
+.pipeline-card__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--rust-hover);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+}
+
+.pipeline-card__meta,
+.pipeline-card__activity,
+.pipeline-card__agent {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.pipeline-card__flag {
+  margin: var(--space-2) 0 0;
+  color: var(--rust-hover);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.pipeline-column__more {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.pipeline-column__note {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.pipeline-column__empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--cream-line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+// --------------------------------------------------
+// Dashboard: lead funnel
+// --------------------------------------------------
+
+.lead-funnel {
+  margin-bottom: var(--space-6);
+}
+
+.lead-funnel__bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--cream-deep);
+}
+
+.lead-funnel__segment {
+  flex: var(--share) 1 0%;
+  min-width: 6px;
+}
+
+.lead-funnel__stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lead-funnel__stage {
+  display: grid;
+  grid-template-areas:
+    "key count"
+    "label label";
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--rust);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+}
+
+.lead-funnel__key {
+  grid-area: key;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--cream-line);
+}
+
+.lead-funnel__count {
+  grid-area: count;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lead-funnel__label {
+  grid-area: label;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.lead-funnel__attention {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.lead-funnel__attention-link {
+  font-weight: 700;
+}
+
+.lead-funnel__attention--clear {
+  color: var(--color-success);
+}
+
+// --------------------------------------------------
+// Smaller screens
+// --------------------------------------------------
+
+@media (max-width: 1100px) {
+  .pipeline-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead-funnel__stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .activity-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pipeline-board,
+  .pipeline-board--closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lead-funnel__stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

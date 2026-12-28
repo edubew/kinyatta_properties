@@ -13,6 +13,9 @@ class Enquiry < ApplicationRecord
   # Budget and bedrooms only mean something to someone buying or renting.
   SEEKING = %w[buy rent].freeze
 
+  # People selling or asking for a valuation are sellers when saved as a contact.
+  SELLING = %w[sell valuation].freeze
+
   PROPERTY_KINDS = { "house" => "House", "apartment" => "Apartment", "land" => "Land" }.freeze
 
   # Same "up to" steps as the search form on the properties page.
@@ -37,6 +40,7 @@ class Enquiry < ApplicationRecord
   belongs_to :property, optional: true
   belongs_to :contact, optional: true, inverse_of: :enquiries
   has_many :follow_ups, dependent: :nullify
+  has_many :notifications, as: :subject, dependent: :destroy
 
   scope :visible_to, ->(user) { user.owner? ? all : where(property: Property.visible_to(user)) }
 
@@ -48,6 +52,7 @@ class Enquiry < ApplicationRecord
   normalizes :areas, with: ->(areas) { areas.squish.presence }
 
   before_validation :drop_buyer_fields_for_other_interests
+  after_create_commit :alert_the_team
 
   validates :name, presence: true, length: { maximum: 100 }
   validates :phone, format: { with: /\A\+?\d{9,15}\z/, message: "should be a valid phone number" }
@@ -81,6 +86,10 @@ class Enquiry < ApplicationRecord
     STATUS_LABELS.fetch(status, status.to_s.humanize)
   end
 
+  def suggested_contact_type
+    SELLING.include?(interest) ? "seller" : "buyer"
+  end
+
   # What the person told us they want, as label and value pairs. Empty when they skipped the brief.
   def brief_details
     [
@@ -94,6 +103,14 @@ class Enquiry < ApplicationRecord
   end
 
   private
+
+  # Runs in the background, so the visitor never waits on it. If even queueing it fails, the
+  # enquiry is still saved and the problem is reported rather than shown to the visitor.
+  def alert_the_team
+    NotifyOfEnquiryJob.perform_later(self)
+  rescue StandardError => error
+    Rails.error.report(error, handled: true, context: { enquiry_id: id })
+  end
 
   def drop_buyer_fields_for_other_interests
     return if interest.blank? || SEEKING.include?(interest)

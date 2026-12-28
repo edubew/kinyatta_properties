@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_064023) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,7 +51,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stage", default: "new_lead", null: false
+    t.string "source", default: "other", null: false
+    t.string "lost_reason"
+    t.datetime "stage_changed_at"
+    t.datetime "converted_at"
     t.index ["agent_id", "phone"], name: "index_contacts_on_agent_id_and_phone", unique: true
+    t.index ["stage"], name: "index_contacts_on_stage"
   end
 
   create_table "enquiries", force: :cascade do |t|
@@ -91,6 +97,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
     t.index ["enquiry_id"], name: "index_follow_ups_on_enquiry_id"
   end
 
+  create_table "interactions", force: :cascade do |t|
+    t.bigint "contact_id", null: false
+    t.bigint "user_id"
+    t.bigint "enquiry_id"
+    t.string "kind", null: false
+    t.text "body"
+    t.string "from_stage"
+    t.string "to_stage"
+    t.datetime "occurred_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id", "occurred_at"], name: "index_interactions_on_contact_id_and_occurred_at"
+    t.index ["contact_id"], name: "index_interactions_on_contact_id"
+    t.index ["enquiry_id"], name: "index_interactions_on_enquiry_id"
+    t.index ["user_id"], name: "index_interactions_on_user_id"
+  end
+
   create_table "listing_requests", force: :cascade do |t|
     t.string "name", null: false
     t.string "phone", null: false
@@ -109,6 +132,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
     t.index ["assigned_agent_id"], name: "index_listing_requests_on_assigned_agent_id"
     t.index ["property_id"], name: "index_listing_requests_on_property_id", unique: true
     t.index ["status", "created_at"], name: "index_listing_requests_on_status_and_created_at"
+  end
+
+  create_table "notification_deliveries", force: :cascade do |t|
+    t.bigint "notification_id", null: false
+    t.string "channel", null: false
+    t.string "status", default: "pending", null: false
+    t.integer "attempts", default: 0, null: false
+    t.string "destination"
+    t.string "provider_reference"
+    t.text "detail"
+    t.datetime "sent_at"
+    t.datetime "claimed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["notification_id", "channel"], name: "index_notification_deliveries_on_notification_id_and_channel", unique: true
+    t.index ["status", "created_at"], name: "index_notification_deliveries_on_status_and_created_at"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.bigint "recipient_id", null: false
+    t.string "kind", null: false
+    t.string "subject_type", null: false
+    t.bigint "subject_id", null: false
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipient_id", "kind", "subject_type", "subject_id"], name: "index_notifications_on_recipient_and_subject", unique: true
+    t.index ["subject_type", "subject_id"], name: "index_notifications_on_subject_type_and_subject_id"
   end
 
   create_table "properties", force: :cascade do |t|
@@ -170,8 +221,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_054339) do
   add_foreign_key "enquiries", "properties"
   add_foreign_key "follow_ups", "contacts"
   add_foreign_key "follow_ups", "enquiries"
+  add_foreign_key "interactions", "contacts"
+  add_foreign_key "interactions", "enquiries"
+  add_foreign_key "interactions", "users"
   add_foreign_key "listing_requests", "properties"
   add_foreign_key "listing_requests", "users", column: "assigned_agent_id"
+  add_foreign_key "notification_deliveries", "notifications"
+  add_foreign_key "notifications", "users", column: "recipient_id"
   add_foreign_key "properties", "active_storage_attachments", column: "cover_photo_id", on_delete: :nullify
   add_foreign_key "properties", "users", column: "agent_id"
   add_foreign_key "sessions", "users"

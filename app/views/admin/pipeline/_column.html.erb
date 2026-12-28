@@ -1,0 +1,76 @@
+<%# One stage of the board: a heading with the count, then the contacts in it. %>
+<% count = @stage_counts.fetch(stage, 0) %>
+
+<section class="pipeline-column pipeline-column--<%= stage %>" id="stage-<%= stage %>" aria-labelledby="stage-<%= stage %>-title">
+
+  <header class="pipeline-column__header">
+    <h2 class="pipeline-column__title" id="stage-<%= stage %>-title">
+      <%= Contact::STAGES.fetch(stage) %>
+    </h2>
+
+    <span class="pipeline-column__count"><%= count %></span>
+  </header>
+
+  <% if contacts.any? %>
+
+    <ul class="pipeline-column__list">
+      <% contacts.each do |contact| %>
+        <% stale = @stale_ids.include?(contact.id) %>
+
+        <%= tag.li class: [ "pipeline-card", ("pipeline-card--stale" if stale) ] do %>
+
+          <%= link_to contact.name, admin_contact_path(contact), class: "pipeline-card__name" %>
+
+          <p class="pipeline-card__meta">
+            <%= contact.contact_type.humanize %> &middot; <%= contact.source_label %>
+          </p>
+
+          <% if contact.open? %>
+            <p class="pipeline-card__activity">
+              Last activity <%= time_ago_in_words(contact.last_activity_at) %> ago
+            </p>
+          <% elsif contact.stage_client? && contact.converted_at %>
+            <p class="pipeline-card__activity">
+              Client since <%= l(contact.converted_at.to_date, format: :long) %>
+            </p>
+          <% elsif contact.stage_lost? && contact.lost_reason_label %>
+            <p class="pipeline-card__activity"><%= contact.lost_reason_label %></p>
+          <% end %>
+
+          <% if Current.user.owner? %>
+            <p class="pipeline-card__agent"><%= contact.agent.name %></p>
+          <% end %>
+
+          <% if stale %>
+            <p class="pipeline-card__flag">Needs attention</p>
+          <% end %>
+
+        <% end %>
+      <% end %>
+    </ul>
+
+    <% if count > contacts.size %>
+      <% if @attention_only %>
+        <p class="pipeline-column__note">
+          Showing <%= contacts.size %> of <%= count %> quiet leads.
+        </p>
+
+        <%= link_to "See everyone at this stage",
+            admin_contacts_path(stage: stage),
+            class: "pipeline-column__more" %>
+      <% else %>
+        <%= link_to "View all #{count}",
+            admin_contacts_path(stage: stage),
+            class: "pipeline-column__more" %>
+      <% end %>
+    <% end %>
+
+  <% else %>
+
+    <p class="pipeline-column__empty">
+      <%= @attention_only ? "Nothing needs attention here." : "Nobody at this stage." %>
+    </p>
+
+  <% end %>
+
+</section>

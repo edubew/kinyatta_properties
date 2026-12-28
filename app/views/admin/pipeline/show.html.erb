@@ -1,0 +1,51 @@
+<% content_for :title, "Pipeline" %>
+
+<div class="crm-page">
+
+  <header class="admin-page__heading">
+    <div>
+      <p class="admin-eyebrow">SALES PIPELINE</p>
+      <h1 class="admin-page__title">Pipeline</h1>
+      <p class="admin-page__intro">
+        Every contact by stage. The quietest leads are at the top of each column.
+      </p>
+    </div>
+
+    <%= link_to "Add contact",
+        new_admin_contact_path,
+        class: "admin-button admin-button--primary" %>
+  </header>
+
+  <nav class="pipeline-toggle" aria-label="Which leads to show">
+    <%= link_to "All leads",
+        admin_pipeline_path,
+        class: [ "pipeline-toggle__link", ("is-active" unless @attention_only) ],
+        aria: { current: (@attention_only ? nil : "true") } %>
+
+    <%= link_to "Needs attention (#{@stale_ids.size})",
+        admin_pipeline_path(attention: 1),
+        class: [ "pipeline-toggle__link", ("is-active" if @attention_only) ],
+        aria: { current: (@attention_only ? "true" : nil) } %>
+  </nav>
+
+  <% if @attention_only %>
+    <p class="pipeline-hint">
+      Open leads with no activity for <%= pluralize(Contact::STALE_AFTER.in_days.to_i, "day") %> and no follow-up booked.
+    </p>
+  <% end %>
+
+  <div class="pipeline-board">
+    <% Contact::OPEN_STAGES.each do |stage| %>
+      <%= render "column", stage: stage, contacts: @columns.fetch(stage) %>
+    <% end %>
+  </div>
+
+  <% unless @attention_only %>
+    <div class="pipeline-board pipeline-board--closed">
+      <% %w[client lost].each do |stage| %>
+        <%= render "column", stage: stage, contacts: @columns.fetch(stage) %>
+      <% end %>
+    </div>
+  <% end %>
+
+</div>

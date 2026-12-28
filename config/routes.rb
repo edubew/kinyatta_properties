@@ -36,6 +36,10 @@ Rails.application.routes.draw do
       end
     end
 
+    resources :notifications, only: :index do
+      collection { patch :mark_all_read }
+    end
+
     resources :listing_requests, only: %i[index show update] do
       member do
         get :new_property
@@ -43,7 +47,13 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :contacts, except: :destroy
+    resources :contacts, except: :destroy do
+      resources :interactions, only: :create
+      resource :stage, only: :update, controller: "contact_stages"
+      resource :assignment, only: :update, controller: "contact_assignments"
+    end
+
+    resource :pipeline, only: :show, controller: "pipeline"
 
     resources :follow_ups, only: %i[index new create edit update] do
       member do

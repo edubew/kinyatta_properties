@@ -1,0 +1,27 @@
+<% text = notification.text %>
+
+<li class="notification <%= "is-unread" unless notification.read? %>">
+
+  <%= link_to admin_enquiry_path(notification.subject), class: "notification__link" do %>
+    <span class="notification__dot" aria-hidden="true"></span>
+
+    <span class="notification__body">
+      <% unless notification.read? %>
+        <span class="notification__state">Unread.</span>
+      <% end %>
+      <strong class="notification__headline"><%= text.headline %></strong>
+      <span class="notification__context"><%= text.context %></span>
+    </span>
+
+    <time class="notification__time"
+          datetime="<%= notification.created_at.iso8601 %>"
+          title="<%= l(notification.created_at, format: :long) %>">
+      <%= time_ago_in_words(notification.created_at) %> ago
+    </time>
+  <% end %>
+
+  <% if notification.deliveries.any? %>
+    <%= render "admin/notifications/deliveries", deliveries: notification.deliveries.sort_by(&:id) %>
+  <% end %>
+
+</li>

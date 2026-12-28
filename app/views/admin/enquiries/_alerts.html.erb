@@ -1,0 +1,36 @@
+<section class="admin-panel enquiry-alerts">
+
+  <div class="admin-panel__header">
+    <div>
+      <p class="admin-eyebrow">TEAM ALERTS</p>
+      <h2 class="admin-panel__title">Who was told</h2>
+      <p class="admin-panel__description">
+        The people alerted about this enquiry and whether each alert got through.
+      </p>
+    </div>
+  </div>
+
+  <% if alerts.any? %>
+    <ul class="alert-recipients">
+      <% alerts.each do |alert| %>
+        <li class="alert-recipients__item">
+          <p class="alert-recipients__name">
+            <%= alert.recipient.name %>
+            <span class="crm-muted">
+              &middot; <%= alert.read? ? "opened" : "not opened yet" %>
+            </span>
+          </p>
+
+          <% if alert.deliveries.any? %>
+            <%= render "admin/notifications/deliveries", deliveries: alert.deliveries.sort_by(&:id) %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="crm-muted">
+      No alerts were recorded for this enquiry. It may have arrived before alerts were switched on.
+    </p>
+  <% end %>
+
+</section>

@@ -31,6 +31,18 @@ services:
         sync: false
       - key: PUBLIC_PHONE
         sync: false
+      - key: APP_HOST
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: AT_USERNAME
+        sync: false
+      - key: AT_API_KEY
+        sync: false
+      - key: AT_SENDER_ID
+        sync: false
       - key: PORT
         value: 10000
       - key: WEB_CONCURRENCY
